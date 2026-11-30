@@ -1,0 +1,6 @@
+{
+  "name": "Study Center",
+  "description": "Website belajar pribadi untuk siswa kelas 9 SMP mempersiapkan UAS Semester 1 Matematika dan PAI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

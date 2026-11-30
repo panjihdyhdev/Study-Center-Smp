@@ -1,11 +1,17 @@
-<div align="center">
+# Study Center — Persiapan UAS Semester 1 (Kelas 9 SMP)
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Aplikasi belajar pribadi berbasis konten lokal untuk siswa kelas 9 SMP mempersiapkan Ujian Akhir Semester 1 pada mata pelajaran **Matematika** dan **Pendidikan Agama Islam dan Budi Pekerti (PAI)**.
 
-  <h1>Built with AI Studio</h2>
+## Struktur Proyek
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+- `src/content/` — Bank soal JSON, materi Markdown resmi, adapter per mata pelajaran (`matematika/adapter.ts`, `pai/adapter.ts`), dan `registry.ts`.
+- `src/features/quiz/quizEngine.ts` — Pemilihan soal (kuota merata per bab untuk PAI; putaran antartopik untuk Matematika), pengacakan Fisher–Yates, dan penilaian.
+- `src/services/storageService.ts` — Penyimpanan lokal browser (`localStorage`) dengan key berversi (`study-center:v1:*`).
+- `src/pages/` — Beranda, Mata Pelajaran, Detail Mapel, Materi, Pengaturan Latihan, Sesi Soal, Hasil & Pembahasan, Riwayat, dan Pengaturan (3 tema warna & hapus data).
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Cara Menambah Mata Pelajaran Baru
 
-</div>
+Lihat skema di `src/content/SCHEMA.md`:
+1. Buat folder `src/content/<id-mapel>/` berisi file JSON bank soal dan materi.
+2. Buat adapter yang memetakan data ke interface `Subject` (`src/types/study.ts`).
+3. Daftarkan adapter baru ke `SUBJECT_REGISTRY` di `src/content/registry.ts`.

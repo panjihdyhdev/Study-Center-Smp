@@ -1,0 +1,932 @@
+{
+  "metadata": {
+    "title": "Paket Belajar PAI Kelas 9 SMP - Persiapan UAS Semester 1",
+    "subject": "Pendidikan Agama Islam dan Budi Pekerti",
+    "grade": "Kelas IX SMP/MTs",
+    "assessment": "Persiapan Ujian Akhir Semester 1",
+    "curriculum_reference": "Kurikulum Merdeka; menggunakan buku teks pemerintah 2022 sebagai rujukan utama. Kurikulum dan pembagian semester di tiap sekolah dapat berbeda.",
+    "source_book": {
+      "title": "Pendidikan Agama Islam dan Budi Pekerti untuk SMP/MTs Kelas IX",
+      "authors": [
+        "Iis Suryatini",
+        "Hasyim Asy’ari"
+      ],
+      "publisher": "Pusat Perbukuan, Badan Standar, Kurikulum, dan Asesmen Pendidikan, Kemendikbudristek bekerja sama dengan Kementerian Agama",
+      "year": 2022,
+      "isbn": "978-602-244-679-8",
+      "reference_pages": {
+        "bab_1": "1–26",
+        "bab_2": "27–58",
+        "bab_3": "59–86",
+        "bab_4": "87–116",
+        "bab_5": "117–146"
+      }
+    },
+    "scope_note": "Tidak tersedia kisi-kisi khusus dari guru. Paket ini menggunakan Bab I–V dari buku teks pemerintah sebagai cakupan belajar sementara yang masuk akal untuk persiapan semester 1. Ini bukan jaminan seluruh materi yang akan diujikan di sekolah.",
+    "question_count": 40,
+    "question_type": "Pilihan ganda, 4 opsi per soal",
+    "available_set_sizes": [
+      15,
+      25,
+      35,
+      40
+    ],
+    "selection_rules": [
+      "Ambil N soal secara acak dari 40 soal untuk N = 15, 25, 35, atau 40.",
+      "Jangan mengambil ID soal yang sama dua kali dalam satu sesi.",
+      "Agar cakupan merata, prioritaskan kuota proporsional per bab saat mengacak: untuk 15 soal sekitar 3 per bab; untuk 25 soal 5 per bab; untuk 35 soal 7 per bab; untuk 40 soal seluruh soal.",
+      "Acak urutan soal dan urutan pilihan jawaban pada setiap sesi; saat mengacak pilihan, pindahkan juga kunci jawaban secara konsisten."
+    ],
+    "content_warnings": "Bagian perincian fikih dapat memiliki perbedaan penjelasan antarmazhab atau buku. Materi mengikuti penyajian buku rujukan yang disebutkan, bukan fatwa umum untuk semua keadaan.",
+    "references": [
+      {
+        "name": "Buku siswa PAI dan Budi Pekerti Kelas IX (2022)",
+        "url": "https://static.buku.kemdikbud.go.id/content/pdf/bukuteks/kurikulum21/Islam_BS_KLS_IX.pdf"
+      },
+      {
+        "name": "Buku panduan guru PAI dan Budi Pekerti Kelas IX (2022)",
+        "url": "https://www.belajarpai.com/wp-content/uploads/2023/09/BUKU-GURU-PAI-KELAS-IX.pdf"
+      }
+    ]
+  },
+  "materials": [
+    {
+      "id": "bab-1",
+      "chapter": 1,
+      "title": "Al-Qur’an Menginspirasi: Meraih Kesuksesan dengan Semangat Mencari Ilmu",
+      "summary": "Bab ini mengajak peserta didik menjadikan Al-Qur’an dan hadis sebagai dasar semangat menuntut ilmu. Ilmu perlu dicari dengan niat baik, adab, kesungguhan, kerendahan hati, dan diamalkan dalam kehidupan.",
+      "key_points": [
+        "Q.S. al-Mujadilah [58]: 11 menjelaskan adab dalam majelis: memberi kelapangan ketika diminta dan menaati arahan untuk berdiri/berpindah. Allah meninggikan derajat orang beriman dan berilmu.",
+        "Q.S. az-Zumar [39]: 9 mengingatkan bahwa orang yang mengetahui tidak sama dengan orang yang tidak mengetahui. Ayat ini mendorong manusia menggunakan akal dan mengambil pelajaran.",
+        "Hadis tentang menempuh jalan untuk mencari ilmu mengajarkan bahwa Allah memudahkan jalan menuju surga bagi orang yang bersungguh-sungguh mencari ilmu (riwayat Muslim).",
+        "Waqaf adalah berhenti sejenak ketika membaca Al-Qur’an pada tanda waqaf. Tujuannya menjaga bacaan dan membantu memahami makna.",
+        "Contoh tanda waqaf yang dipelajari: waqaf lazim (harus berhenti), waqaf jaiz (boleh berhenti atau lanjut), waqaf aula (lebih baik berhenti), washal aula (lebih baik disambung), saktah (berhenti sejenak tanpa mengambil napas), dan muanaqah (berhenti pada salah satu dari dua tanda berpasangan).",
+        "Sikap pencari ilmu: meluruskan niat, tekun, disiplin, menghormati guru dan orang tua, rendah hati, berpikir kritis, berdoa, mengamalkan ilmu, dan membagikan ilmu yang bermanfaat."
+      ],
+      "verses_and_hadith": [
+        {
+          "reference": "Q.S. al-Mujadilah [58]: 11",
+          "core_message": "Adab dalam majelis dan Allah meninggikan derajat orang beriman serta berilmu."
+        },
+        {
+          "reference": "Q.S. az-Zumar [39]: 9",
+          "core_message": "Orang yang berilmu tidak sama dengan orang yang tidak berilmu; ululalbab mengambil pelajaran."
+        },
+        {
+          "reference": "H.R. Muslim tentang menempuh jalan mencari ilmu",
+          "core_message": "Orang yang menempuh jalan untuk mencari ilmu akan dimudahkan jalan menuju surga."
+        }
+      ],
+      "terms": [
+        {
+          "term": "Ṭalabul ilmi",
+          "meaning": "Usaha atau kegiatan mencari ilmu."
+        },
+        {
+          "term": "Waqaf",
+          "meaning": "Berhenti sejenak saat membaca Al-Qur’an sesuai tanda waqaf."
+        },
+        {
+          "term": "Ululalbab",
+          "meaning": "Orang-orang yang berakal sehat dan mampu mengambil pelajaran."
+        }
+      ],
+      "exam_focus": [
+        "Makna Q.S. al-Mujadilah [58]: 11 dan Q.S. az-Zumar [39]: 9",
+        "Hadis tentang keutamaan mencari ilmu",
+        "Pengertian dan beberapa jenis tanda waqaf",
+        "Adab dan perilaku seorang pencari ilmu"
+      ]
+    },
+    {
+      "id": "bab-2",
+      "chapter": 2,
+      "title": "Meyakini Hari Akhir dengan Mawas Diri",
+      "summary": "Bab ini membahas keyakinan bahwa kehidupan dunia akan berakhir dan manusia akan mempertanggungjawabkan amalnya. Iman kepada hari akhir seharusnya membentuk perilaku mawas diri dan berintegritas.",
+      "key_points": [
+        "Hari akhir adalah masa berakhirnya kehidupan dunia dan dimulainya kehidupan akhirat. Waktu terjadinya hanya Allah yang mengetahui.",
+        "Kiamat sugra adalah peristiwa berakhirnya kehidupan sebagian makhluk atau kejadian yang bersifat terbatas, seperti kematian seseorang. Kiamat kubra adalah kehancuran alam semesta secara menyeluruh.",
+        "Yaumul Barzakh: alam antara kehidupan dunia dan kebangkitan; manusia menunggu hari kebangkitan dan menerima keadaan sesuai amalnya.",
+        "Yaumul Ba’ats: hari dibangkitkannya manusia dari alam kubur.",
+        "Yaumul Mahsyar/Hasyr: hari dikumpulkannya seluruh manusia setelah dibangkitkan.",
+        "Yaumul Hisab: hari perhitungan atau pemeriksaan amal perbuatan manusia.",
+        "Yaumul Mizan: hari penimbangan amal manusia.",
+        "Yaumul Jaza’: hari pembalasan atas amal perbuatan.",
+        "Iman kepada hari akhir mendorong manusia memperbanyak amal baik, menjauhi dosa, jujur, bertanggung jawab, dan memperbaiki diri."
+      ],
+      "verses_and_hadith": [
+        {
+          "reference": "Q.S. al-Hajj [22]: 7",
+          "core_message": "Hari kiamat pasti datang dan Allah membangkitkan manusia dari kubur."
+        },
+        {
+          "reference": "Q.S. al-An’am [6]: 134",
+          "core_message": "Janji Allah tentang datangnya hari akhir pasti terjadi dan tidak dapat ditolak."
+        }
+      ],
+      "terms": [
+        {
+          "term": "Kiamat sugra",
+          "meaning": "Kiamat kecil atau peristiwa berakhirnya kehidupan sebagian makhluk, misalnya kematian seseorang."
+        },
+        {
+          "term": "Kiamat kubra",
+          "meaning": "Kiamat besar berupa kehancuran alam semesta secara menyeluruh."
+        },
+        {
+          "term": "Barzakh",
+          "meaning": "Alam perantara antara dunia dan akhirat."
+        },
+        {
+          "term": "Ba’ats",
+          "meaning": "Kebangkitan manusia dari alam kubur."
+        },
+        {
+          "term": "Mahsyar/Hasyr",
+          "meaning": "Pengumpulan manusia setelah dibangkitkan."
+        },
+        {
+          "term": "Hisab",
+          "meaning": "Perhitungan amal."
+        },
+        {
+          "term": "Mizan",
+          "meaning": "Penimbangan amal."
+        },
+        {
+          "term": "Jaza’",
+          "meaning": "Pembalasan atas amal."
+        }
+      ],
+      "exam_focus": [
+        "Perbedaan kiamat sugra dan kubra",
+        "Urutan dan pengertian tahapan kehidupan akhirat",
+        "Dalil tentang kepastian hari akhir",
+        "Perilaku mawas diri sebagai bukti iman kepada hari akhir"
+      ]
+    },
+    {
+      "id": "bab-3",
+      "chapter": 3,
+      "title": "Indahnya Etika Pergaulan dan Komunikasi Islami",
+      "summary": "Bab ini mengajarkan etika bergaul dengan orang yang lebih tua, teman sebaya, orang yang lebih muda, dan lawan jenis; serta etika komunikasi yang benar, sopan, dan tidak menyebarkan berita bohong.",
+      "key_points": [
+        "Q.S. al-Hujurat [49]: 13 menjelaskan bahwa manusia diciptakan berbangsa-bangsa dan bersuku-suku agar saling mengenal (ta’aruf). Kemuliaan manusia di sisi Allah ditentukan oleh ketakwaannya, bukan suku, keturunan, atau kedudukan.",
+        "Kepada orang yang lebih tua: mengucapkan salam, berbakti, menjaga perasaan, bertutur kata sopan, rendah hati, mendengarkan nasihat dalam kebaikan, dan mendoakan mereka.",
+        "Kepada teman sebaya: saling menyapa, memahami perbedaan, mengingatkan dalam kebaikan, menghormati hak, menghindari pertengkaran, tidak menghina, mendamaikan perselisihan, dan menolong teman.",
+        "Kepada yang lebih muda: menyayangi, membimbing, memberi contoh baik, tidak merendahkan, dan menghargai hak mereka.",
+        "Dalam pergaulan dengan lawan jenis, buku menekankan menjaga batas: menghindari khalwat (berdua-duaan di tempat tertutup/sepi), menjaga pandangan, menjaga batas komunikasi, dan berinteraksi secara pantas.",
+        "Komunikasi Islami menuntut seseorang menyampaikan informasi yang benar dan tidak memanipulasi fakta.",
+        "Tabayyun berarti memeriksa atau mengklarifikasi kebenaran berita sebelum mempercayai atau menyebarkannya. Prinsip ini sesuai dengan Q.S. al-Hujurat [49]: 6.",
+        "Hindari hoaks, fitnah, dan komentar yang menyakiti. Gunakan bahasa yang baik dan bertanggung jawab, baik secara langsung maupun di media sosial."
+      ],
+      "verses_and_hadith": [
+        {
+          "reference": "Q.S. al-Hujurat [49]: 13",
+          "core_message": "Perbedaan suku dan bangsa menjadi sarana saling mengenal; ukuran kemuliaan adalah takwa."
+        },
+        {
+          "reference": "Q.S. al-Hujurat [49]: 6",
+          "core_message": "Berita yang datang harus diteliti kebenarannya agar tidak merugikan orang lain."
+        },
+        {
+          "reference": "Q.S. al-Hajj [22]: 30",
+          "core_message": "Menjauhi perkataan dusta."
+        }
+      ],
+      "terms": [
+        {
+          "term": "Ta’aruf",
+          "meaning": "Saling mengenal."
+        },
+        {
+          "term": "Etika",
+          "meaning": "Pedoman baik-buruk atau benar-tidaknya perilaku dalam pergaulan."
+        },
+        {
+          "term": "Tabayyun",
+          "meaning": "Memeriksa dan mengklarifikasi kebenaran informasi."
+        },
+        {
+          "term": "Khalwat",
+          "meaning": "Berduaan secara tertutup/sepi antara laki-laki dan perempuan yang bukan mahram."
+        }
+      ],
+      "exam_focus": [
+        "Kandungan Q.S. al-Hujurat [49]: 13 dan [49]: 6",
+        "Etika terhadap orang yang lebih tua, teman sebaya, dan yang lebih muda",
+        "Batas pergaulan dengan lawan jenis sesuai pembahasan buku",
+        "Tabayyun, hoaks, dan komunikasi yang benar"
+      ]
+    },
+    {
+      "id": "bab-4",
+      "chapter": 4,
+      "title": "Bersyukur dengan Akikah, Peduli Sesama dengan Berkurban",
+      "summary": "Bab ini membahas penyembelihan hewan menurut syariat, ibadah akikah sebagai ungkapan syukur atas kelahiran anak, dan kurban sebagai ibadah untuk mendekatkan diri kepada Allah serta berbagi dengan sesama.",
+      "key_points": [
+        "Penyembelihan hewan adalah proses memutus saluran pernapasan, saluran makanan, dan pembuluh darah leher dengan alat tajam yang sesuai syariat. Ikan dan belalang tidak perlu melalui penyembelihan seperti hewan darat.",
+        "Buku menjelaskan bahwa penyembelih beragama Islam atau termasuk ahli kitab; penyembelihan dilakukan dengan menyebut nama Allah. Alat penyembelihan harus tajam dan bukan gigi, kuku, atau tulang.",
+        "Akikah adalah penyembelihan kambing/domba sebagai bentuk syukur kepada Allah atas kelahiran anak. Hukum akikah dalam buku adalah sunah muakkad.",
+        "Waktu yang dianjurkan untuk akikah adalah hari ketujuh setelah kelahiran. Buku juga menyebut pendapat yang membolehkan hari ke-14 atau ke-21; jika belum mampu, dapat dilakukan saat sudah mampu.",
+        "Jumlah hewan akikah menurut materi buku: dua ekor kambing/domba untuk anak laki-laki dan satu ekor untuk anak perempuan.",
+        "Hewan akikah sebaiknya sehat, tidak kurus atau cacat, dan telah berumur lebih dari satu tahun/berganti gigi menurut ketentuan yang dijelaskan dalam buku.",
+        "Daging akikah sebaiknya dibagikan setelah dimasak. Keluarga boleh memakannya, menghadiahkan, dan menyedekahkannya.",
+        "Kurban adalah penyembelihan hewan tertentu pada Idul Adha dan hari Tasyrik sebagai ibadah mendekatkan diri kepada Allah.",
+        "Hewan kurban yang disebut dalam buku meliputi unta, sapi, kerbau, kambing, dan domba. Hewan harus sehat dan tidak memiliki cacat yang menghalangi kelayakannya.",
+        "Sapi/kerbau atau unta dapat digunakan untuk tujuh orang menurut hadis yang dikutip buku.",
+        "Waktu penyembelihan kurban adalah setelah salat Idul Adha pada 10 Zulhijah sampai 13 Zulhijah (hari Tasyrik terakhir).",
+        "Daging kurban dibagikan kepada fakir miskin dalam keadaan mentah; orang yang berkurban boleh mengambil paling banyak sepertiga menurut uraian buku."
+      ],
+      "verses_and_hadith": [
+        {
+          "reference": "Q.S. al-An’am [6]: 121",
+          "core_message": "Larangan memakan hewan yang tidak disebut nama Allah ketika disembelih."
+        },
+        {
+          "reference": "H.R. al-Bukhari dan Muslim dari Jabir bin Abdullah",
+          "core_message": "Seekor unta atau sapi dapat digunakan untuk kurban tujuh orang."
+        }
+      ],
+      "terms": [
+        {
+          "term": "Akikah",
+          "meaning": "Penyembelihan kambing/domba sebagai ungkapan syukur atas kelahiran anak."
+        },
+        {
+          "term": "Sunah muakkad",
+          "meaning": "Sunah yang sangat dianjurkan."
+        },
+        {
+          "term": "Kurban",
+          "meaning": "Ibadah menyembelih hewan tertentu pada Idul Adha dan hari Tasyrik untuk mendekatkan diri kepada Allah."
+        },
+        {
+          "term": "Hari Tasyrik",
+          "meaning": "Tanggal 11, 12, dan 13 Zulhijah."
+        },
+        {
+          "term": "Sahibul kurban",
+          "meaning": "Orang yang melaksanakan/berkurban."
+        }
+      ],
+      "exam_focus": [
+        "Pengertian dan ketentuan penyembelihan",
+        "Pengertian, hukum, waktu, jumlah hewan, serta pembagian daging akikah",
+        "Pengertian, jenis hewan, waktu, patungan, dan pembagian daging kurban",
+        "Perbedaan akikah dan kurban"
+      ]
+    },
+    {
+      "id": "bab-5",
+      "chapter": 5,
+      "title": "Mengapresiasi Peradaban Daulah Usmani",
+      "summary": "Bab ini menelusuri berdirinya Daulah Usmani, tokoh-tokoh penting, perkembangan wilayah dan peradaban, masa kejayaan, serta sebab-sebab kemundurannya.",
+      "key_points": [
+        "Daulah Usmani berkembang dari kelompok Turki yang terkait dengan suku Kayi. Usman I mendirikan pemerintahan Usmani pada 1299 M.",
+        "Ibu kota Daulah Usmani berpindah: Sogut, Bursa, Adrianopel/Edirne, lalu Konstantinopel setelah penaklukan 1453 M.",
+        "Orkhan/Orhan melanjutkan kepemimpinan Usman I, menjadikan Bursa sebagai ibu kota, dan membentuk pasukan khusus yang dikenal sebagai Inkisyariyah/Janissari.",
+        "Murad I memperluas wilayah ke Asia Kecil dan Eropa serta menjadikan Adrianopel/Edirne sebagai ibu kota.",
+        "Muhammad II atau Muhammad Al-Fatih menaklukkan Konstantinopel pada 1453 M. Kota tersebut kemudian menjadi pusat pemerintahan Usmani dan dikenal sebagai Istanbul.",
+        "Salim I mempersiapkan Daulah Usmani menuju puncak kejayaan pada masa penerusnya, Sulaiman I.",
+        "Sulaiman I/Al-Qanuni memerintah 1520–1566 M. Masa pemerintahannya dikenal sebagai puncak kejayaan. Julukan Al-Qanuni berkaitan dengan upayanya menyempurnakan undang-undang/hukum Usmani.",
+        "Setelah Sulaiman Al-Qanuni wafat, Daulah Usmani mengalami kemunduran: kehilangan wilayah, pemberontakan, perebutan kekuasaan, dan krisis kepemimpinan.",
+        "Faktor kemunduran yang disebut buku: pendidikan tidak merata, kemerosotan akhlak sebagian pemimpin, kekuatan militer melemah, biaya perang sangat besar, dan perpecahan di dalam wilayah Usmani.",
+        "Pelajaran yang dapat diteladani: kerja keras, ilmu pengetahuan, kepemimpinan yang adil, persatuan, toleransi, kreativitas, dan tanggung jawab."
+      ],
+      "verses_and_hadith": [
+        {
+          "reference": "Q.S. Ali Imran [3]: 26",
+          "core_message": "Kekuasaan berada dalam ketentuan Allah; Dia memberi dan mencabut kekuasaan sesuai kehendak-Nya."
+        }
+      ],
+      "terms": [
+        {
+          "term": "Daulah Usmani/Usmaniyah",
+          "meaning": "Dinasti atau pemerintahan Islam yang didirikan oleh Usman I."
+        },
+        {
+          "term": "Muhammad Al-Fatih",
+          "meaning": "Sebutan bagi Muhammad II, penakluk Konstantinopel pada 1453 M."
+        },
+        {
+          "term": "Inkisyariyah/Janissari",
+          "meaning": "Pasukan khusus yang dibentuk pada masa Orkhan menurut buku."
+        },
+        {
+          "term": "Al-Qanuni",
+          "meaning": "Julukan Sulaiman I yang berkaitan dengan penyempurnaan hukum/undang-undang."
+        }
+      ],
+      "exam_focus": [
+        "Pendiri dan tahun berdirinya Daulah Usmani",
+        "Urutan perpindahan ibu kota",
+        "Tokoh dan peran Usman I, Orkhan, Murad I, Muhammad Al-Fatih, Salim I, dan Sulaiman Al-Qanuni",
+        "Penaklukan Konstantinopel tahun 1453 M",
+        "Puncak kejayaan dan faktor kemunduran Daulah Usmani"
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "PAI-001",
+      "chapter": 1,
+      "topic": "Q.S. al-Mujadilah [58]: 11",
+      "difficulty": "mudah",
+      "question": "Menurut Q.S. al-Mujadilah [58]: 11, salah satu janji Allah kepada orang beriman dan berilmu adalah ....",
+      "options": {
+        "A": "diberi kekayaan tanpa usaha",
+        "B": "ditinggikan derajatnya",
+        "C": "terbebas dari semua ujian",
+        "D": "selalu menjadi pemimpin"
+      },
+      "answer": "B",
+      "explanation": "Ayat tersebut menyatakan bahwa Allah meninggikan derajat orang-orang yang beriman dan orang-orang yang diberi ilmu."
+    },
+    {
+      "id": "PAI-002",
+      "chapter": 1,
+      "topic": "Q.S. az-Zumar [39]: 9",
+      "difficulty": "mudah",
+      "question": "Pesan utama Q.S. az-Zumar [39]: 9 tentang ilmu adalah ....",
+      "options": {
+        "A": "orang yang berilmu sama dengan yang tidak berilmu",
+        "B": "ilmu hanya diperlukan oleh orang dewasa",
+        "C": "orang yang mengetahui tidak sama dengan orang yang tidak mengetahui",
+        "D": "mencari ilmu hanya dilakukan di sekolah"
+      },
+      "answer": "C",
+      "explanation": "Ayat ini membandingkan orang yang mengetahui dengan orang yang tidak mengetahui dan mengajak manusia mengambil pelajaran."
+    },
+    {
+      "id": "PAI-003",
+      "chapter": 1,
+      "topic": "Hadis mencari ilmu",
+      "difficulty": "sedang",
+      "question": "Hadis riwayat Muslim yang dibahas dalam bab ini mengajarkan bahwa orang yang menempuh jalan untuk mencari ilmu akan ....",
+      "options": {
+        "A": "dimudahkan jalan menuju surga",
+        "B": "terhindar dari kewajiban beribadah",
+        "C": "mendapat harta secara langsung",
+        "D": "tidak perlu berusaha lagi"
+      },
+      "answer": "A",
+      "explanation": "Hadis tentang keutamaan mencari ilmu menyampaikan bahwa Allah memudahkan jalan menuju surga bagi orang yang menempuh jalan untuk memperoleh ilmu."
+    },
+    {
+      "id": "PAI-004",
+      "chapter": 1,
+      "topic": "Waqaf",
+      "difficulty": "sedang",
+      "question": "Dalam ilmu tajwid, waqaf berarti ....",
+      "options": {
+        "A": "memulai bacaan dari awal surah",
+        "B": "membaca dengan suara keras",
+        "C": "mengganti semua huruf tertentu",
+        "D": "berhenti sejenak pada bacaan sesuai tanda waqaf"
+      },
+      "answer": "D",
+      "explanation": "Waqaf adalah berhenti sejenak ketika membaca lafaz Al-Qur’an pada tempat yang memiliki tanda waqaf."
+    },
+    {
+      "id": "PAI-005",
+      "chapter": 1,
+      "topic": "Waqaf jaiz",
+      "difficulty": "sedang",
+      "question": "Tanda waqaf jaiz menunjukkan bahwa pembaca ....",
+      "options": {
+        "A": "wajib mengulang ayat",
+        "B": "boleh berhenti atau melanjutkan bacaan",
+        "C": "dilarang berhenti sama sekali",
+        "D": "harus membaca tanpa mengambil napas sampai akhir surah"
+      },
+      "answer": "B",
+      "explanation": "Waqaf jaiz berarti boleh berhenti dan boleh pula melanjutkan bacaan."
+    },
+    {
+      "id": "PAI-006",
+      "chapter": 1,
+      "topic": "Saktah",
+      "difficulty": "sedang",
+      "question": "Saktah dalam bacaan Al-Qur’an adalah ....",
+      "options": {
+        "A": "berhenti sejenak tanpa mengambil napas",
+        "B": "berhenti lama sambil berbicara",
+        "C": "mengulang satu halaman",
+        "D": "menyambung dua surah tanpa jeda"
+      },
+      "answer": "A",
+      "explanation": "Saktah adalah berhenti sejenak tanpa mengambil napas, kemudian melanjutkan bacaan."
+    },
+    {
+      "id": "PAI-007",
+      "chapter": 1,
+      "topic": "Adab menuntut ilmu",
+      "difficulty": "mudah",
+      "question": "Contoh perilaku yang sesuai dengan adab pencari ilmu adalah ....",
+      "options": {
+        "A": "meremehkan teman yang belum paham",
+        "B": "belajar hanya ketika ada hadiah",
+        "C": "menghormati guru dan tetap rendah hati",
+        "D": "menggunakan ilmu untuk menyombongkan diri"
+      },
+      "answer": "C",
+      "explanation": "Menghormati guru, rendah hati, tekun, dan mengamalkan ilmu termasuk sikap yang ditekankan dalam bab mencari ilmu."
+    },
+    {
+      "id": "PAI-008",
+      "chapter": 1,
+      "topic": "Mengamalkan ilmu",
+      "difficulty": "sedang",
+      "question": "Sikap yang tepat setelah memperoleh ilmu yang bermanfaat adalah ....",
+      "options": {
+        "A": "menyimpannya agar orang lain tidak tahu",
+        "B": "merasa paling benar",
+        "C": "mengabaikan nasihat guru",
+        "D": "mengamalkannya dan membagikannya dengan cara yang baik"
+      },
+      "answer": "D",
+      "explanation": "Ilmu seharusnya diamalkan dan dapat diajarkan atau dibagikan untuk memberi manfaat kepada orang lain."
+    },
+    {
+      "id": "PAI-009",
+      "chapter": 2,
+      "topic": "Kiamat sugra dan kubra",
+      "difficulty": "mudah",
+      "question": "Peristiwa yang disebut kiamat kubra adalah ....",
+      "options": {
+        "A": "kematian satu orang",
+        "B": "kehancuran alam semesta secara menyeluruh",
+        "C": "bencana yang terjadi di satu wilayah",
+        "D": "pergantian siang dan malam"
+      },
+      "answer": "B",
+      "explanation": "Kiamat kubra adalah kiamat besar berupa kehancuran alam semesta dan seluruh isinya."
+    },
+    {
+      "id": "PAI-010",
+      "chapter": 2,
+      "topic": "Kiamat sugra dan kubra",
+      "difficulty": "mudah",
+      "question": "Contoh kiamat sugra yang paling tepat adalah ....",
+      "options": {
+        "A": "kehancuran seluruh alam semesta",
+        "B": "tiupan sangkakala yang mengakhiri dunia",
+        "C": "kematian seseorang",
+        "D": "seluruh manusia dibangkitkan"
+      },
+      "answer": "C",
+      "explanation": "Kiamat sugra merupakan peristiwa berakhirnya kehidupan sebagian makhluk, contohnya kematian seseorang."
+    },
+    {
+      "id": "PAI-011",
+      "chapter": 2,
+      "topic": "Yaumul Barzakh",
+      "difficulty": "sedang",
+      "question": "Alam yang menjadi tempat penantian setelah manusia meninggal dan sebelum dibangkitkan disebut ....",
+      "options": {
+        "A": "alam barzakh",
+        "B": "Padang Mahsyar",
+        "C": "Yaumul Mizan",
+        "D": "Yaumul Jaza’"
+      },
+      "answer": "A",
+      "explanation": "Barzakh adalah alam perantara antara kehidupan dunia dan kebangkitan pada hari akhir."
+    },
+    {
+      "id": "PAI-012",
+      "chapter": 2,
+      "topic": "Yaumul Ba’ats",
+      "difficulty": "mudah",
+      "question": "Yaumul Ba’ats adalah hari ketika ....",
+      "options": {
+        "A": "seluruh amal ditimbang",
+        "B": "manusia dikumpulkan di Padang Mahsyar",
+        "C": "amal manusia diberi balasan",
+        "D": "manusia dibangkitkan dari alam kubur"
+      },
+      "answer": "D",
+      "explanation": "Ba’ats berarti kebangkitan manusia dari alam kubur setelah datangnya hari kiamat."
+    },
+    {
+      "id": "PAI-013",
+      "chapter": 2,
+      "topic": "Yaumul Mahsyar",
+      "difficulty": "mudah",
+      "question": "Hari dikumpulkannya seluruh manusia setelah dibangkitkan disebut ....",
+      "options": {
+        "A": "Yaumul Hisab",
+        "B": "Yaumul Mahsyar",
+        "C": "Yaumul Barzakh",
+        "D": "Yaumul Mizan"
+      },
+      "answer": "B",
+      "explanation": "Yaumul Mahsyar atau Yaumul Hasyr adalah hari dikumpulkannya seluruh manusia setelah kebangkitan."
+    },
+    {
+      "id": "PAI-014",
+      "chapter": 2,
+      "topic": "Yaumul Hisab",
+      "difficulty": "sedang",
+      "question": "Peristiwa perhitungan seluruh amal perbuatan manusia disebut ....",
+      "options": {
+        "A": "Yaumul Ba’ats",
+        "B": "Yaumul Jaza’",
+        "C": "Yaumul Hisab",
+        "D": "Yaumul Barzakh"
+      },
+      "answer": "C",
+      "explanation": "Hisab berarti perhitungan atau pemeriksaan amal manusia selama hidup di dunia."
+    },
+    {
+      "id": "PAI-015",
+      "chapter": 2,
+      "topic": "Yaumul Mizan",
+      "difficulty": "sedang",
+      "question": "Yaumul Mizan berkaitan dengan peristiwa ....",
+      "options": {
+        "A": "penimbangan amal manusia",
+        "B": "pengumpulan manusia",
+        "C": "kebangkitan dari kubur",
+        "D": "penantian di alam perantara"
+      },
+      "answer": "A",
+      "explanation": "Mizan berarti timbangan; Yaumul Mizan adalah hari penimbangan amal manusia."
+    },
+    {
+      "id": "PAI-016",
+      "chapter": 2,
+      "topic": "Mawas diri",
+      "difficulty": "sedang",
+      "question": "Sikap yang paling tepat sebagai bukti beriman kepada hari akhir adalah ....",
+      "options": {
+        "A": "menunda semua kebaikan",
+        "B": "merasa tidak perlu bertanggung jawab",
+        "C": "menganggap amal buruk tidak berpengaruh",
+        "D": "mengevaluasi diri dan memperbanyak amal saleh"
+      },
+      "answer": "D",
+      "explanation": "Keyakinan terhadap hari akhir mendorong mawas diri, bertanggung jawab, memperbanyak kebaikan, dan menjauhi dosa."
+    },
+    {
+      "id": "PAI-017",
+      "chapter": 3,
+      "topic": "Q.S. al-Hujurat [49]: 13",
+      "difficulty": "mudah",
+      "question": "Menurut Q.S. al-Hujurat [49]: 13, manusia diciptakan berbangsa-bangsa dan bersuku-suku agar ....",
+      "options": {
+        "A": "saling mengenal",
+        "B": "saling merendahkan",
+        "C": "membentuk kelompok yang saling bermusuhan",
+        "D": "mementingkan keturunan"
+      },
+      "answer": "A",
+      "explanation": "Ayat tersebut menjelaskan bahwa keberagaman manusia bertujuan agar mereka saling mengenal atau ta’aruf."
+    },
+    {
+      "id": "PAI-018",
+      "chapter": 3,
+      "topic": "Q.S. al-Hujurat [49]: 13",
+      "difficulty": "sedang",
+      "question": "Menurut Q.S. al-Hujurat [49]: 13, ukuran kemuliaan manusia di sisi Allah adalah ....",
+      "options": {
+        "A": "kekayaan",
+        "B": "keturunan",
+        "C": "ketakwaan",
+        "D": "jabatan"
+      },
+      "answer": "C",
+      "explanation": "Ayat tersebut menegaskan bahwa yang paling mulia di sisi Allah adalah orang yang paling bertakwa."
+    },
+    {
+      "id": "PAI-019",
+      "chapter": 3,
+      "topic": "Etika terhadap orang yang lebih tua",
+      "difficulty": "mudah",
+      "question": "Sikap yang sesuai dengan etika pergaulan kepada orang yang lebih tua adalah ....",
+      "options": {
+        "A": "memotong pembicaraan mereka",
+        "B": "bertutur kata sopan dan mendengarkan nasihat yang baik",
+        "C": "mengabaikan salam",
+        "D": "mengejek pendapat mereka"
+      },
+      "answer": "B",
+      "explanation": "Buku menekankan salam, sopan santun, rendah hati, menghormati, dan mendengarkan nasihat dalam kebaikan."
+    },
+    {
+      "id": "PAI-020",
+      "chapter": 3,
+      "topic": "Etika terhadap teman sebaya",
+      "difficulty": "mudah",
+      "question": "Ketika dua teman berselisih paham, tindakan yang sesuai etika Islami adalah ....",
+      "options": {
+        "A": "memperbesar masalah",
+        "B": "memihak tanpa mengetahui duduk perkara",
+        "C": "menyebarkan pertengkaran ke media sosial",
+        "D": "berusaha mendamaikan keduanya"
+      },
+      "answer": "D",
+      "explanation": "Salah satu etika terhadap teman sebaya adalah mendamaikan teman yang berselisih dan menghindari pertengkaran."
+    },
+    {
+      "id": "PAI-021",
+      "chapter": 3,
+      "topic": "Etika kepada yang lebih muda",
+      "difficulty": "mudah",
+      "question": "Perilaku yang tepat kepada orang yang lebih muda adalah ....",
+      "options": {
+        "A": "menyayangi dan membimbingnya",
+        "B": "merendahkannya",
+        "C": "mengambil haknya",
+        "D": "membiarkannya ketika membutuhkan pertolongan"
+      },
+      "answer": "A",
+      "explanation": "Ajaran pergaulan Islami mendorong kasih sayang kepada yang lebih muda dan menghormati hak orang lain."
+    },
+    {
+      "id": "PAI-022",
+      "chapter": 3,
+      "topic": "Etika pergaulan dengan lawan jenis",
+      "difficulty": "sedang",
+      "question": "Istilah khalwat dalam pembahasan etika pergaulan berarti ....",
+      "options": {
+        "A": "belajar bersama di kelas terbuka",
+        "B": "bertemu dalam kegiatan masyarakat",
+        "C": "berduaan secara tertutup/sepi dengan lawan jenis yang bukan mahram",
+        "D": "berdiskusi dalam kelompok dengan guru"
+      },
+      "answer": "C",
+      "explanation": "Khalwat adalah keadaan berduaan secara tertutup atau sepi antara laki-laki dan perempuan yang bukan mahram."
+    },
+    {
+      "id": "PAI-023",
+      "chapter": 3,
+      "topic": "Tabayyun",
+      "difficulty": "mudah",
+      "question": "Tabayyun berarti ....",
+      "options": {
+        "A": "menyebarkan berita secepatnya",
+        "B": "memeriksa kebenaran informasi",
+        "C": "menambah isi berita agar menarik",
+        "D": "menyimpan semua informasi tanpa membaca"
+      },
+      "answer": "B",
+      "explanation": "Tabayyun adalah memeriksa dan mengklarifikasi kebenaran berita sebelum mempercayai atau menyebarkannya."
+    },
+    {
+      "id": "PAI-024",
+      "chapter": 3,
+      "topic": "Komunikasi Islami",
+      "difficulty": "sedang",
+      "question": "Kamu menerima pesan berantai yang menuduh seseorang melakukan hal buruk, tetapi sumbernya tidak jelas. Sikap yang benar adalah ....",
+      "options": {
+        "A": "langsung meneruskan ke semua grup",
+        "B": "menambahkan cerita agar lebih meyakinkan",
+        "C": "menuduh orang tersebut di depan umum",
+        "D": "memeriksa sumber dan kebenarannya sebelum mengambil sikap"
+      },
+      "answer": "D",
+      "explanation": "Q.S. al-Hujurat [49]: 6 menjadi dasar pentingnya tabayyun agar berita yang belum benar tidak merugikan orang lain."
+    },
+    {
+      "id": "PAI-025",
+      "chapter": 4,
+      "topic": "Akikah",
+      "difficulty": "mudah",
+      "question": "Hukum akikah menurut materi buku PAI kelas IX adalah ....",
+      "options": {
+        "A": "sunah muakkad",
+        "B": "wajib bagi semua orang",
+        "C": "haram",
+        "D": "makruh dalam semua keadaan"
+      },
+      "answer": "A",
+      "explanation": "Buku menjelaskan akikah sebagai sunah muakkad, yaitu sunah yang sangat dianjurkan."
+    },
+    {
+      "id": "PAI-026",
+      "chapter": 4,
+      "topic": "Waktu akikah",
+      "difficulty": "sedang",
+      "question": "Waktu yang paling dianjurkan untuk melaksanakan akikah adalah ....",
+      "options": {
+        "A": "hari pertama sebelum bayi lahir",
+        "B": "hari ke-40 setelah kelahiran",
+        "C": "hari ketujuh setelah kelahiran",
+        "D": "hanya pada bulan Zulhijah"
+      },
+      "answer": "C",
+      "explanation": "Waktu yang dianjurkan dalam buku adalah hari ketujuh setelah kelahiran; buku juga menyebut pendapat hari ke-14 atau ke-21."
+    },
+    {
+      "id": "PAI-027",
+      "chapter": 4,
+      "topic": "Jumlah hewan akikah",
+      "difficulty": "mudah",
+      "question": "Jumlah kambing/domba untuk akikah anak laki-laki menurut materi buku adalah ....",
+      "options": {
+        "A": "satu ekor",
+        "B": "dua ekor",
+        "C": "tiga ekor",
+        "D": "empat ekor"
+      },
+      "answer": "B",
+      "explanation": "Materi buku menyebut dua ekor kambing/domba untuk anak laki-laki dan satu ekor untuk anak perempuan."
+    },
+    {
+      "id": "PAI-028",
+      "chapter": 4,
+      "topic": "Pembagian daging akikah",
+      "difficulty": "sedang",
+      "question": "Menurut anjuran dalam buku, daging akikah sebaiknya dibagikan dalam keadaan ....",
+      "options": {
+        "A": "masih hidup",
+        "B": "beku dan belum dimasak",
+        "C": "hanya untuk dijual",
+        "D": "sudah dimasak"
+      },
+      "answer": "D",
+      "explanation": "Buku menyebut daging akikah sebaiknya diberikan setelah dimasak; keluarga boleh memakan dan membagikannya."
+    },
+    {
+      "id": "PAI-029",
+      "chapter": 4,
+      "topic": "Waktu kurban",
+      "difficulty": "mudah",
+      "question": "Waktu penyembelihan hewan kurban dimulai setelah salat Iduladha pada tanggal ....",
+      "options": {
+        "A": "10 Zulhijah",
+        "B": "1 Zulhijah",
+        "C": "7 Zulhijah",
+        "D": "15 Zulhijah"
+      },
+      "answer": "A",
+      "explanation": "Penyembelihan kurban berlangsung setelah salat Iduladha tanggal 10 Zulhijah hingga akhir hari Tasyrik, 13 Zulhijah."
+    },
+    {
+      "id": "PAI-030",
+      "chapter": 4,
+      "topic": "Hari Tasyrik",
+      "difficulty": "sedang",
+      "question": "Hari Tasyrik yang termasuk waktu penyembelihan kurban adalah ....",
+      "options": {
+        "A": "8, 9, dan 10 Zulhijah",
+        "B": "10, 11, dan 12 Zulhijah saja",
+        "C": "11, 12, dan 13 Zulhijah",
+        "D": "14, 15, dan 16 Zulhijah"
+      },
+      "answer": "C",
+      "explanation": "Hari Tasyrik adalah tanggal 11, 12, dan 13 Zulhijah."
+    },
+    {
+      "id": "PAI-031",
+      "chapter": 4,
+      "topic": "Patungan hewan kurban",
+      "difficulty": "sedang",
+      "question": "Menurut hadis yang dicantumkan dalam buku, seekor sapi atau unta dapat digunakan untuk kurban sebanyak ....",
+      "options": {
+        "A": "dua orang",
+        "B": "tujuh orang",
+        "C": "sepuluh orang",
+        "D": "dua belas orang"
+      },
+      "answer": "B",
+      "explanation": "Hadis riwayat al-Bukhari dan Muslim dari Jabir bin Abdullah menyebut unta atau sapi untuk tujuh orang."
+    },
+    {
+      "id": "PAI-032",
+      "chapter": 4,
+      "topic": "Pembagian daging kurban",
+      "difficulty": "sedang",
+      "question": "Menurut uraian buku, daging kurban dibagikan kepada fakir miskin dalam keadaan ....",
+      "options": {
+        "A": "sudah dimasak seluruhnya",
+        "B": "hanya dibagikan kepada keluarga",
+        "C": "dijual terlebih dahulu",
+        "D": "mentah"
+      },
+      "answer": "D",
+      "explanation": "Buku menyebut daging kurban dibagikan kepada fakir miskin dalam keadaan mentah; orang yang berkurban boleh mengambil paling banyak sepertiganya."
+    },
+    {
+      "id": "PAI-033",
+      "chapter": 5,
+      "topic": "Berdirinya Daulah Usmani",
+      "difficulty": "mudah",
+      "question": "Tokoh yang menjadi pendiri Daulah Usmani adalah ....",
+      "options": {
+        "A": "Usman I",
+        "B": "Sulaiman Al-Qanuni",
+        "C": "Muhammad Al-Fatih",
+        "D": "Murad I"
+      },
+      "answer": "A",
+      "explanation": "Daulah Usmani didirikan oleh Usman I pada 1299 M."
+    },
+    {
+      "id": "PAI-034",
+      "chapter": 5,
+      "topic": "Ibu kota Daulah Usmani",
+      "difficulty": "sedang",
+      "question": "Urutan perpindahan ibu kota Daulah Usmani yang sesuai dengan buku adalah ....",
+      "options": {
+        "A": "Bursa–Sogut–Konstantinopel–Adrianopel",
+        "B": "Adrianopel–Bursa–Sogut–Konstantinopel",
+        "C": "Sogut–Bursa–Adrianopel–Konstantinopel",
+        "D": "Konstantinopel–Sogut–Bursa–Adrianopel"
+      },
+      "answer": "C",
+      "explanation": "Buku mencatat urutan ibu kota Sogut, Bursa, Adrianopel/Edirne, lalu Konstantinopel."
+    },
+    {
+      "id": "PAI-035",
+      "chapter": 5,
+      "topic": "Orkhan",
+      "difficulty": "sedang",
+      "question": "Salah satu kebijakan Orkhan dalam mengembangkan Daulah Usmani adalah ....",
+      "options": {
+        "A": "membubarkan seluruh pasukan",
+        "B": "membentuk pasukan khusus Inkisyariyah/Janissari",
+        "C": "memindahkan ibu kota ke Konstantinopel pada 1453",
+        "D": "menyusun Qanun Osmani"
+      },
+      "answer": "B",
+      "explanation": "Menurut buku, Orkhan membentuk Inkisyariyah/Janissari, yaitu pasukan khusus."
+    },
+    {
+      "id": "PAI-036",
+      "chapter": 5,
+      "topic": "Muhammad Al-Fatih",
+      "difficulty": "mudah",
+      "question": "Konstantinopel berhasil ditaklukkan oleh Muhammad Al-Fatih pada tahun ....",
+      "options": {
+        "A": "1299 M",
+        "B": "1326 M",
+        "C": "1402 M",
+        "D": "1453 M"
+      },
+      "answer": "D",
+      "explanation": "Muhammad II atau Muhammad Al-Fatih menaklukkan Konstantinopel pada 1453 M."
+    },
+    {
+      "id": "PAI-037",
+      "chapter": 5,
+      "topic": "Sulaiman Al-Qanuni",
+      "difficulty": "mudah",
+      "question": "Daulah Usmani mencapai puncak kejayaan pada masa pemerintahan ....",
+      "options": {
+        "A": "Sulaiman I/Al-Qanuni",
+        "B": "Usman I",
+        "C": "Bayazid II",
+        "D": "Salim II"
+      },
+      "answer": "A",
+      "explanation": "Buku menyebut masa Sulaiman I/Al-Qanuni (1520–1566 M.) sebagai puncak kejayaan Daulah Usmani."
+    },
+    {
+      "id": "PAI-038",
+      "chapter": 5,
+      "topic": "Julukan Al-Qanuni",
+      "difficulty": "sedang",
+      "question": "Julukan Al-Qanuni diberikan kepada Sulaiman I karena ....",
+      "options": {
+        "A": "mendirikan Daulah Usmani",
+        "B": "menaklukkan Konstantinopel",
+        "C": "berupaya menyempurnakan undang-undang/hukum Usmani",
+        "D": "memindahkan ibu kota ke Bursa"
+      },
+      "answer": "C",
+      "explanation": "Julukan Al-Qanuni berkaitan dengan upaya Sulaiman I menyempurnakan undang-undang/hukum Daulah Usmani."
+    },
+    {
+      "id": "PAI-039",
+      "chapter": 5,
+      "topic": "Kemunduran Daulah Usmani",
+      "difficulty": "sedang",
+      "question": "Menurut buku, Daulah Usmani mulai mengalami kemunduran signifikan setelah wafatnya ....",
+      "options": {
+        "A": "Usman I",
+        "B": "Sulaiman Al-Qanuni",
+        "C": "Muhammad Al-Fatih",
+        "D": "Orkhan"
+      },
+      "answer": "B",
+      "explanation": "Buku menjelaskan bahwa setelah Sulaiman Al-Qanuni wafat, Daulah Usmani mengalami kemunduran yang signifikan."
+    },
+    {
+      "id": "PAI-040",
+      "chapter": 5,
+      "topic": "Faktor kemunduran",
+      "difficulty": "sedang",
+      "question": "Berikut yang termasuk faktor kemunduran Daulah Usmani menurut buku adalah ....",
+      "options": {
+        "A": "pendidikan semakin merata",
+        "B": "persatuan wilayah semakin kuat",
+        "C": "biaya perang semakin kecil",
+        "D": "perpecahan di dalam wilayah Usmani"
+      },
+      "answer": "D",
+      "explanation": "Buku menyebut perpecahan internal, pendidikan yang tidak merata, kemerosotan akhlak sebagian pemimpin, kelemahan militer, dan biaya perang yang besar sebagai faktor kemunduran."
+    }
+  ]
+}

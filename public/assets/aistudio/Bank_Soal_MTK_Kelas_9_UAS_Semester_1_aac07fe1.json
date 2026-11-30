@@ -1,0 +1,625 @@
+{
+  "metadata": {
+    "title": "Paket Belajar Matematika Kelas IX SMP - UAS Semester 1",
+    "grade": "Kelas 9 SMP",
+    "exam": "Ujian Akhir Semester 1",
+    "language": "id-ID",
+    "question_count": 40,
+    "available_quiz_lengths": [
+      15,
+      25,
+      35,
+      40
+    ],
+    "source_basis": "Kisi-kisi guru dari foto yang dikirim pengguna; rumus diverifikasi dengan buku Matematika SMP/MTs Kelas IX (Kemendikbudristek, 2022).",
+    "notes": [
+      "Luas kubus ditafsirkan sebagai luas permukaan kubus.",
+      "Tabung dimasukkan dengan materi volume dan luas permukaan karena kisi-kisi hanya menuliskan 'tabung'.",
+      "Bola biasa belum terkonfirmasi; paket memuat luas permukaan dan volume bola pejal sebagai rumus umum kelas IX."
+    ]
+  },
+  "topics": [
+    {
+      "id": "solid_elements",
+      "name": "Unsur-unsur bangun ruang"
+    },
+    {
+      "id": "cube",
+      "name": "Kubus"
+    },
+    {
+      "id": "cuboid",
+      "name": "Balok"
+    },
+    {
+      "id": "pyramid",
+      "name": "Limas"
+    },
+    {
+      "id": "prism",
+      "name": "Prisma"
+    },
+    {
+      "id": "circle",
+      "name": "Lingkaran"
+    },
+    {
+      "id": "cylinder",
+      "name": "Tabung"
+    },
+    {
+      "id": "cone",
+      "name": "Kerucut"
+    },
+    {
+      "id": "translation",
+      "name": "Translasi"
+    },
+    {
+      "id": "sphere",
+      "name": "Bola"
+    }
+  ],
+  "questions": [
+    {
+      "id": "MTK9-001",
+      "topic": "Unsur bangun ruang",
+      "difficulty": "Mudah",
+      "question": "Berapa banyak rusuk yang dimiliki kubus?",
+      "options": {
+        "A": "12",
+        "B": "6",
+        "C": "8",
+        "D": "16"
+      },
+      "answer": "A",
+      "explanation": "Kubus mempunyai 6 sisi, 12 rusuk, dan 8 titik sudut."
+    },
+    {
+      "id": "MTK9-002",
+      "topic": "Unsur bangun ruang",
+      "difficulty": "Mudah",
+      "question": "Berapa banyak titik sudut pada balok?",
+      "options": {
+        "A": "6",
+        "B": "8",
+        "C": "10",
+        "D": "12"
+      },
+      "answer": "B",
+      "explanation": "Balok memiliki 8 titik sudut, 12 rusuk, dan 6 sisi."
+    },
+    {
+      "id": "MTK9-003",
+      "topic": "Unsur bangun ruang",
+      "difficulty": "Mudah",
+      "question": "Prisma segitiga memiliki berapa sisi?",
+      "options": {
+        "A": "4",
+        "B": "6",
+        "C": "5",
+        "D": "8"
+      },
+      "answer": "C",
+      "explanation": "Prisma segitiga memiliki 2 sisi berbentuk segitiga dan 3 sisi tegak, jadi total 5 sisi."
+    },
+    {
+      "id": "MTK9-004",
+      "topic": "Kubus",
+      "difficulty": "Mudah",
+      "question": "Sebuah kubus memiliki panjang rusuk 5 cm. Volume kubus tersebut adalah ...",
+      "options": {
+        "A": "25 cm³",
+        "B": "75 cm³",
+        "C": "100 cm³",
+        "D": "125 cm³"
+      },
+      "answer": "D",
+      "explanation": "V = s³ = 5³ = 125 cm³."
+    },
+    {
+      "id": "MTK9-005",
+      "topic": "Kubus",
+      "difficulty": "Mudah",
+      "question": "Panjang rusuk sebuah kubus 7 cm. Luas permukaannya adalah ...",
+      "options": {
+        "A": "294 cm²",
+        "B": "196 cm²",
+        "C": "343 cm²",
+        "D": "49 cm²"
+      },
+      "answer": "A",
+      "explanation": "L = 6s² = 6 × 7² = 6 × 49 = 294 cm²."
+    },
+    {
+      "id": "MTK9-006",
+      "topic": "Kubus",
+      "difficulty": "Sedang",
+      "question": "Volume sebuah kubus adalah 216 cm³. Panjang rusuknya adalah ...",
+      "options": {
+        "A": "4 cm",
+        "B": "6 cm",
+        "C": "5 cm",
+        "D": "8 cm"
+      },
+      "answer": "B",
+      "explanation": "s³ = 216, sehingga s = ∛216 = 6 cm."
+    },
+    {
+      "id": "MTK9-007",
+      "topic": "Balok",
+      "difficulty": "Mudah",
+      "question": "Balok memiliki panjang 8 cm, lebar 5 cm, dan tinggi 3 cm. Volumenya adalah ...",
+      "options": {
+        "A": "40 cm³",
+        "B": "80 cm³",
+        "C": "120 cm³",
+        "D": "160 cm³"
+      },
+      "answer": "C",
+      "explanation": "V = p × l × t = 8 × 5 × 3 = 120 cm³."
+    },
+    {
+      "id": "MTK9-008",
+      "topic": "Balok",
+      "difficulty": "Sedang",
+      "question": "Panjang, lebar, dan tinggi balok berturut-turut 6 cm, 4 cm, dan 3 cm. Luas permukaannya adalah ...",
+      "options": {
+        "A": "72 cm²",
+        "B": "96 cm²",
+        "C": "120 cm²",
+        "D": "108 cm²"
+      },
+      "answer": "D",
+      "explanation": "L = 2(pl + pt + lt) = 2(24 + 18 + 12) = 108 cm²."
+    },
+    {
+      "id": "MTK9-009",
+      "topic": "Balok",
+      "difficulty": "Sedang",
+      "question": "Volume balok 240 cm³. Jika panjangnya 10 cm dan lebarnya 6 cm, tingginya adalah ...",
+      "options": {
+        "A": "4 cm",
+        "B": "2 cm",
+        "C": "3 cm",
+        "D": "5 cm"
+      },
+      "answer": "A",
+      "explanation": "t = V ÷ (p × l) = 240 ÷ (10 × 6) = 4 cm."
+    },
+    {
+      "id": "MTK9-010",
+      "topic": "Limas",
+      "difficulty": "Sedang",
+      "question": "Limas beralas persegi dengan sisi alas 6 cm dan tinggi tegak 9 cm. Volume limas adalah ...",
+      "options": {
+        "A": "54 cm³",
+        "B": "108 cm³",
+        "C": "162 cm³",
+        "D": "324 cm³"
+      },
+      "answer": "B",
+      "explanation": "Luas alas = 6 × 6 = 36 cm². V = ⅓ × 36 × 9 = 108 cm³."
+    },
+    {
+      "id": "MTK9-011",
+      "topic": "Limas",
+      "difficulty": "Sedang",
+      "question": "Sebuah limas memiliki luas alas 48 cm² dan tinggi 10 cm. Volumenya adalah ...",
+      "options": {
+        "A": "120 cm³",
+        "B": "240 cm³",
+        "C": "160 cm³",
+        "D": "480 cm³"
+      },
+      "answer": "C",
+      "explanation": "V = ⅓ × luas alas × tinggi = ⅓ × 48 × 10 = 160 cm³."
+    },
+    {
+      "id": "MTK9-012",
+      "topic": "Limas",
+      "difficulty": "Sedang",
+      "question": "Volume limas 84 cm³ dan luas alasnya 28 cm². Tinggi limas adalah ...",
+      "options": {
+        "A": "6 cm",
+        "B": "8 cm",
+        "C": "12 cm",
+        "D": "9 cm"
+      },
+      "answer": "D",
+      "explanation": "t = 3V ÷ luas alas = (3 × 84) ÷ 28 = 9 cm."
+    },
+    {
+      "id": "MTK9-013",
+      "topic": "Prisma",
+      "difficulty": "Mudah",
+      "question": "Luas alas prisma 24 cm² dan tinggi prisma 10 cm. Volume prisma adalah ...",
+      "options": {
+        "A": "240 cm³",
+        "B": "120 cm³",
+        "C": "200 cm³",
+        "D": "340 cm³"
+      },
+      "answer": "A",
+      "explanation": "V = luas alas × tinggi prisma = 24 × 10 = 240 cm³."
+    },
+    {
+      "id": "MTK9-014",
+      "topic": "Prisma",
+      "difficulty": "Mudah",
+      "question": "Prisma memiliki alas persegi dengan sisi 5 cm dan tinggi prisma 8 cm. Volumenya adalah ...",
+      "options": {
+        "A": "100 cm³",
+        "B": "200 cm³",
+        "C": "150 cm³",
+        "D": "250 cm³"
+      },
+      "answer": "B",
+      "explanation": "Luas alas = 5 × 5 = 25 cm². V = 25 × 8 = 200 cm³."
+    },
+    {
+      "id": "MTK9-015",
+      "topic": "Prisma",
+      "difficulty": "Sulit",
+      "question": "Prisma segitiga memiliki alas segitiga siku-siku dengan sisi tegak 6 cm dan 8 cm serta sisi miring 10 cm. Tinggi prisma 12 cm. Luas permukaan prisma adalah ...",
+      "options": {
+        "A": "288 cm²",
+        "B": "312 cm²",
+        "C": "336 cm²",
+        "D": "360 cm²"
+      },
+      "answer": "C",
+      "explanation": "Luas alas segitiga = ½ × 6 × 8 = 24 cm². Keliling alas = 6 + 8 + 10 = 24 cm. Luas permukaan = 2 × 24 + 24 × 12 = 336 cm²."
+    },
+    {
+      "id": "MTK9-016",
+      "topic": "Prisma",
+      "difficulty": "Sedang",
+      "question": "Volume prisma 180 cm³ dan luas alasnya 15 cm². Tinggi prisma adalah ...",
+      "options": {
+        "A": "10 cm",
+        "B": "15 cm",
+        "C": "18 cm",
+        "D": "12 cm"
+      },
+      "answer": "D",
+      "explanation": "t = V ÷ luas alas = 180 ÷ 15 = 12 cm."
+    },
+    {
+      "id": "MTK9-017",
+      "topic": "Lingkaran",
+      "difficulty": "Mudah",
+      "question": "Jari-jari sebuah lingkaran 7 cm. Kelilingnya (gunakan π = 22/7) adalah ...",
+      "options": {
+        "A": "44 cm",
+        "B": "22 cm",
+        "C": "77 cm",
+        "D": "154 cm"
+      },
+      "answer": "A",
+      "explanation": "K = 2πr = 2 × 22/7 × 7 = 44 cm."
+    },
+    {
+      "id": "MTK9-018",
+      "topic": "Lingkaran",
+      "difficulty": "Mudah",
+      "question": "Diameter lingkaran 14 cm. Luasnya (gunakan π = 22/7) adalah ...",
+      "options": {
+        "A": "44 cm²",
+        "B": "154 cm²",
+        "C": "77 cm²",
+        "D": "308 cm²"
+      },
+      "answer": "B",
+      "explanation": "r = 14 ÷ 2 = 7 cm. L = πr² = 22/7 × 49 = 154 cm²."
+    },
+    {
+      "id": "MTK9-019",
+      "topic": "Lingkaran",
+      "difficulty": "Sedang",
+      "question": "Keliling lingkaran 31,4 cm. Jika π = 3,14, jari-jari lingkaran tersebut adalah ...",
+      "options": {
+        "A": "2 cm",
+        "B": "10 cm",
+        "C": "5 cm",
+        "D": "15 cm"
+      },
+      "answer": "C",
+      "explanation": "K = 2πr, jadi r = 31,4 ÷ (2 × 3,14) = 5 cm."
+    },
+    {
+      "id": "MTK9-020",
+      "topic": "Tabung",
+      "difficulty": "Sedang",
+      "question": "Tabung memiliki jari-jari 7 cm dan tinggi 10 cm. Volumenya (π = 22/7) adalah ...",
+      "options": {
+        "A": "770 cm³",
+        "B": "1.078 cm³",
+        "C": "3.080 cm³",
+        "D": "1.540 cm³"
+      },
+      "answer": "D",
+      "explanation": "V = πr²t = 22/7 × 7² × 10 = 1.540 cm³."
+    },
+    {
+      "id": "MTK9-021",
+      "topic": "Tabung",
+      "difficulty": "Sedang",
+      "question": "Tabung tertutup memiliki jari-jari 7 cm dan tinggi 10 cm. Luas permukaannya (π = 22/7) adalah ...",
+      "options": {
+        "A": "748 cm²",
+        "B": "440 cm²",
+        "C": "616 cm²",
+        "D": "880 cm²"
+      },
+      "answer": "A",
+      "explanation": "L = 2πr(r + t) = 2 × 22/7 × 7 × (7 + 10) = 748 cm²."
+    },
+    {
+      "id": "MTK9-022",
+      "topic": "Tabung",
+      "difficulty": "Sedang",
+      "question": "Tabung memiliki jari-jari 3,5 cm dan tinggi 10 cm. Volumenya (π = 22/7) adalah ...",
+      "options": {
+        "A": "192,5 cm³",
+        "B": "385 cm³",
+        "C": "770 cm³",
+        "D": "1.540 cm³"
+      },
+      "answer": "B",
+      "explanation": "V = πr²t = 22/7 × 3,5² × 10 = 385 cm³."
+    },
+    {
+      "id": "MTK9-023",
+      "topic": "Tabung",
+      "difficulty": "Sedang",
+      "question": "Volume tabung 616 cm³. Jika jari-jarinya 7 cm dan π = 22/7, tingginya adalah ...",
+      "options": {
+        "A": "2 cm",
+        "B": "3 cm",
+        "C": "4 cm",
+        "D": "6 cm"
+      },
+      "answer": "C",
+      "explanation": "t = V ÷ (πr²) = 616 ÷ (22/7 × 49) = 616 ÷ 154 = 4 cm."
+    },
+    {
+      "id": "MTK9-024",
+      "topic": "Kerucut",
+      "difficulty": "Sedang",
+      "question": "Kerucut memiliki jari-jari alas 7 cm dan tinggi 12 cm. Volumenya (π = 22/7) adalah ...",
+      "options": {
+        "A": "308 cm³",
+        "B": "462 cm³",
+        "C": "1.848 cm³",
+        "D": "616 cm³"
+      },
+      "answer": "D",
+      "explanation": "V = ⅓πr²t = ⅓ × 22/7 × 49 × 12 = 616 cm³."
+    },
+    {
+      "id": "MTK9-025",
+      "topic": "Kerucut",
+      "difficulty": "Sedang",
+      "question": "Kerucut memiliki jari-jari 3 cm dan tinggi 8 cm. Volumenya adalah ... (gunakan π = 3,14)",
+      "options": {
+        "A": "75,36 cm³",
+        "B": "25,12 cm³",
+        "C": "50,24 cm³",
+        "D": "226,08 cm³"
+      },
+      "answer": "A",
+      "explanation": "V = ⅓ × 3,14 × 3² × 8 = 24 × 3,14 = 75,36 cm³."
+    },
+    {
+      "id": "MTK9-026",
+      "topic": "Kerucut",
+      "difficulty": "Sedang",
+      "question": "Kerucut memiliki jari-jari 5 cm dan garis pelukis 13 cm. Tinggi kerucut adalah ...",
+      "options": {
+        "A": "8 cm",
+        "B": "12 cm",
+        "C": "10 cm",
+        "D": "18 cm"
+      },
+      "answer": "B",
+      "explanation": "r, t, dan garis pelukis membentuk segitiga siku-siku. t = √(13² − 5²) = √144 = 12 cm."
+    },
+    {
+      "id": "MTK9-027",
+      "topic": "Kerucut",
+      "difficulty": "Sedang",
+      "question": "Volume kerucut 308 cm³ dan jari-jarinya 7 cm. Jika π = 22/7, tinggi kerucut adalah ...",
+      "options": {
+        "A": "4 cm",
+        "B": "8 cm",
+        "C": "6 cm",
+        "D": "12 cm"
+      },
+      "answer": "C",
+      "explanation": "t = 3V ÷ (πr²) = 3 × 308 ÷ 154 = 6 cm."
+    },
+    {
+      "id": "MTK9-028",
+      "topic": "Bola",
+      "difficulty": "Sedang",
+      "question": "Jari-jari bola 7 cm. Luas permukaannya (π = 22/7) adalah ...",
+      "options": {
+        "A": "154 cm²",
+        "B": "308 cm²",
+        "C": "1.436 cm²",
+        "D": "616 cm²"
+      },
+      "answer": "D",
+      "explanation": "L = 4πr² = 4 × 22/7 × 49 = 616 cm²."
+    },
+    {
+      "id": "MTK9-029",
+      "topic": "Bola",
+      "difficulty": "Sedang",
+      "question": "Bola memiliki jari-jari 3 cm. Volume bola dalam bentuk π adalah ...",
+      "options": {
+        "A": "36π cm³",
+        "B": "9π cm³",
+        "C": "18π cm³",
+        "D": "27π cm³"
+      },
+      "answer": "A",
+      "explanation": "V = ⁴⁄₃πr³ = ⁴⁄₃ × π × 27 = 36π cm³."
+    },
+    {
+      "id": "MTK9-030",
+      "topic": "Bola",
+      "difficulty": "Sedang",
+      "question": "Sebuah bola pejal memiliki jari-jari 3 cm. Volumenya (gunakan π = 3,14) adalah ...",
+      "options": {
+        "A": "28,26 cm³",
+        "B": "113,04 cm³",
+        "C": "56,52 cm³",
+        "D": "226,08 cm³"
+      },
+      "answer": "B",
+      "explanation": "V = ⁴⁄₃πr³ = ⁴⁄₃ × 3,14 × 27 = 113,04 cm³."
+    },
+    {
+      "id": "MTK9-031",
+      "topic": "Bola",
+      "difficulty": "Sedang",
+      "question": "Diameter sebuah bola 10 cm. Luas permukaannya (π = 3,14) adalah ...",
+      "options": {
+        "A": "78,5 cm²",
+        "B": "157 cm²",
+        "C": "314 cm²",
+        "D": "628 cm²"
+      },
+      "answer": "C",
+      "explanation": "r = 10 ÷ 2 = 5 cm. L = 4πr² = 4 × 3,14 × 25 = 314 cm²."
+    },
+    {
+      "id": "MTK9-032",
+      "topic": "Translasi",
+      "difficulty": "Mudah",
+      "question": "Titik A(2, 3) ditranslasikan oleh vektor (4, −2). Koordinat bayangan A′ adalah ...",
+      "options": {
+        "A": "(−2, 5)",
+        "B": "(6, 5)",
+        "C": "(−6, 1)",
+        "D": "(6, 1)"
+      },
+      "answer": "D",
+      "explanation": "Tambahkan komponen translasi pada koordinat: A′ = (2 + 4, 3 − 2) = (6, 1)."
+    },
+    {
+      "id": "MTK9-033",
+      "topic": "Translasi",
+      "difficulty": "Mudah",
+      "question": "Titik P(−5, 4) digeser 3 satuan ke kanan dan 6 satuan ke bawah. Bayangannya adalah ...",
+      "options": {
+        "A": "(−2, −2)",
+        "B": "(−8, 10)",
+        "C": "(−2, 10)",
+        "D": "(−8, −2)"
+      },
+      "answer": "A",
+      "explanation": "Ke kanan berarti x ditambah 3, ke bawah berarti y dikurangi 6. P′ = (−5 + 3, 4 − 6) = (−2, −2)."
+    },
+    {
+      "id": "MTK9-034",
+      "topic": "Translasi",
+      "difficulty": "Mudah",
+      "question": "Titik Q(7, −2) ditranslasikan oleh vektor (−4, 5). Koordinat bayangannya adalah ...",
+      "options": {
+        "A": "(11, 3)",
+        "B": "(3, 3)",
+        "C": "(3, −7)",
+        "D": "(−3, 3)"
+      },
+      "answer": "B",
+      "explanation": "Q′ = (7 − 4, −2 + 5) = (3, 3)."
+    },
+    {
+      "id": "MTK9-035",
+      "topic": "Translasi",
+      "difficulty": "Sedang",
+      "question": "Titik A(1, 2) berpindah menjadi A′(5, −1). Vektor translasinya adalah ...",
+      "options": {
+        "A": "(−4, 3)",
+        "B": "(6, 1)",
+        "C": "(4, −3)",
+        "D": "(−6, −1)"
+      },
+      "answer": "C",
+      "explanation": "Komponen mendatar = 5 − 1 = 4 dan komponen tegak = −1 − 2 = −3. Jadi vektornya (4, −3)."
+    },
+    {
+      "id": "MTK9-036",
+      "topic": "Translasi",
+      "difficulty": "Sedang",
+      "question": "Segitiga ABC memiliki A(1, 1), B(3, 1), dan C(2, 4). Jika ditranslasikan oleh vektor (−2, 3), koordinat A′, B′, dan C′ adalah ...",
+      "options": {
+        "A": "A′(3, −2), B′(5, −2), C′(4, 1)",
+        "B": "A′(−1, −2), B′(1, −2), C′(0, 1)",
+        "C": "A′(1, 4), B′(3, 4), C′(2, 7)",
+        "D": "A′(−1, 4), B′(1, 4), C′(0, 7)"
+      },
+      "answer": "D",
+      "explanation": "Tambahkan (−2, 3) pada setiap titik: A′ = (−1, 4), B′ = (1, 4), C′ = (0, 7)."
+    },
+    {
+      "id": "MTK9-037",
+      "topic": "Translasi",
+      "difficulty": "Mudah",
+      "question": "Vektor translasi (0, −5) berarti suatu titik digeser ...",
+      "options": {
+        "A": "5 satuan ke bawah",
+        "B": "5 satuan ke kanan",
+        "C": "5 satuan ke kiri",
+        "D": "5 satuan ke atas"
+      },
+      "answer": "A",
+      "explanation": "Komponen x = 0 berarti tidak bergeser mendatar. Komponen y = −5 berarti bergeser 5 satuan ke bawah."
+    },
+    {
+      "id": "MTK9-038",
+      "topic": "Translasi",
+      "difficulty": "Mudah",
+      "question": "Pernyataan yang benar tentang translasi adalah ...",
+      "options": {
+        "A": "Mengubah ukuran bangun",
+        "B": "Menggeser bangun tanpa mengubah bentuk dan ukurannya",
+        "C": "Mengubah bentuk bangun",
+        "D": "Memutar bangun terhadap titik pusat"
+      },
+      "answer": "B",
+      "explanation": "Translasi hanya mengubah posisi dengan jarak dan arah tertentu. Bentuk, ukuran, serta orientasi bangun tetap."
+    },
+    {
+      "id": "MTK9-039",
+      "topic": "Translasi",
+      "difficulty": "Sedang",
+      "question": "Titik P(−2, −3) ditranslasikan menjadi P′(4, 1). Vektor translasinya adalah ...",
+      "options": {
+        "A": "(2, 4)",
+        "B": "(−6, −4)",
+        "C": "(6, 4)",
+        "D": "(−4, 6)"
+      },
+      "answer": "C",
+      "explanation": "a = 4 − (−2) = 6 dan b = 1 − (−3) = 4. Jadi vektor translasi (6, 4)."
+    },
+    {
+      "id": "MTK9-040",
+      "topic": "Translasi",
+      "difficulty": "Sedang",
+      "question": "Titik R(3, −4) ditranslasikan oleh vektor (−5, −2). Bayangan titik R adalah ...",
+      "options": {
+        "A": "(8, −2)",
+        "B": "(−2, 6)",
+        "C": "(2, −6)",
+        "D": "(−2, −6)"
+      },
+      "answer": "D",
+      "explanation": "R′ = (3 − 5, −4 − 2) = (−2, −6)."
+    }
+  ]
+}

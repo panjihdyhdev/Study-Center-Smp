@@ -1,0 +1,207 @@
+import React from 'react';
+import { BookOpen, Clock, Home, Settings } from 'lucide-react';
+import { AppRoute, navigateTo } from '../app/router';
+import { useStudy } from '../app/StudyContext';
+
+interface AppShellProps {
+  route: AppRoute;
+  children: React.ReactNode;
+}
+
+export const AppShell: React.FC<AppShellProps> = ({ route, children }) => {
+  const { activeSession, storageNotice, dismissStorageNotice } = useStudy();
+  const isSessionView = route.name === 'quiz-session';
+
+  const isActiveTab = (tab: 'home' | 'subjects' | 'history' | 'settings'): boolean => {
+    if (tab === 'home') return route.name === 'home';
+    if (tab === 'subjects') {
+      return (
+        route.name === 'subjects' ||
+        route.name === 'subject-detail' ||
+        route.name === 'materials' ||
+        route.name === 'quiz-setup'
+      );
+    }
+    if (tab === 'history') return route.name === 'history' || route.name === 'quiz-result';
+    return route.name === 'settings';
+  };
+
+  return (
+    <div className="min-h-dvh flex flex-col bg-[var(--cream)] text-[var(--charcoal)]">
+      {!isSessionView && (
+        <header className="sticky top-0 z-30 border-b border-[var(--line)] bg-[var(--milk)] no-copy">
+          <div className="mx-auto flex h-14 max-w-4xl items-center justify-between gap-6 px-4 sm:px-6">
+            <a
+              href="#/"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateTo({ name: 'home' });
+              }}
+              className="text-[17px] font-bold tracking-tight text-[var(--charcoal)] whitespace-nowrap shrink-0"
+            >
+              Study Center
+            </a>
+
+            <nav
+              aria-label="Navigasi utama"
+              className="hidden md:flex items-center gap-6 text-[14px] font-medium"
+            >
+              <button
+                type="button"
+                onClick={() => navigateTo({ name: 'home' })}
+                className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors cursor-pointer ${
+                  isActiveTab('home')
+                    ? 'border-[var(--pandan)] text-[var(--pandan-deep)] font-semibold'
+                    : 'border-transparent text-[var(--muted)] hover:text-[var(--charcoal)]'
+                }`}
+              >
+                Beranda
+              </button>
+              <button
+                type="button"
+                onClick={() => navigateTo({ name: 'subjects' })}
+                className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors cursor-pointer ${
+                  isActiveTab('subjects')
+                    ? 'border-[var(--pandan)] text-[var(--pandan-deep)] font-semibold'
+                    : 'border-transparent text-[var(--muted)] hover:text-[var(--charcoal)]'
+                }`}
+              >
+                Mapel
+              </button>
+              <button
+                type="button"
+                onClick={() => navigateTo({ name: 'history' })}
+                className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors cursor-pointer ${
+                  isActiveTab('history')
+                    ? 'border-[var(--pandan)] text-[var(--pandan-deep)] font-semibold'
+                    : 'border-transparent text-[var(--muted)] hover:text-[var(--charcoal)]'
+                }`}
+              >
+                Riwayat
+              </button>
+              <button
+                type="button"
+                onClick={() => navigateTo({ name: 'settings' })}
+                className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors cursor-pointer ${
+                  isActiveTab('settings')
+                    ? 'border-[var(--pandan)] text-[var(--pandan-deep)] font-semibold'
+                    : 'border-transparent text-[var(--muted)] hover:text-[var(--charcoal)]'
+                }`}
+              >
+                Pengaturan
+              </button>
+            </nav>
+
+            <div className="flex items-center shrink-0">
+              {activeSession ? (
+                <button
+                  type="button"
+                  onClick={() => navigateTo({ name: 'quiz-session' })}
+                  className="min-h-[38px] rounded-[8px] bg-[var(--pandan)] px-3.5 py-1.5 text-[14px] font-semibold text-[var(--btn-text)] hover:bg-[var(--pandan-deep)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  Lanjutkan
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => navigateTo({ name: 'quiz-setup' })}
+                  className="min-h-[38px] rounded-[8px] bg-[var(--pandan)] px-3.5 py-1.5 text-[14px] font-semibold text-[var(--btn-text)] hover:bg-[var(--pandan-deep)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  Mulai Latihan
+                </button>
+              )}
+            </div>
+          </div>
+        </header>
+      )}
+
+      {storageNotice && (
+        <div
+          role="status"
+          className="border-b border-[var(--line)] bg-[var(--wrong-bg)] px-4 py-2 text-[13px] text-[var(--wrong)] no-copy"
+        >
+          <div className="mx-auto flex max-w-4xl items-center justify-between gap-3">
+            <span>{storageNotice}</span>
+            <button
+              type="button"
+              onClick={dismissStorageNotice}
+              className="min-h-[32px] shrink-0 rounded-[6px] border border-[var(--wrong)]/30 px-2.5 py-1 text-[12px] font-medium cursor-pointer"
+            >
+              Tutup
+            </button>
+          </div>
+        </div>
+      )}
+
+      <main
+        className={`flex-1 mx-auto w-full max-w-4xl px-4 sm:px-6 ${
+          isSessionView ? 'py-4 sm:py-6' : 'pt-5 pb-24 md:pb-10'
+        }`}
+      >
+        {children}
+      </main>
+
+      {!isSessionView && (
+        <nav
+          aria-label="Navigasi bawah"
+          className="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-[var(--line)] bg-[var(--milk)] pb-safe no-copy"
+        >
+          <div className="grid grid-cols-4 h-[58px]">
+            <button
+              type="button"
+              onClick={() => navigateTo({ name: 'home' })}
+              className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium cursor-pointer ${
+                isActiveTab('home')
+                  ? 'text-[var(--pandan-deep)] font-semibold'
+                  : 'text-[var(--muted)]'
+              }`}
+              aria-current={isActiveTab('home') ? 'page' : undefined}
+            >
+              <Home className="h-5 w-5" aria-hidden="true" />
+              <span>Beranda</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => navigateTo({ name: 'subjects' })}
+              className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium cursor-pointer ${
+                isActiveTab('subjects')
+                  ? 'text-[var(--pandan-deep)] font-semibold'
+                  : 'text-[var(--muted)]'
+              }`}
+              aria-current={isActiveTab('subjects') ? 'page' : undefined}
+            >
+              <BookOpen className="h-5 w-5" aria-hidden="true" />
+              <span>Mapel</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => navigateTo({ name: 'history' })}
+              className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium cursor-pointer ${
+                isActiveTab('history')
+                  ? 'text-[var(--pandan-deep)] font-semibold'
+                  : 'text-[var(--muted)]'
+              }`}
+              aria-current={isActiveTab('history') ? 'page' : undefined}
+            >
+              <Clock className="h-5 w-5" aria-hidden="true" />
+              <span>Riwayat</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => navigateTo({ name: 'settings' })}
+              className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium cursor-pointer ${
+                isActiveTab('settings')
+                  ? 'text-[var(--pandan-deep)] font-semibold'
+                  : 'text-[var(--muted)]'
+              }`}
+              aria-current={isActiveTab('settings') ? 'page' : undefined}
+            >
+              <Settings className="h-5 w-5" aria-hidden="true" />
+              <span>Pengaturan</span>
+            </button>
+          </div>
+        </nav>
+      )}
+    </div>
+  );
+};
