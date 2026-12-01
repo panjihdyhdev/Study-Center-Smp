@@ -1,0 +1,1512 @@
+{
+  "title": "Bank Soal Pendidikan Pancasila Kelas IX SMP - UAS Semester 1",
+  "subject": "Pendidikan Pancasila",
+  "grade": 9,
+  "assessment": "Ujian Akhir Semester 1",
+  "scope_status": "Perkiraan berdasarkan urutan Bab 1-3 buku siswa kelas IX edisi revisi 2023; bukan kisi-kisi resmi sekolah.",
+  "source": {
+    "title": "Pendidikan Pancasila untuk SMP/MTs Kelas IX",
+    "authors": [
+      "Yudha Dana Prahara",
+      "Khoiriyaningsih",
+      "Anggi Afriansyah"
+    ],
+    "publisher": "Pusat Perbukuan",
+    "year": 2023,
+    "isbn": "978-623-194-635-5",
+    "chapters_used": [
+      "Bab 1",
+      "Bab 2",
+      "Bab 3"
+    ]
+  },
+  "summary": {
+    "multiple_choice_count": 50,
+    "essay_count": 10,
+    "total_multiple_choice_points": 50
+  },
+  "multiple_choice": [
+    {
+      "id": "PP9-UAS1-001",
+      "type": "multiple_choice",
+      "chapter": "Bab 1",
+      "difficulty": "mudah",
+      "question": "Pancasila dalam kehidupan bernegara berfungsi sebagai ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "dasar negara, pandangan hidup, dan ideologi negara"
+        },
+        {
+          "id": "B",
+          "text": "peraturan sekolah"
+        },
+        {
+          "id": "C",
+          "text": "pedoman satu kelompok masyarakat saja"
+        },
+        {
+          "id": "D",
+          "text": "pengganti seluruh peraturan daerah"
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Pancasila menjadi dasar negara, pandangan hidup bangsa, dan ideologi negara.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-002",
+      "type": "multiple_choice",
+      "chapter": "Bab 1",
+      "difficulty": "mudah",
+      "question": "Sikap yang paling sesuai dengan sila pertama Pancasila ketika memiliki teman berbeda agama adalah ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "memaksa teman mengikuti keyakinan kita"
+        },
+        {
+          "id": "B",
+          "text": "menghormati teman saat menjalankan ibadah"
+        },
+        {
+          "id": "C",
+          "text": "menghindari semua teman yang berbeda"
+        },
+        {
+          "id": "D",
+          "text": "melarang teman membicarakan agamanya"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Sila pertama mengajarkan ketakwaan dan penghormatan terhadap agama serta kepercayaan orang lain.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-003",
+      "type": "multiple_choice",
+      "chapter": "Bab 1",
+      "difficulty": "mudah",
+      "question": "Membantu teman yang kesulitan tanpa membedakan latar belakangnya merupakan penerapan sila ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "pertama"
+        },
+        {
+          "id": "B",
+          "text": "kedua"
+        },
+        {
+          "id": "C",
+          "text": "keempat"
+        },
+        {
+          "id": "D",
+          "text": "kelima"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Sila kedua menekankan nilai kemanusiaan, keadilan, dan perlakuan yang beradab.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-004",
+      "type": "multiple_choice",
+      "chapter": "Bab 1",
+      "difficulty": "mudah",
+      "question": "Musyawarah untuk menentukan ketua kelompok paling tepat mencerminkan sila ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "pertama"
+        },
+        {
+          "id": "B",
+          "text": "kedua"
+        },
+        {
+          "id": "C",
+          "text": "ketiga"
+        },
+        {
+          "id": "D",
+          "text": "keempat"
+        }
+      ],
+      "correct_answer": "D",
+      "explanation": "Sila keempat berkaitan dengan kerakyatan, musyawarah, dan perwakilan.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-005",
+      "type": "multiple_choice",
+      "chapter": "Bab 1",
+      "difficulty": "sedang",
+      "question": "Hubungan Pancasila dengan UUD NRI Tahun 1945 yang tepat adalah ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "Pancasila tidak berhubungan dengan konstitusi"
+        },
+        {
+          "id": "B",
+          "text": "UUD menjadi sumber nilai yang menggantikan Pancasila"
+        },
+        {
+          "id": "C",
+          "text": "nilai Pancasila dijabarkan dalam pasal-pasal UUD NRI Tahun 1945"
+        },
+        {
+          "id": "D",
+          "text": "Pancasila hanya berlaku sebelum Indonesia merdeka"
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Pancasila termuat dalam Pembukaan UUD dan nilai-nilainya dijabarkan dalam pasal-pasal UUD.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-006",
+      "type": "multiple_choice",
+      "chapter": "Bab 1",
+      "difficulty": "mudah",
+      "question": "Pancasila tercantum secara tertulis dalam Pembukaan UUD NRI Tahun 1945 pada alinea ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "pertama"
+        },
+        {
+          "id": "B",
+          "text": "kedua"
+        },
+        {
+          "id": "C",
+          "text": "ketiga"
+        },
+        {
+          "id": "D",
+          "text": "keempat"
+        }
+      ],
+      "correct_answer": "D",
+      "explanation": "Rumusan Pancasila terdapat pada alinea keempat Pembukaan UUD NRI Tahun 1945.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-007",
+      "type": "multiple_choice",
+      "chapter": "Bab 1",
+      "difficulty": "sedang",
+      "question": "Pasal 29 ayat (2) UUD NRI Tahun 1945 berhubungan erat dengan sila ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "Ketuhanan Yang Maha Esa"
+        },
+        {
+          "id": "B",
+          "text": "Kemanusiaan yang Adil dan Beradab"
+        },
+        {
+          "id": "C",
+          "text": "Persatuan Indonesia"
+        },
+        {
+          "id": "D",
+          "text": "Keadilan Sosial bagi Seluruh Rakyat Indonesia"
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Pasal 29 ayat (2) menjamin kemerdekaan penduduk untuk memeluk agama dan beribadah.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-008",
+      "type": "multiple_choice",
+      "chapter": "Bab 1",
+      "difficulty": "sedang",
+      "question": "Pemilihan umum yang dilaksanakan secara langsung, umum, bebas, rahasia, jujur, dan adil berkaitan dengan sila ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "pertama"
+        },
+        {
+          "id": "B",
+          "text": "kedua"
+        },
+        {
+          "id": "C",
+          "text": "keempat"
+        },
+        {
+          "id": "D",
+          "text": "kelima"
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Pemilu merupakan salah satu pelaksanaan demokrasi dan perwakilan yang berkaitan dengan sila keempat.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-009",
+      "type": "multiple_choice",
+      "chapter": "Bab 1",
+      "difficulty": "mudah",
+      "question": "Makna semboyan Bhinneka Tunggal Ika adalah ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "bersatu karena memiliki budaya yang sama"
+        },
+        {
+          "id": "B",
+          "text": "berbeda-beda tetapi tetap satu"
+        },
+        {
+          "id": "C",
+          "text": "perbedaan harus dihilangkan"
+        },
+        {
+          "id": "D",
+          "text": "setiap daerah berdiri sendiri"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Bhinneka Tunggal Ika berarti berbeda-beda tetapi tetap satu juga.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-010",
+      "type": "multiple_choice",
+      "chapter": "Bab 1",
+      "difficulty": "mudah",
+      "question": "Keberagaman Indonesia dapat menjadi kekuatan bangsa apabila masyarakat ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "saling menghormati dan bekerja sama"
+        },
+        {
+          "id": "B",
+          "text": "mengutamakan kelompok sendiri"
+        },
+        {
+          "id": "C",
+          "text": "menolak budaya daerah lain"
+        },
+        {
+          "id": "D",
+          "text": "membatasi pergaulan berdasarkan suku"
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Toleransi, saling menghormati, kerukunan, dan kerja sama memperkuat persatuan.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-011",
+      "type": "multiple_choice",
+      "chapter": "Bab 1",
+      "difficulty": "sedang",
+      "question": "Hubungan Pancasila dengan NKRI adalah ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "Pancasila hanya berlaku dalam keluarga"
+        },
+        {
+          "id": "B",
+          "text": "Pancasila menjadi dasar pembentukan dan pedoman penyelenggaraan NKRI"
+        },
+        {
+          "id": "C",
+          "text": "NKRI dapat berjalan tanpa dasar negara"
+        },
+        {
+          "id": "D",
+          "text": "Pancasila hanya digunakan dalam upacara"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Pancasila menjadi dasar pembentukan NKRI dan pedoman dalam penyelenggaraan negara.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-012",
+      "type": "multiple_choice",
+      "chapter": "Bab 1",
+      "difficulty": "mudah",
+      "question": "Berikut ini yang termasuk tujuan negara dalam alinea keempat Pembukaan UUD NRI Tahun 1945 adalah ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "mengutamakan kepentingan satu golongan"
+        },
+        {
+          "id": "B",
+          "text": "memajukan kesejahteraan umum"
+        },
+        {
+          "id": "C",
+          "text": "menghapus semua kebudayaan daerah"
+        },
+        {
+          "id": "D",
+          "text": "membatasi pendidikan masyarakat"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Salah satu tujuan negara adalah memajukan kesejahteraan umum.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-013",
+      "type": "multiple_choice",
+      "chapter": "Bab 1",
+      "difficulty": "mudah",
+      "question": "Contoh penerapan sila ketiga di sekolah adalah ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "menghargai teman dari daerah lain dan bekerja sama"
+        },
+        {
+          "id": "B",
+          "text": "memilih teman hanya dari suku yang sama"
+        },
+        {
+          "id": "C",
+          "text": "memaksakan pendapat saat rapat"
+        },
+        {
+          "id": "D",
+          "text": "mengejek bahasa daerah teman"
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Sila ketiga menekankan persatuan Indonesia di tengah perbedaan.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-014",
+      "type": "multiple_choice",
+      "chapter": "Bab 1",
+      "difficulty": "sulit",
+      "question": "Mengapa Pembukaan UUD NRI Tahun 1945 tidak boleh diganti menurut penjelasan buku?",
+      "options": [
+        {
+          "id": "A",
+          "text": "karena tidak pernah dibaca masyarakat"
+        },
+        {
+          "id": "B",
+          "text": "karena memuat Pancasila dan cita-cita/tujuan berdirinya NKRI"
+        },
+        {
+          "id": "C",
+          "text": "karena hanya berisi aturan pemilu"
+        },
+        {
+          "id": "D",
+          "text": "karena dibuat oleh pemerintah daerah"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Pembukaan memuat Pancasila sebagai dasar negara serta cita-cita dan tujuan berdirinya NKRI.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-015",
+      "type": "multiple_choice",
+      "chapter": "Bab 1",
+      "difficulty": "mudah",
+      "question": "Sikap yang bertentangan dengan semangat Bhinneka Tunggal Ika adalah ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "menghargai tradisi daerah lain"
+        },
+        {
+          "id": "B",
+          "text": "bergotong royong di lingkungan"
+        },
+        {
+          "id": "C",
+          "text": "mendiskriminasi teman karena perbedaan agama"
+        },
+        {
+          "id": "D",
+          "text": "menjaga kerukunan"
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Diskriminasi merusak toleransi dan persatuan dalam keberagaman.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-016",
+      "type": "multiple_choice",
+      "chapter": "Bab 2",
+      "difficulty": "mudah",
+      "question": "Hak adalah ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "sesuatu yang semestinya diterima atau dimiliki seseorang"
+        },
+        {
+          "id": "B",
+          "text": "sesuatu yang selalu boleh diabaikan"
+        },
+        {
+          "id": "C",
+          "text": "hukuman bagi pelanggar aturan"
+        },
+        {
+          "id": "D",
+          "text": "perintah yang hanya berlaku untuk pejabat"
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Hak merupakan sesuatu yang semestinya diterima/dimiliki dan dilindungi hukum.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-017",
+      "type": "multiple_choice",
+      "chapter": "Bab 2",
+      "difficulty": "mudah",
+      "question": "Kewajiban adalah ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "sesuatu yang dapat dilakukan jika sedang ingin"
+        },
+        {
+          "id": "B",
+          "text": "sesuatu yang harus dilaksanakan dengan tanggung jawab"
+        },
+        {
+          "id": "C",
+          "text": "hadiah dari pemerintah"
+        },
+        {
+          "id": "D",
+          "text": "kebebasan tanpa batas"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Kewajiban merupakan sesuatu yang harus dilaksanakan.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-018",
+      "type": "multiple_choice",
+      "chapter": "Bab 2",
+      "difficulty": "mudah",
+      "question": "Contoh keseimbangan hak dan kewajiban siswa di sekolah adalah ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "menuntut fasilitas tetapi merusaknya"
+        },
+        {
+          "id": "B",
+          "text": "memperoleh pembelajaran dan menaati tata tertib"
+        },
+        {
+          "id": "C",
+          "text": "ingin nilai tinggi tanpa belajar"
+        },
+        {
+          "id": "D",
+          "text": "menggunakan perpustakaan tetapi tidak menjaga buku"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Siswa berhak memperoleh pendidikan dan berkewajiban belajar serta menaati aturan.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-019",
+      "type": "multiple_choice",
+      "chapter": "Bab 2",
+      "difficulty": "mudah",
+      "question": "Contoh hak anak di lingkungan keluarga adalah ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "membantu membersihkan rumah"
+        },
+        {
+          "id": "B",
+          "text": "menaati kesepakatan keluarga"
+        },
+        {
+          "id": "C",
+          "text": "mendapat kasih sayang dan perlindungan"
+        },
+        {
+          "id": "D",
+          "text": "menjaga nama baik keluarga"
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Kasih sayang dan perlindungan merupakan contoh hak anak dalam keluarga.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-020",
+      "type": "multiple_choice",
+      "chapter": "Bab 2",
+      "difficulty": "mudah",
+      "question": "Kewajiban siswa yang tepat di sekolah adalah ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "mendapatkan pengajaran"
+        },
+        {
+          "id": "B",
+          "text": "menggunakan fasilitas belajar"
+        },
+        {
+          "id": "C",
+          "text": "menjaga fasilitas sekolah"
+        },
+        {
+          "id": "D",
+          "text": "mendapat perlakuan adil"
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Menjaga fasilitas sekolah merupakan kewajiban, sedangkan tiga pilihan lainnya adalah hak.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-021",
+      "type": "multiple_choice",
+      "chapter": "Bab 2",
+      "difficulty": "mudah",
+      "question": "Pasal 31 ayat (1) UUD NRI Tahun 1945 mengatur hak warga negara untuk ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "mendapat pendidikan"
+        },
+        {
+          "id": "B",
+          "text": "mendapat pekerjaan"
+        },
+        {
+          "id": "C",
+          "text": "memeluk agama"
+        },
+        {
+          "id": "D",
+          "text": "ikut pemilu"
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Pasal 31 ayat (1) menyatakan setiap warga negara berhak mendapat pendidikan.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-022",
+      "type": "multiple_choice",
+      "chapter": "Bab 2",
+      "difficulty": "sedang",
+      "question": "Hak atas pekerjaan dan penghidupan yang layak bagi kemanusiaan tercantum dalam ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "Pasal 27 ayat (1)"
+        },
+        {
+          "id": "B",
+          "text": "Pasal 27 ayat (2)"
+        },
+        {
+          "id": "C",
+          "text": "Pasal 28A"
+        },
+        {
+          "id": "D",
+          "text": "Pasal 31 ayat (1)"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Pasal 27 ayat (2) mengatur hak atas pekerjaan dan penghidupan yang layak.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-023",
+      "type": "multiple_choice",
+      "chapter": "Bab 2",
+      "difficulty": "sedang",
+      "question": "Pasal 27 ayat (1) UUD NRI Tahun 1945 menegaskan bahwa warga negara ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "memiliki kedudukan sama dalam hukum dan wajib menjunjung hukum"
+        },
+        {
+          "id": "B",
+          "text": "bebas melanggar hukum"
+        },
+        {
+          "id": "C",
+          "text": "tidak perlu menaati pemerintahan"
+        },
+        {
+          "id": "D",
+          "text": "hanya pejabat yang wajib menaati hukum"
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Pasal 27 ayat (1) memuat persamaan kedudukan dan kewajiban menjunjung hukum/pemerintahan.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-024",
+      "type": "multiple_choice",
+      "chapter": "Bab 2",
+      "difficulty": "sedang",
+      "question": "Pasal 27 ayat (3) mengatur bahwa setiap warga negara ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "wajib mengikuti pendidikan tinggi"
+        },
+        {
+          "id": "B",
+          "text": "berhak dan wajib ikut serta dalam upaya pembelaan negara"
+        },
+        {
+          "id": "C",
+          "text": "wajib menjadi anggota polisi"
+        },
+        {
+          "id": "D",
+          "text": "berhak memperoleh informasi rahasia"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Pasal 27 ayat (3) memuat hak dan kewajiban ikut serta dalam pembelaan negara.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-025",
+      "type": "multiple_choice",
+      "chapter": "Bab 2",
+      "difficulty": "sedang",
+      "question": "Pasal 28J ayat (1) mengharuskan setiap orang untuk ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "menghormati hak asasi manusia orang lain"
+        },
+        {
+          "id": "B",
+          "text": "memiliki pendapat yang sama"
+        },
+        {
+          "id": "C",
+          "text": "menyerahkan seluruh haknya kepada negara"
+        },
+        {
+          "id": "D",
+          "text": "tidak menyampaikan kritik"
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Pasal 28J ayat (1) mewajibkan setiap orang menghormati HAM orang lain.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-026",
+      "type": "multiple_choice",
+      "chapter": "Bab 2",
+      "difficulty": "sedang",
+      "question": "Hak anak untuk tumbuh dan berkembang serta mendapat perlindungan dari kekerasan dan diskriminasi tercantum dalam ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "Pasal 28A"
+        },
+        {
+          "id": "B",
+          "text": "Pasal 28B ayat (2)"
+        },
+        {
+          "id": "C",
+          "text": "Pasal 28D ayat (1)"
+        },
+        {
+          "id": "D",
+          "text": "Pasal 30 ayat (1)"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Pasal 28B ayat (2) mengatur hak anak atas kelangsungan hidup, tumbuh, berkembang, dan perlindungan.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-027",
+      "type": "multiple_choice",
+      "chapter": "Bab 2",
+      "difficulty": "sulit",
+      "question": "Pasal 28D ayat (1) berkaitan dengan hak atas ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "perlakuan yang sama di hadapan hukum dan kepastian hukum yang adil"
+        },
+        {
+          "id": "B",
+          "text": "kebebasan mendirikan negara"
+        },
+        {
+          "id": "C",
+          "text": "pemilihan kepala kelas"
+        },
+        {
+          "id": "D",
+          "text": "penghapusan semua kewajiban"
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Pasal 28D ayat (1) mengatur pengakuan, jaminan, perlindungan, kepastian hukum yang adil, serta perlakuan sama di hadapan hukum.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-028",
+      "type": "multiple_choice",
+      "chapter": "Bab 2",
+      "difficulty": "sedang",
+      "question": "Pasal 29 ayat (2) menjamin ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "hak atas pekerjaan"
+        },
+        {
+          "id": "B",
+          "text": "kemerdekaan penduduk memeluk agama dan beribadah"
+        },
+        {
+          "id": "C",
+          "text": "hak atas pendidikan"
+        },
+        {
+          "id": "D",
+          "text": "kewajiban membayar pajak"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Pasal 29 ayat (2) menjamin kebebasan memeluk agama dan beribadah.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-029",
+      "type": "multiple_choice",
+      "chapter": "Bab 2",
+      "difficulty": "sedang",
+      "question": "Salah satu kewajiban asasi adalah ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "menghormati hak asasi orang lain"
+        },
+        {
+          "id": "B",
+          "text": "memaksakan kehendak"
+        },
+        {
+          "id": "C",
+          "text": "menghalangi orang lain bersekolah"
+        },
+        {
+          "id": "D",
+          "text": "menolak semua peraturan"
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Kewajiban asasi harus dilaksanakan agar hak asasi setiap orang dapat dihormati.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-030",
+      "type": "multiple_choice",
+      "chapter": "Bab 2",
+      "difficulty": "sedang",
+      "question": "Seorang siswa mengejek temannya hingga temannya takut datang ke sekolah. Tindakan tersebut melanggar ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "hak teman untuk merasa aman dan dihormati"
+        },
+        {
+          "id": "B",
+          "text": "hak siswa untuk bermain"
+        },
+        {
+          "id": "C",
+          "text": "kewajiban sekolah mengadakan upacara"
+        },
+        {
+          "id": "D",
+          "text": "hak siswa memilih mata pelajaran"
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Perundungan merendahkan martabat dan mengganggu hak orang lain atas perlindungan dan rasa aman.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-031",
+      "type": "multiple_choice",
+      "chapter": "Bab 2",
+      "difficulty": "sedang",
+      "question": "Lembaga yang memiliki tugas utama memelihara keamanan dan ketertiban serta menegakkan hukum adalah ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "Kejaksaan"
+        },
+        {
+          "id": "B",
+          "text": "Polri"
+        },
+        {
+          "id": "C",
+          "text": "Advokat"
+        },
+        {
+          "id": "D",
+          "text": "DPR"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Polri bertugas memelihara keamanan/ketertiban, menegakkan hukum, melindungi, mengayomi, dan melayani masyarakat.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-032",
+      "type": "multiple_choice",
+      "chapter": "Bab 2",
+      "difficulty": "sedang",
+      "question": "Lembaga yang melaksanakan kekuasaan negara di bidang penuntutan adalah ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "Kejaksaan"
+        },
+        {
+          "id": "B",
+          "text": "Pengadilan Negeri sebagai gedung"
+        },
+        {
+          "id": "C",
+          "text": "Advokat"
+        },
+        {
+          "id": "D",
+          "text": "Kepolisian sekolah"
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Kejaksaan memiliki tugas di bidang penuntutan.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-033",
+      "type": "multiple_choice",
+      "chapter": "Bab 2",
+      "difficulty": "mudah",
+      "question": "Pejabat yang memimpin persidangan dan mengadili perkara sesuai kewenangannya adalah ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "advokat"
+        },
+        {
+          "id": "B",
+          "text": "hakim"
+        },
+        {
+          "id": "C",
+          "text": "saksi"
+        },
+        {
+          "id": "D",
+          "text": "jaksa sekolah"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Hakim memiliki kewenangan memimpin persidangan dan mengadili perkara.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-034",
+      "type": "multiple_choice",
+      "chapter": "Bab 2",
+      "difficulty": "mudah",
+      "question": "Profesi yang memberikan jasa dan bantuan hukum kepada orang yang membutuhkan adalah ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "advokat"
+        },
+        {
+          "id": "B",
+          "text": "petugas perpustakaan"
+        },
+        {
+          "id": "C",
+          "text": "kepala desa"
+        },
+        {
+          "id": "D",
+          "text": "wartawan"
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Advokat memberikan jasa hukum dan membantu penyelesaian persoalan hukum.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-035",
+      "type": "multiple_choice",
+      "chapter": "Bab 3",
+      "difficulty": "mudah",
+      "question": "Kemerdekaan berpendapat berarti hak untuk ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "memaksakan pikiran kepada semua orang"
+        },
+        {
+          "id": "B",
+          "text": "menyampaikan ide atau pikiran secara lisan maupun tulisan"
+        },
+        {
+          "id": "C",
+          "text": "menyebarkan informasi tanpa memeriksa kebenarannya"
+        },
+        {
+          "id": "D",
+          "text": "menghina orang yang berbeda pendapat"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Kemerdekaan berpendapat adalah hak menyampaikan ide, gagasan, atau pikiran secara lisan maupun tulisan.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-036",
+      "type": "multiple_choice",
+      "chapter": "Bab 3",
+      "difficulty": "sedang",
+      "question": "Jaminan kebebasan berserikat, berkumpul, dan mengeluarkan pendapat terdapat dalam ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "Pasal 27 ayat (2)"
+        },
+        {
+          "id": "B",
+          "text": "Pasal 28E ayat (3)"
+        },
+        {
+          "id": "C",
+          "text": "Pasal 29 ayat (2)"
+        },
+        {
+          "id": "D",
+          "text": "Pasal 31 ayat (1)"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Pasal 28E ayat (3) secara khusus menjamin kebebasan berserikat, berkumpul, dan mengeluarkan pendapat.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-037",
+      "type": "multiple_choice",
+      "chapter": "Bab 3",
+      "difficulty": "sedang",
+      "question": "Pasal 28F UUD NRI Tahun 1945 mengatur hak untuk ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "berkomunikasi dan memperoleh/menyampaikan informasi"
+        },
+        {
+          "id": "B",
+          "text": "memilih pekerjaan saja"
+        },
+        {
+          "id": "C",
+          "text": "mendapat penghasilan layak"
+        },
+        {
+          "id": "D",
+          "text": "mendapat perlindungan anak"
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Pasal 28F menjamin hak berkomunikasi serta mencari, memperoleh, menyimpan, mengolah, dan menyampaikan informasi.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-038",
+      "type": "multiple_choice",
+      "chapter": "Bab 3",
+      "difficulty": "sedang",
+      "question": "Undang-undang yang mengatur kemerdekaan menyampaikan pendapat di muka umum adalah ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "UU Nomor 9 Tahun 1998"
+        },
+        {
+          "id": "B",
+          "text": "UU Nomor 14 Tahun 2008"
+        },
+        {
+          "id": "C",
+          "text": "UU Nomor 40 Tahun 1999"
+        },
+        {
+          "id": "D",
+          "text": "UU Nomor 2 Tahun 2002"
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "UU Nomor 9 Tahun 1998 membahas Kemerdekaan Menyampaikan Pendapat di Muka Umum.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-039",
+      "type": "multiple_choice",
+      "chapter": "Bab 3",
+      "difficulty": "mudah",
+      "question": "Sikap yang benar ketika menyampaikan kritik di media sosial adalah ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "menggunakan kata-kata kasar agar viral"
+        },
+        {
+          "id": "B",
+          "text": "menulis tuduhan tanpa bukti"
+        },
+        {
+          "id": "C",
+          "text": "menyampaikan fakta dengan bahasa santun dan bertanggung jawab"
+        },
+        {
+          "id": "D",
+          "text": "menyebarkan data pribadi orang lain"
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Kebebasan berpendapat harus disertai etika, tanggung jawab, dan penghormatan terhadap hak orang lain.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-040",
+      "type": "multiple_choice",
+      "chapter": "Bab 3",
+      "difficulty": "sedang",
+      "question": "Berikut yang BUKAN kewajiban warga negara saat menyampaikan pendapat menurut Pasal 6 UU Nomor 9 Tahun 1998 adalah ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "menghormati hak orang lain"
+        },
+        {
+          "id": "B",
+          "text": "menaati hukum"
+        },
+        {
+          "id": "C",
+          "text": "menjaga ketertiban umum"
+        },
+        {
+          "id": "D",
+          "text": "memaksakan pendapat kepada orang lain"
+        }
+      ],
+      "correct_answer": "D",
+      "explanation": "Pasal 6 mewajibkan penghormatan hak orang lain, aturan moral, hukum, ketertiban, dan persatuan; bukan memaksakan pendapat.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-041",
+      "type": "multiple_choice",
+      "chapter": "Bab 3",
+      "difficulty": "mudah",
+      "question": "Kegiatan arak-arakan di jalan umum untuk menyampaikan pendapat disebut ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "rapat umum"
+        },
+        {
+          "id": "B",
+          "text": "pawai"
+        },
+        {
+          "id": "C",
+          "text": "mimbar bebas"
+        },
+        {
+          "id": "D",
+          "text": "pertemuan tertutup"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Pawai merupakan penyampaian pendapat melalui arak-arakan di jalan umum.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-042",
+      "type": "multiple_choice",
+      "chapter": "Bab 3",
+      "difficulty": "mudah",
+      "question": "Pertemuan terbuka untuk menyampaikan pendapat dengan tema tertentu disebut ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "rapat umum"
+        },
+        {
+          "id": "B",
+          "text": "pawai"
+        },
+        {
+          "id": "C",
+          "text": "mimbar bebas"
+        },
+        {
+          "id": "D",
+          "text": "unjuk rasa tertutup"
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Rapat umum merupakan pertemuan terbuka dengan tema tertentu.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-043",
+      "type": "multiple_choice",
+      "chapter": "Bab 3",
+      "difficulty": "sedang",
+      "question": "Kegiatan penyampaian pendapat di muka umum secara bebas dan terbuka tanpa tema tertentu disebut ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "rapat umum"
+        },
+        {
+          "id": "B",
+          "text": "pawai"
+        },
+        {
+          "id": "C",
+          "text": "mimbar bebas"
+        },
+        {
+          "id": "D",
+          "text": "sidang tertutup"
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Mimbar bebas dilakukan secara bebas dan terbuka tanpa tema tertentu.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-044",
+      "type": "multiple_choice",
+      "chapter": "Bab 3",
+      "difficulty": "mudah",
+      "question": "Contoh penyampaian pendapat melalui media massa adalah ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "menulis opini di surat kabar"
+        },
+        {
+          "id": "B",
+          "text": "mengikuti piket kelas"
+        },
+        {
+          "id": "C",
+          "text": "membayar iuran kelas"
+        },
+        {
+          "id": "D",
+          "text": "mengikuti ujian"
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Pendapat dapat disampaikan secara lisan atau tulisan melalui media cetak maupun elektronik.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-045",
+      "type": "multiple_choice",
+      "chapter": "Bab 3",
+      "difficulty": "sedang",
+      "question": "Menurut materi buku, tempat berikut termasuk lokasi yang tidak boleh digunakan untuk penyampaian pendapat di muka umum, yaitu ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "lapangan umum"
+        },
+        {
+          "id": "B",
+          "text": "lingkungan istana kepresidenan"
+        },
+        {
+          "id": "C",
+          "text": "taman kota"
+        },
+        {
+          "id": "D",
+          "text": "halaman balai warga"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Buku mencantumkan lingkungan istana kepresidenan sebagai tempat yang dilarang untuk penyampaian pendapat di muka umum.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-046",
+      "type": "multiple_choice",
+      "chapter": "Bab 3",
+      "difficulty": "sedang",
+      "question": "Menurut daftar yang dipelajari dalam buku, penyampaian pendapat di muka umum juga tidak boleh dilakukan ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "pada siang hari"
+        },
+        {
+          "id": "B",
+          "text": "pada malam hari"
+        },
+        {
+          "id": "C",
+          "text": "pada hari sekolah"
+        },
+        {
+          "id": "D",
+          "text": "di ruang kelas saat diskusi"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Buku mencantumkan malam hari sebagai waktu yang dilarang untuk penyampaian pendapat di muka umum.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-047",
+      "type": "multiple_choice",
+      "chapter": "Bab 3",
+      "difficulty": "mudah",
+      "question": "Undang-undang yang menjadi dasar keterbukaan informasi publik adalah ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "UU Nomor 14 Tahun 2008"
+        },
+        {
+          "id": "B",
+          "text": "UU Nomor 9 Tahun 1998"
+        },
+        {
+          "id": "C",
+          "text": "UU Nomor 40 Tahun 1999"
+        },
+        {
+          "id": "D",
+          "text": "UU Nomor 2 Tahun 2002"
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "UU Nomor 14 Tahun 2008 mengatur Keterbukaan Informasi Publik.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-048",
+      "type": "multiple_choice",
+      "chapter": "Bab 3",
+      "difficulty": "sedang",
+      "question": "Keterbukaan informasi publik bertujuan antara lain ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "menghalangi partisipasi masyarakat"
+        },
+        {
+          "id": "B",
+          "text": "mendorong partisipasi dan transparansi dalam kebijakan publik"
+        },
+        {
+          "id": "C",
+          "text": "menyembunyikan seluruh kebijakan pemerintah"
+        },
+        {
+          "id": "D",
+          "text": "membatasi masyarakat mengetahui layanan publik"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Keterbukaan informasi menjamin hak mengetahui kebijakan dan mendorong partisipasi serta penyelenggaraan yang transparan dan akuntabel.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-049",
+      "type": "multiple_choice",
+      "chapter": "Bab 3",
+      "difficulty": "sedang",
+      "question": "Hak masyarakat terhadap informasi publik antara lain ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "mengubah dokumen pemerintah tanpa izin"
+        },
+        {
+          "id": "B",
+          "text": "memperoleh salinan informasi melalui permohonan sesuai aturan"
+        },
+        {
+          "id": "C",
+          "text": "membuka semua informasi yang dikecualikan"
+        },
+        {
+          "id": "D",
+          "text": "menggunakan informasi tanpa mencantumkan sumber"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Buku menyebut hak melihat/mengetahui, menghadiri pertemuan terbuka, meminta salinan sesuai aturan, dan menyebarluaskan sesuai ketentuan.",
+      "points": 1
+    },
+    {
+      "id": "PP9-UAS1-050",
+      "type": "multiple_choice",
+      "chapter": "Bab 3",
+      "difficulty": "mudah",
+      "question": "Fungsi utama LAPOR! dalam materi buku adalah ....",
+      "options": [
+        {
+          "id": "A",
+          "text": "menggantikan seluruh lembaga peradilan"
+        },
+        {
+          "id": "B",
+          "text": "menjadi saluran pengaduan, aspirasi, atau permintaan informasi terkait pelayanan publik"
+        },
+        {
+          "id": "C",
+          "text": "menentukan hasil pemilu"
+        },
+        {
+          "id": "D",
+          "text": "menerbitkan undang-undang"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "LAPOR! merupakan saluran bagi masyarakat untuk mengirim pengaduan, aspirasi, dan permintaan informasi kepada instansi terkait.",
+      "points": 1
+    }
+  ],
+  "essay": [
+    {
+      "id": "PP9-ESSAY-001",
+      "type": "essay",
+      "chapter": "Bab 1",
+      "question": "Jelaskan hubungan Pancasila dengan UUD NRI Tahun 1945!",
+      "answer_guideline": "Pancasila tercantum dalam Pembukaan UUD NRI Tahun 1945 dan menjadi dasar negara/sumber dari segala sumber hukum. Nilai-nilainya dijabarkan dalam pasal-pasal UUD. UUD merupakan konstitusi atau hukum dasar tertulis yang mengatur penyelenggaraan negara.",
+      "points": 4
+    },
+    {
+      "id": "PP9-ESSAY-002",
+      "type": "essay",
+      "chapter": "Bab 1",
+      "question": "Tuliskan empat tujuan negara yang terdapat dalam alinea keempat Pembukaan UUD NRI Tahun 1945!",
+      "answer_guideline": "Melindungi segenap bangsa Indonesia dan seluruh tumpah darah Indonesia; memajukan kesejahteraan umum; mencerdaskan kehidupan bangsa; ikut melaksanakan ketertiban dunia berdasarkan kemerdekaan, perdamaian abadi, dan keadilan sosial.",
+      "points": 4
+    },
+    {
+      "id": "PP9-ESSAY-003",
+      "type": "essay",
+      "chapter": "Bab 1",
+      "question": "Apa arti Bhinneka Tunggal Ika? Sebutkan tiga sikap untuk menjaga persatuan dalam keberagaman!",
+      "answer_guideline": "Artinya berbeda-beda tetapi tetap satu. Sikap: toleransi, saling menghormati/menghargai, hidup rukun, gotong royong, dan bekerja sama (sebutkan tiga).",
+      "points": 4
+    },
+    {
+      "id": "PP9-ESSAY-004",
+      "type": "essay",
+      "chapter": "Bab 2",
+      "question": "Jelaskan perbedaan hak dan kewajiban serta mengapa keduanya harus seimbang!",
+      "answer_guideline": "Hak adalah sesuatu yang semestinya diterima/dimiliki, sedangkan kewajiban adalah sesuatu yang harus dilakukan. Keduanya seimbang agar seseorang tidak hanya menuntut hak tetapi juga bertanggung jawab dan menghormati hak orang lain.",
+      "points": 4
+    },
+    {
+      "id": "PP9-ESSAY-005",
+      "type": "essay",
+      "chapter": "Bab 2",
+      "question": "Berikan masing-masing dua contoh hak dan kewajiban seorang siswa di sekolah!",
+      "answer_guideline": "Hak: memperoleh pembelajaran dan perlakuan adil/menggunakan fasilitas belajar. Kewajiban: belajar sungguh-sungguh, menaati tata tertib, menjaga fasilitas, menghormati guru/teman.",
+      "points": 4
+    },
+    {
+      "id": "PP9-ESSAY-006",
+      "type": "essay",
+      "chapter": "Bab 2",
+      "question": "Sebutkan isi pokok Pasal 27 ayat (1), Pasal 27 ayat (3), dan Pasal 31 ayat (1) UUD NRI Tahun 1945!",
+      "answer_guideline": "Pasal 27 ayat (1): persamaan kedudukan dalam hukum/pemerintahan dan wajib menjunjung hukum. Pasal 27 ayat (3): hak dan kewajiban ikut pembelaan negara. Pasal 31 ayat (1): hak warga negara mendapat pendidikan.",
+      "points": 6
+    },
+    {
+      "id": "PP9-ESSAY-007",
+      "type": "essay",
+      "chapter": "Bab 3",
+      "question": "Jelaskan makna kemerdekaan berpendapat dan mengapa kebebasan tersebut tidak boleh digunakan tanpa batas!",
+      "answer_guideline": "Hak menyampaikan ide/pikiran secara lisan atau tulisan. Tidak boleh tanpa batas karena harus menghormati hak orang lain, norma sosial, etika, keamanan/ketertiban, dan peraturan hukum.",
+      "points": 4
+    },
+    {
+      "id": "PP9-ESSAY-008",
+      "type": "essay",
+      "chapter": "Bab 3",
+      "question": "Sebutkan lima kewajiban warga negara ketika menyampaikan pendapat menurut Pasal 6 UU Nomor 9 Tahun 1998!",
+      "answer_guideline": "Menghormati hak/kebebasan orang lain; menghormati aturan moral; menaati hukum/peraturan; menjaga keamanan/ketertiban umum; menjaga persatuan dan kesatuan bangsa.",
+      "points": 5
+    },
+    {
+      "id": "PP9-ESSAY-009",
+      "type": "essay",
+      "chapter": "Bab 3",
+      "question": "Jelaskan perbedaan demonstrasi, pawai, rapat umum, dan mimbar bebas!",
+      "answer_guideline": "Demonstrasi: penyampaian pikiran secara demonstratif di muka umum; pawai: arak-arakan di jalan umum; rapat umum: pertemuan terbuka dengan tema tertentu; mimbar bebas: penyampaian pendapat terbuka tanpa tema tertentu.",
+      "points": 4
+    },
+    {
+      "id": "PP9-ESSAY-010",
+      "type": "essay",
+      "chapter": "Bab 3",
+      "question": "Apa yang dimaksud keterbukaan informasi publik? Sebutkan dua manfaatnya dan jelaskan fungsi LAPOR!",
+      "answer_guideline": "Keterbukaan informasi publik adalah keterbukaan informasi yang dikelola badan publik mengenai penyelenggaraan negara/kepentingan publik, kecuali informasi yang dikecualikan. Manfaat: masyarakat mengetahui kebijakan, partisipasi publik meningkat, transparansi dan akuntabilitas membaik. LAPOR! menjadi saluran aduan, aspirasi, atau permintaan informasi layanan publik.",
+      "points": 5
+    }
+  ]
+}

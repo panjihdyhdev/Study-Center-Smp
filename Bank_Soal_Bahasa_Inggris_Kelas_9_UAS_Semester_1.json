@@ -1,0 +1,804 @@
+{
+  "schema_version": "1.0",
+  "title": "Bank Soal Bahasa Inggris Kelas IX SMP - UAS Semester 1 (Perkiraan)",
+  "subject": "Bahasa Inggris",
+  "grade": "9 SMP",
+  "semester": 1,
+  "assessment": "Ujian Akhir Semester 1 - latihan, bukan soal resmi",
+  "source": {
+    "title": "English for Nusantara untuk SMP/MTs Kelas IX",
+    "publisher": "Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi",
+    "year": 2022,
+    "authors": "Ika Lestari Damayanti, Yusnita Febrianti, Pipit Prihartanti Suharto, Iyen Nurlaelawati, Aji Jehan Fellani, Hendra",
+    "isbn": "978-602-427-942-4",
+    "coverage_note": "Materi dirancang berdasarkan Chapter 1–3 dan penguatan Chapter 0. Chapter 1–2 merupakan prioritas inti; Chapter 3 merupakan perluasan berdasarkan kemungkinan urutan pembelajaran kelas. Bukan kisi-kisi resmi."
+  },
+  "counts": {
+    "multiple_choice": 40,
+    "short_answer": 10,
+    "total": 50
+  },
+  "instructions": "Kerjakan tanpa melihat correct_answer atau expected_answer. Gunakan pembahasan setelah selesai.",
+  "questions": [
+    {
+      "id": "ENG9-001",
+      "type": "multiple_choice",
+      "chapter": "Chapter 1",
+      "topic": "Noun groups",
+      "question": "Which phrase is a noun group?",
+      "options": {
+        "A": "runs quickly",
+        "B": "a long-nosed monkey",
+        "C": "is beautiful",
+        "D": "under the tree"
+      },
+      "correct_answer": "B",
+      "explanation": "“A long-nosed monkey” has a main noun (monkey) preceded by describing words.",
+      "difficulty": "easy",
+      "source_pages": "37–38"
+    },
+    {
+      "id": "ENG9-002",
+      "type": "multiple_choice",
+      "chapter": "Chapter 1",
+      "topic": "Noun groups",
+      "question": "In the phrase “a small reddish-brown orangutan”, what is the head noun?",
+      "options": {
+        "A": "small",
+        "B": "reddish-brown",
+        "C": "orangutan",
+        "D": "a"
+      },
+      "correct_answer": "C",
+      "explanation": "The head noun is the main noun being described: orangutan.",
+      "difficulty": "easy",
+      "source_pages": "37–38"
+    },
+    {
+      "id": "ENG9-003",
+      "type": "multiple_choice",
+      "chapter": "Chapter 1",
+      "topic": "Possessive adjectives",
+      "question": "“The birds spread ___ wings.” Which word completes the sentence?",
+      "options": {
+        "A": "their",
+        "B": "they",
+        "C": "them",
+        "D": "theirs"
+      },
+      "correct_answer": "A",
+      "explanation": "“Birds” is plural, so the possessive adjective is “their”.",
+      "difficulty": "easy",
+      "source_pages": "48–49"
+    },
+    {
+      "id": "ENG9-004",
+      "type": "multiple_choice",
+      "chapter": "Chapter 1",
+      "topic": "Has/have",
+      "question": "A gorilla ___ strong arms.",
+      "options": {
+        "A": "have",
+        "B": "has",
+        "C": "having",
+        "D": "had"
+      },
+      "correct_answer": "B",
+      "explanation": "“A gorilla” is third-person singular, so use “has”.",
+      "difficulty": "easy",
+      "source_pages": "49"
+    },
+    {
+      "id": "ENG9-005",
+      "type": "multiple_choice",
+      "chapter": "Chapter 1",
+      "topic": "Has/have",
+      "question": "Orangutans ___ long arms.",
+      "options": {
+        "A": "has",
+        "B": "is",
+        "C": "have",
+        "D": "was"
+      },
+      "correct_answer": "C",
+      "explanation": "“Orangutans” is plural, so use “have”.",
+      "difficulty": "easy",
+      "source_pages": "49"
+    },
+    {
+      "id": "ENG9-006",
+      "type": "multiple_choice",
+      "chapter": "Chapter 1",
+      "topic": "Passive voice",
+      "question": "Choose the correct passive form of “People protect the birds.”",
+      "options": {
+        "A": "The birds protect people.",
+        "B": "The birds are protected by people.",
+        "C": "The birds is protected by people.",
+        "D": "People are protected the birds."
+      },
+      "correct_answer": "B",
+      "explanation": "Present simple passive uses am/is/are + V3; “birds” takes “are”, and “protect” becomes “protected”.",
+      "difficulty": "medium",
+      "source_pages": "68–70"
+    },
+    {
+      "id": "ENG9-007",
+      "type": "multiple_choice",
+      "chapter": "Chapter 1",
+      "topic": "Passive voice",
+      "question": "Which sentence is written in the passive voice?",
+      "options": {
+        "A": "The students watch a video.",
+        "B": "The gorilla eats bamboo.",
+        "C": "The birds are protected by the ranger.",
+        "D": "The monkey climbs a tree."
+      },
+      "correct_answer": "C",
+      "explanation": "“Are protected” is be + past participle, indicating passive voice.",
+      "difficulty": "easy",
+      "source_pages": "68–70"
+    },
+    {
+      "id": "ENG9-008",
+      "type": "multiple_choice",
+      "chapter": "Chapter 1",
+      "topic": "Vocabulary",
+      "question": "The word “endangered” is closest in meaning to ....",
+      "options": {
+        "A": "very fast",
+        "B": "in danger of extinction",
+        "C": "easy to find",
+        "D": "very colorful"
+      },
+      "correct_answer": "B",
+      "explanation": "“Endangered” means at risk of becoming extinct or disappearing.",
+      "difficulty": "easy",
+      "source_pages": "30–35"
+    },
+    {
+      "id": "ENG9-009",
+      "type": "multiple_choice",
+      "chapter": "Chapter 1",
+      "topic": "Reading comprehension",
+      "question": "Read the text: “The bekantan is a reddish-brown monkey. It has a long nose and lives among mangrove trees.” What is the text mainly about?",
+      "options": {
+        "A": "A national park",
+        "B": "A type of Indonesian animal",
+        "C": "A trip to the beach",
+        "D": "A fantasy character"
+      },
+      "correct_answer": "B",
+      "explanation": "The sentences describe the bekantan, its appearance, and habitat.",
+      "difficulty": "easy",
+      "source_pages": "22–38"
+    },
+    {
+      "id": "ENG9-010",
+      "type": "multiple_choice",
+      "chapter": "Chapter 1",
+      "topic": "Possessive adjectives",
+      "question": "“An orangutan uses ___ arms to move between branches.”",
+      "options": {
+        "A": "its",
+        "B": "their",
+        "C": "our",
+        "D": "her"
+      },
+      "correct_answer": "A",
+      "explanation": "“An orangutan” is singular, so use “its”.",
+      "difficulty": "medium",
+      "source_pages": "48–49"
+    },
+    {
+      "id": "ENG9-011",
+      "type": "multiple_choice",
+      "chapter": "Chapter 1",
+      "topic": "Noun groups",
+      "question": "Choose the best noun group.",
+      "options": {
+        "A": "feathers colorful beautiful",
+        "B": "a beautiful colorful bird",
+        "C": "bird a beautiful",
+        "D": "beautiful is bird"
+      },
+      "correct_answer": "B",
+      "explanation": "Adjectives come before the noun in this noun group.",
+      "difficulty": "medium",
+      "source_pages": "37–38"
+    },
+    {
+      "id": "ENG9-012",
+      "type": "multiple_choice",
+      "chapter": "Chapter 1",
+      "topic": "Vocabulary",
+      "question": "A “predator” is an animal that ....",
+      "options": {
+        "A": "is hunted by all animals",
+        "B": "hunts other animals",
+        "C": "lives only in water",
+        "D": "cannot move"
+      },
+      "correct_answer": "B",
+      "explanation": "A predator is a hunter that preys on other animals.",
+      "difficulty": "easy",
+      "source_pages": "30–35"
+    },
+    {
+      "id": "ENG9-013",
+      "type": "multiple_choice",
+      "chapter": "Chapter 2",
+      "topic": "Simple past",
+      "question": "Last Sunday, we ___ to a national park.",
+      "options": {
+        "A": "go",
+        "B": "goes",
+        "C": "went",
+        "D": "going"
+      },
+      "correct_answer": "C",
+      "explanation": "“Last Sunday” signals the past; the V2 of “go” is “went”.",
+      "difficulty": "easy",
+      "source_pages": "78–91"
+    },
+    {
+      "id": "ENG9-014",
+      "type": "multiple_choice",
+      "chapter": "Chapter 2",
+      "topic": "Simple past negative",
+      "question": "She ___ see the rare bird yesterday.",
+      "options": {
+        "A": "doesn't",
+        "B": "didn't",
+        "C": "is not",
+        "D": "was not"
+      },
+      "correct_answer": "B",
+      "explanation": "A negative simple past sentence uses did not/didn’t + V1.",
+      "difficulty": "easy",
+      "source_pages": "78–91"
+    },
+    {
+      "id": "ENG9-015",
+      "type": "multiple_choice",
+      "chapter": "Chapter 2",
+      "topic": "Did + V1",
+      "question": "Choose the correct question.",
+      "options": {
+        "A": "Did you visited the park?",
+        "B": "Did you visit the park?",
+        "C": "Do you visited the park?",
+        "D": "Were you visit the park?"
+      },
+      "correct_answer": "B",
+      "explanation": "After “did”, use the base verb “visit”, not V2.",
+      "difficulty": "easy",
+      "source_pages": "78–91"
+    },
+    {
+      "id": "ENG9-016",
+      "type": "multiple_choice",
+      "chapter": "Chapter 2",
+      "topic": "Short answers",
+      "question": "“Did Monita go snorkeling?” “Yes, she ___.”",
+      "options": {
+        "A": "does",
+        "B": "was",
+        "C": "did",
+        "D": "is"
+      },
+      "correct_answer": "C",
+      "explanation": "The short answer to a “Did” question uses “did”.",
+      "difficulty": "easy",
+      "source_pages": "118–127"
+    },
+    {
+      "id": "ENG9-017",
+      "type": "multiple_choice",
+      "chapter": "Chapter 2",
+      "topic": "Irregular verbs",
+      "question": "What is the past form (V2) of “see”?",
+      "options": {
+        "A": "seed",
+        "B": "saw",
+        "C": "seen",
+        "D": "seeing"
+      },
+      "correct_answer": "B",
+      "explanation": "The simple past form of “see” is “saw”.",
+      "difficulty": "easy",
+      "source_pages": "90–127"
+    },
+    {
+      "id": "ENG9-018",
+      "type": "multiple_choice",
+      "chapter": "Chapter 2",
+      "topic": "Sequence connectors",
+      "question": "Which expression is commonly used to introduce the first event?",
+      "options": {
+        "A": "Finally",
+        "B": "First",
+        "C": "However",
+        "D": "Although"
+      },
+      "correct_answer": "B",
+      "explanation": "“First” signals the beginning of an event sequence.",
+      "difficulty": "easy",
+      "source_pages": "102–108"
+    },
+    {
+      "id": "ENG9-019",
+      "type": "multiple_choice",
+      "chapter": "Chapter 2",
+      "topic": "Recount structure",
+      "question": "Which part of a recount text introduces who, when, and where?",
+      "options": {
+        "A": "Orientation",
+        "B": "Resolution",
+        "C": "Complication",
+        "D": "Coda"
+      },
+      "correct_answer": "A",
+      "explanation": "Orientation introduces the participants, time, and place.",
+      "difficulty": "medium",
+      "source_pages": "115–138"
+    },
+    {
+      "id": "ENG9-020",
+      "type": "multiple_choice",
+      "chapter": "Chapter 2",
+      "topic": "Recount structure",
+      "question": "Which part tells the events in the order they happened?",
+      "options": {
+        "A": "Title",
+        "B": "Record of events",
+        "C": "Orientation",
+        "D": "Comment"
+      },
+      "correct_answer": "B",
+      "explanation": "The record of events contains the sequence of actions or experiences.",
+      "difficulty": "easy",
+      "source_pages": "115–138"
+    },
+    {
+      "id": "ENG9-021",
+      "type": "multiple_choice",
+      "chapter": "Chapter 2",
+      "topic": "Recount structure",
+      "question": "“It was an unforgettable holiday.” This sentence most likely belongs to the ....",
+      "options": {
+        "A": "orientation",
+        "B": "record of events",
+        "C": "comment",
+        "D": "complication"
+      },
+      "correct_answer": "C",
+      "explanation": "It gives the writer’s comment or impression about the experience.",
+      "difficulty": "medium",
+      "source_pages": "115–138"
+    },
+    {
+      "id": "ENG9-022",
+      "type": "multiple_choice",
+      "chapter": "Chapter 2",
+      "topic": "Past continuous",
+      "question": "Choose the correct completion: “At 7 p.m. yesterday, I ___ a book.”",
+      "options": {
+        "A": "read",
+        "B": "was reading",
+        "C": "reads",
+        "D": "am read"
+      },
+      "correct_answer": "B",
+      "explanation": "Past continuous uses was/were + verb-ing for an action in progress in the past.",
+      "difficulty": "medium",
+      "source_pages": "126–128"
+    },
+    {
+      "id": "ENG9-023",
+      "type": "multiple_choice",
+      "chapter": "Chapter 2",
+      "topic": "When/while",
+      "question": "“While I ___ swimming, I saw a sea turtle.”",
+      "options": {
+        "A": "am",
+        "B": "were",
+        "C": "was",
+        "D": "did"
+      },
+      "correct_answer": "C",
+      "explanation": "With “I”, past continuous uses “was” + verb-ing.",
+      "difficulty": "medium",
+      "source_pages": "126–128"
+    },
+    {
+      "id": "ENG9-024",
+      "type": "multiple_choice",
+      "chapter": "Chapter 2",
+      "topic": "When/while",
+      "question": "Choose the best word: “___ I was walking, it started to rain.”",
+      "options": {
+        "A": "While",
+        "B": "Did",
+        "C": "Was",
+        "D": "Does"
+      },
+      "correct_answer": "A",
+      "explanation": "“While” introduces the longer continuous action in this pattern.",
+      "difficulty": "medium",
+      "source_pages": "126–128"
+    },
+    {
+      "id": "ENG9-025",
+      "type": "multiple_choice",
+      "chapter": "Chapter 2",
+      "topic": "Reading comprehension",
+      "question": "Read: “Last week, Dina visited a national park. First, she watched the birds. After that, she took photos. Finally, she went home.” What did Dina do after watching the birds?",
+      "options": {
+        "A": "She went home.",
+        "B": "She took photos.",
+        "C": "She visited a museum.",
+        "D": "She went swimming."
+      },
+      "correct_answer": "B",
+      "explanation": "The text says “After that, she took photos.”",
+      "difficulty": "easy",
+      "source_pages": "78–141"
+    },
+    {
+      "id": "ENG9-026",
+      "type": "multiple_choice",
+      "chapter": "Chapter 2",
+      "topic": "Reading comprehension",
+      "question": "Read: “We arrived at the harbor at eight. Then, we took a boat to the island.” Where did the writer go after arriving at the harbor?",
+      "options": {
+        "A": "To a hotel by car",
+        "B": "To the island by boat",
+        "C": "To a forest on foot",
+        "D": "To a school by bus"
+      },
+      "correct_answer": "B",
+      "explanation": "The next event is taking a boat to the island.",
+      "difficulty": "easy",
+      "source_pages": "78–141"
+    },
+    {
+      "id": "ENG9-027",
+      "type": "multiple_choice",
+      "chapter": "Chapter 2",
+      "topic": "Grammar correction",
+      "question": "Which sentence is correct?",
+      "options": {
+        "A": "I didn't went there.",
+        "B": "I didn't go there.",
+        "C": "I don't went there.",
+        "D": "I wasn't go there."
+      },
+      "correct_answer": "B",
+      "explanation": "After “didn’t”, use the V1 form “go”.",
+      "difficulty": "easy",
+      "source_pages": "78–91"
+    },
+    {
+      "id": "ENG9-028",
+      "type": "multiple_choice",
+      "chapter": "Chapter 2",
+      "topic": "Past continuous + simple past",
+      "question": "Which sentence shows a longer action interrupted by a shorter action?",
+      "options": {
+        "A": "I swim every day.",
+        "B": "I was swimming when I saw a turtle.",
+        "C": "I will swim tomorrow.",
+        "D": "I am swimming now."
+      },
+      "correct_answer": "B",
+      "explanation": "“Was swimming” is the ongoing action; “saw” is the shorter past action.",
+      "difficulty": "medium",
+      "source_pages": "126–128"
+    },
+    {
+      "id": "ENG9-029",
+      "type": "multiple_choice",
+      "chapter": "Chapter 3",
+      "topic": "Was/were",
+      "question": "Andre ___ in the fantasy world.",
+      "options": {
+        "A": "were",
+        "B": "was",
+        "C": "are",
+        "D": "be"
+      },
+      "correct_answer": "B",
+      "explanation": "“Andre” is singular, so use “was”.",
+      "difficulty": "easy",
+      "source_pages": "149–166"
+    },
+    {
+      "id": "ENG9-030",
+      "type": "multiple_choice",
+      "chapter": "Chapter 3",
+      "topic": "Was/were",
+      "question": "The princess and the guards ___ brave.",
+      "options": {
+        "A": "was",
+        "B": "is",
+        "C": "were",
+        "D": "be"
+      },
+      "correct_answer": "C",
+      "explanation": "A plural subject uses “were”.",
+      "difficulty": "easy",
+      "source_pages": "149–166"
+    },
+    {
+      "id": "ENG9-031",
+      "type": "multiple_choice",
+      "chapter": "Chapter 3",
+      "topic": "Narrative structure",
+      "question": "Which part of a narrative introduces the characters and setting?",
+      "options": {
+        "A": "Complication",
+        "B": "Orientation",
+        "C": "Resolution",
+        "D": "Coda"
+      },
+      "correct_answer": "B",
+      "explanation": "Orientation introduces the story’s characters, setting, and opening situation.",
+      "difficulty": "easy",
+      "source_pages": "185–201"
+    },
+    {
+      "id": "ENG9-032",
+      "type": "multiple_choice",
+      "chapter": "Chapter 3",
+      "topic": "Narrative structure",
+      "question": "The main problem in a story usually appears in the ....",
+      "options": {
+        "A": "orientation",
+        "B": "complication",
+        "C": "resolution",
+        "D": "comment"
+      },
+      "correct_answer": "B",
+      "explanation": "Complication is the part where a problem or conflict develops.",
+      "difficulty": "easy",
+      "source_pages": "185–201"
+    },
+    {
+      "id": "ENG9-033",
+      "type": "multiple_choice",
+      "chapter": "Chapter 3",
+      "topic": "Narrative structure",
+      "question": "The part where the problem is solved is called ....",
+      "options": {
+        "A": "resolution",
+        "B": "orientation",
+        "C": "setting",
+        "D": "title"
+      },
+      "correct_answer": "A",
+      "explanation": "Resolution tells how the conflict is solved.",
+      "difficulty": "easy",
+      "source_pages": "185–201"
+    },
+    {
+      "id": "ENG9-034",
+      "type": "multiple_choice",
+      "chapter": "Chapter 3",
+      "topic": "Indirect questions",
+      "question": "Choose the correct indirect question.",
+      "options": {
+        "A": "He asked where did Monita live.",
+        "B": "He asked where Monita lived.",
+        "C": "He asked where does Monita live.",
+        "D": "He asked where was Monita live."
+      },
+      "correct_answer": "B",
+      "explanation": "An indirect question uses statement word order: subject before verb.",
+      "difficulty": "medium",
+      "source_pages": "176–179"
+    },
+    {
+      "id": "ENG9-035",
+      "type": "multiple_choice",
+      "chapter": "Chapter 3",
+      "topic": "Indirect questions",
+      "question": "“Do you want some water?” He asked whether she ___ some water.",
+      "options": {
+        "A": "want",
+        "B": "wants",
+        "C": "wanted",
+        "D": "wanting"
+      },
+      "correct_answer": "C",
+      "explanation": "The book’s reported-question pattern uses “whether” and reports the past question as “wanted”.",
+      "difficulty": "medium",
+      "source_pages": "176–179"
+    },
+    {
+      "id": "ENG9-036",
+      "type": "multiple_choice",
+      "chapter": "Chapter 3",
+      "topic": "Reading comprehension",
+      "question": "In a fantasy story, the “setting” tells the reader about ....",
+      "options": {
+        "A": "the story’s place and time",
+        "B": "the writer’s phone number",
+        "C": "the book price",
+        "D": "the final exam score"
+      },
+      "correct_answer": "A",
+      "explanation": "Setting refers to where and when a story takes place.",
+      "difficulty": "easy",
+      "source_pages": "149–201"
+    },
+    {
+      "id": "ENG9-037",
+      "type": "multiple_choice",
+      "chapter": "Chapter 0",
+      "topic": "Expressions of sympathy",
+      "question": "Your friend says, “My grandfather is in the hospital.” Which response shows sympathy?",
+      "options": {
+        "A": "What a funny game!",
+        "B": "I'm sorry to hear that.",
+        "C": "Never mind the price.",
+        "D": "How tall is it?"
+      },
+      "correct_answer": "B",
+      "explanation": "“I’m sorry to hear that” is an expression of sympathy.",
+      "difficulty": "easy",
+      "source_pages": "11"
+    },
+    {
+      "id": "ENG9-038",
+      "type": "multiple_choice",
+      "chapter": "Chapter 0",
+      "topic": "Comparative",
+      "question": "Choose the correct comparative sentence.",
+      "options": {
+        "A": "A tiger is strong than a cat.",
+        "B": "A tiger is stronger than a cat.",
+        "C": "A tiger is the stronger than a cat.",
+        "D": "A tiger is more strongest than a cat."
+      },
+      "correct_answer": "B",
+      "explanation": "For the short adjective “strong”, the comparative form is “stronger than”.",
+      "difficulty": "medium",
+      "source_pages": "12–15"
+    },
+    {
+      "id": "ENG9-039",
+      "type": "multiple_choice",
+      "chapter": "Chapter 0",
+      "topic": "Superlative",
+      "question": "Which sentence uses the superlative correctly?",
+      "options": {
+        "A": "This is the most interesting story.",
+        "B": "This is more interesting story.",
+        "C": "This is the interestingest story.",
+        "D": "This is most interesting than that."
+      },
+      "correct_answer": "A",
+      "explanation": "“The most interesting” is the correct superlative form for this adjective.",
+      "difficulty": "medium",
+      "source_pages": "12–15"
+    },
+    {
+      "id": "ENG9-040",
+      "type": "multiple_choice",
+      "chapter": "Chapter 0",
+      "topic": "Phrasal verbs",
+      "question": "What does “wake up” mean?",
+      "options": {
+        "A": "menyerahkan",
+        "B": "bangun",
+        "C": "mengecewakan",
+        "D": "menjemput"
+      },
+      "correct_answer": "B",
+      "explanation": "“Wake up” means “bangun”.",
+      "difficulty": "easy",
+      "source_pages": "17"
+    },
+    {
+      "id": "ENG9-041",
+      "type": "short_answer",
+      "chapter": "Chapter 1",
+      "topic": "Noun groups",
+      "question": "Write one noun group using the adjective “long-nosed” and the noun “monkey”.",
+      "expected_answer": "A long-nosed monkey.",
+      "grading_notes": "Nilai benar jika adjective “long-nosed” diletakkan sebelum noun “monkey”.",
+      "source_pages": "37–38"
+    },
+    {
+      "id": "ENG9-042",
+      "type": "short_answer",
+      "chapter": "Chapter 1",
+      "topic": "Has/have",
+      "question": "Complete the sentence and explain briefly: “A cendrawasih ___ colorful feathers.”",
+      "expected_answer": "A cendrawasih has colorful feathers. “A cendrawasih” is singular, so use has.",
+      "grading_notes": "Jawaban harus menggunakan “has”.",
+      "source_pages": "49"
+    },
+    {
+      "id": "ENG9-043",
+      "type": "short_answer",
+      "chapter": "Chapter 1",
+      "topic": "Passive voice",
+      "question": "Change this sentence into passive voice: “People protect the birds.”",
+      "expected_answer": "The birds are protected by people.",
+      "grading_notes": "Periksa subject “the birds”, to be “are”, dan V3 “protected”.",
+      "source_pages": "68–70"
+    },
+    {
+      "id": "ENG9-044",
+      "type": "short_answer",
+      "chapter": "Chapter 2",
+      "topic": "Simple past",
+      "question": "Change into a negative sentence: “They visited the national park.”",
+      "expected_answer": "They didn't visit the national park.",
+      "grading_notes": "Gunakan didn’t + V1 “visit”.",
+      "source_pages": "78–91"
+    },
+    {
+      "id": "ENG9-045",
+      "type": "short_answer",
+      "chapter": "Chapter 2",
+      "topic": "Simple past question",
+      "question": "Make a question using “Did” from this sentence: “You saw the birds.”",
+      "expected_answer": "Did you see the birds?",
+      "grading_notes": "Awali dengan Did, lalu subject dan V1 “see”.",
+      "source_pages": "78–91"
+    },
+    {
+      "id": "ENG9-046",
+      "type": "short_answer",
+      "chapter": "Chapter 2",
+      "topic": "Recount structure",
+      "question": "Mention the three parts of a recount text as presented in the book.",
+      "expected_answer": "Orientation, record of events, and comment.",
+      "grading_notes": "Terima ejaan “records of events” bila maksudnya bagian urutan kejadian.",
+      "source_pages": "115–138"
+    },
+    {
+      "id": "ENG9-047",
+      "type": "short_answer",
+      "chapter": "Chapter 2",
+      "topic": "When/while",
+      "question": "Complete the sentence: “While I ___ (swim), I ___ (see) a sea turtle.”",
+      "expected_answer": "While I was swimming, I saw a sea turtle.",
+      "grading_notes": "“was swimming” past continuous; “saw” simple past.",
+      "source_pages": "126–128"
+    },
+    {
+      "id": "ENG9-048",
+      "type": "short_answer",
+      "chapter": "Chapter 3",
+      "topic": "Was/were",
+      "question": "Complete the sentence: “The princess and Andre ___ in the kingdom.”",
+      "expected_answer": "The princess and Andre were in the kingdom.",
+      "grading_notes": "Subjek jamak, gunakan were.",
+      "source_pages": "149–166"
+    },
+    {
+      "id": "ENG9-049",
+      "type": "short_answer",
+      "chapter": "Chapter 3",
+      "topic": "Indirect questions",
+      "question": "Change into indirect speech: The officer asked, “Where do you live?”",
+      "expected_answer": "The officer asked where I lived. (The officer asked where she/he lived is also possible depending on the reported speaker.)",
+      "grading_notes": "Gunakan “where” + subject + verb; jangan gunakan susunan “where do I live”.",
+      "source_pages": "176–179"
+    },
+    {
+      "id": "ENG9-050",
+      "type": "short_answer",
+      "chapter": "Chapter 3",
+      "topic": "Narrative structure",
+      "question": "Name the four parts of a narrative text structure listed in Chapter 3.",
+      "expected_answer": "Orientation, complication, resolution, and coda.",
+      "grading_notes": "Keempat bagian harus disebutkan.",
+      "source_pages": "185–201"
+    }
+  ]
+}

@@ -1,0 +1,1608 @@
+{
+  "title": "Bank Soal IPS Kelas IX SMP - UAS Semester 1 (Revisi V2)",
+  "subject": "Ilmu Pengetahuan Sosial",
+  "grade": "9 SMP/MTs",
+  "semester": 1,
+  "curriculum_reference": "Ilmu Pengetahuan Sosial untuk SMP/MTs Kelas IX, Mohammad Rizky Satria dkk., Pusat Perbukuan, 2022",
+  "scope_note": "Perkiraan semester 1 berdasarkan contoh program semester kelas IX 2026/2027 yang menempatkan Tema 01 Manusia dan Perubahan serta Tema 02 Perkembangan Ekonomi Digital pada semester ganjil. Bukan kisi-kisi resmi sekolah. Bagian Tema 02 A tentang uang dan lembaga keuangan sengaja tidak dimasukkan karena siswa sudah memiliki catatan untuk materi tersebut.",
+  "counts": {
+    "multiple_choice": 56,
+    "essay": 10
+  },
+  "excluded_duplicate_topics": [
+    "Tema 02 A - Uang dan Lembaga Keuangan: sejarah uang, jenis dan fungsi uang, lembaga keuangan bank dan bukan bank"
+  ],
+  "included_topics": [
+    "Tema 01 A - Perubahan Sosial",
+    "Tema 01 B - Modernisasi",
+    "Tema 01 C - Globalisasi",
+    "Tema 01 D - Kearifan Lokal",
+    "Tema 02 B - Masyarakat Jaringan",
+    "Tema 02 C - Transaksi Ekonomi Digital",
+    "Tema 02 D - Literasi Finansial"
+  ],
+  "questions": [
+    {
+      "id": "IPS9-S1-PG-01",
+      "type": "multiple_choice",
+      "question": "Perubahan pada pola perilaku, nilai, hubungan sosial, dan lembaga kemasyarakatan disebut ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "perubahan sosial"
+        },
+        {
+          "label": "B",
+          "text": "perubahan iklim"
+        },
+        {
+          "label": "C",
+          "text": "perubahan individu"
+        },
+        {
+          "label": "D",
+          "text": "perubahan alam"
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Perubahan sosial terjadi pada kehidupan dan hubungan dalam masyarakat.",
+      "topic": "Tema 1 - Perubahan sosial",
+      "difficulty": "mudah"
+    },
+    {
+      "id": "IPS9-S1-PG-02",
+      "type": "multiple_choice",
+      "question": "Menurut Selo Soemardjan, perubahan sosial berkaitan dengan perubahan pada ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "lembaga kemasyarakatan yang memengaruhi sistem sosial"
+        },
+        {
+          "label": "B",
+          "text": "bentuk permukaan bumi"
+        },
+        {
+          "label": "C",
+          "text": "jumlah jenis hewan"
+        },
+        {
+          "label": "D",
+          "text": "keadaan cuaca harian"
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Selo Soemardjan mengaitkan perubahan sosial dengan perubahan lembaga kemasyarakatan serta nilai, sikap, dan perilaku masyarakat.",
+      "topic": "Tema 1 - Perubahan sosial",
+      "difficulty": "sedang"
+    },
+    {
+      "id": "IPS9-S1-PG-03",
+      "type": "multiple_choice",
+      "question": "Perubahan yang berlangsung perlahan dan membutuhkan waktu panjang disebut ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "revolusi"
+        },
+        {
+          "label": "B",
+          "text": "evolusi"
+        },
+        {
+          "label": "C",
+          "text": "regress"
+        },
+        {
+          "label": "D",
+          "text": "westernisasi"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Evolusi merupakan perubahan yang berlangsung secara bertahap dan lambat.",
+      "topic": "Tema 1 - Bentuk perubahan",
+      "difficulty": "mudah"
+    },
+    {
+      "id": "IPS9-S1-PG-04",
+      "type": "multiple_choice",
+      "question": "Perubahan yang berlangsung cepat dan membawa perubahan mendasar disebut ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "evolusi"
+        },
+        {
+          "label": "B",
+          "text": "adaptasi"
+        },
+        {
+          "label": "C",
+          "text": "revolusi"
+        },
+        {
+          "label": "D",
+          "text": "tradisi"
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Revolusi adalah perubahan yang berlangsung cepat atau mendadak dan berdampak besar.",
+      "topic": "Tema 1 - Bentuk perubahan",
+      "difficulty": "mudah"
+    },
+    {
+      "id": "IPS9-S1-PG-05",
+      "type": "multiple_choice",
+      "question": "Perubahan model rambut yang tidak mengubah susunan utama masyarakat termasuk perubahan ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "besar"
+        },
+        {
+          "label": "B",
+          "text": "kecil"
+        },
+        {
+          "label": "C",
+          "text": "revolusioner"
+        },
+        {
+          "label": "D",
+          "text": "eksternal"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Perubahan kecil memiliki pengaruh terbatas dan tidak mengubah struktur utama masyarakat.",
+      "topic": "Tema 1 - Bentuk perubahan",
+      "difficulty": "mudah"
+    },
+    {
+      "id": "IPS9-S1-PG-06",
+      "type": "multiple_choice",
+      "question": "Pembangunan sistem transportasi kota yang mengubah pola permukiman dan pekerjaan masyarakat merupakan perubahan ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "kecil"
+        },
+        {
+          "label": "B",
+          "text": "pribadi"
+        },
+        {
+          "label": "C",
+          "text": "besar"
+        },
+        {
+          "label": "D",
+          "text": "tidak sosial"
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Perubahan besar berpengaruh luas terhadap kehidupan dan struktur masyarakat.",
+      "topic": "Tema 1 - Bentuk perubahan",
+      "difficulty": "sedang"
+    },
+    {
+      "id": "IPS9-S1-PG-07",
+      "type": "multiple_choice",
+      "question": "Program pembangunan sekolah yang direncanakan pemerintah termasuk perubahan ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "tidak direncanakan"
+        },
+        {
+          "label": "B",
+          "text": "direncanakan"
+        },
+        {
+          "label": "C",
+          "text": "alamiah"
+        },
+        {
+          "label": "D",
+          "text": "regress"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Perubahan direncanakan karena dipersiapkan atau disengaja oleh pihak tertentu.",
+      "topic": "Tema 1 - Bentuk perubahan",
+      "difficulty": "mudah"
+    },
+    {
+      "id": "IPS9-S1-PG-08",
+      "type": "multiple_choice",
+      "question": "Masyarakat semakin sadar menjaga kebersihan lingkungan dan mengurangi pencemaran. Hal ini dapat dikategorikan sebagai perubahan ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "regress"
+        },
+        {
+          "label": "B",
+          "text": "progress"
+        },
+        {
+          "label": "C",
+          "text": "konflik"
+        },
+        {
+          "label": "D",
+          "text": "westernisasi"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Perubahan progress mengarah pada kemajuan dan membawa manfaat bagi masyarakat.",
+      "topic": "Tema 1 - Bentuk perubahan",
+      "difficulty": "sedang"
+    },
+    {
+      "id": "IPS9-S1-PG-09",
+      "type": "multiple_choice",
+      "question": "Bertambahnya jumlah penduduk yang memengaruhi kebutuhan sekolah dan lapangan kerja termasuk faktor ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "eksternal"
+        },
+        {
+          "label": "B",
+          "text": "alamiah dari luar"
+        },
+        {
+          "label": "C",
+          "text": "internal"
+        },
+        {
+          "label": "D",
+          "text": "global"
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Perkembangan jumlah penduduk berasal dari dalam masyarakat sehingga merupakan faktor internal.",
+      "topic": "Tema 1 - Penyebab perubahan",
+      "difficulty": "mudah"
+    },
+    {
+      "id": "IPS9-S1-PG-10",
+      "type": "multiple_choice",
+      "question": "Ditemukannya mesin yang membuat produksi barang lebih cepat merupakan faktor perubahan sosial berupa ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "penemuan baru"
+        },
+        {
+          "label": "B",
+          "text": "bencana alam"
+        },
+        {
+          "label": "C",
+          "text": "perang luar negeri"
+        },
+        {
+          "label": "D",
+          "text": "perubahan iklim"
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Penemuan baru dari dalam masyarakat dapat mengubah cara bekerja dan berproduksi.",
+      "topic": "Tema 1 - Penyebab perubahan",
+      "difficulty": "mudah"
+    },
+    {
+      "id": "IPS9-S1-PG-11",
+      "type": "multiple_choice",
+      "question": "Konflik antara warga dan pemerintah daerah termasuk konflik ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "horizontal"
+        },
+        {
+          "label": "B",
+          "text": "vertikal"
+        },
+        {
+          "label": "C",
+          "text": "antarwilayah alam"
+        },
+        {
+          "label": "D",
+          "text": "budaya"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Konflik vertikal terjadi antara pihak yang kedudukannya tidak sejajar, misalnya warga dengan pemerintah.",
+      "topic": "Tema 1 - Penyebab perubahan",
+      "difficulty": "sedang"
+    },
+    {
+      "id": "IPS9-S1-PG-12",
+      "type": "multiple_choice",
+      "question": "Konflik antarkelompok warga yang kedudukannya relatif sejajar disebut konflik ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "vertikal"
+        },
+        {
+          "label": "B",
+          "text": "horizontal"
+        },
+        {
+          "label": "C",
+          "text": "internasional"
+        },
+        {
+          "label": "D",
+          "text": "individualisasi"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Konflik horizontal terjadi antara pihak-pihak yang relatif sejajar.",
+      "topic": "Tema 1 - Penyebab perubahan",
+      "difficulty": "sedang"
+    },
+    {
+      "id": "IPS9-S1-PG-13",
+      "type": "multiple_choice",
+      "question": "Perubahan cara masyarakat bertani karena wilayahnya mengalami perubahan kondisi alam termasuk faktor ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "internal"
+        },
+        {
+          "label": "B",
+          "text": "eksternal"
+        },
+        {
+          "label": "C",
+          "text": "penemuan baru"
+        },
+        {
+          "label": "D",
+          "text": "jumlah penduduk"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Interaksi dengan lingkungan alam merupakan faktor eksternal perubahan sosial.",
+      "topic": "Tema 1 - Penyebab perubahan",
+      "difficulty": "sedang"
+    },
+    {
+      "id": "IPS9-S1-PG-14",
+      "type": "multiple_choice",
+      "question": "Masuknya kebiasaan baru setelah masyarakat berinteraksi dengan kebudayaan wilayah lain merupakan faktor ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "internal"
+        },
+        {
+          "label": "B",
+          "text": "eksternal"
+        },
+        {
+          "label": "C",
+          "text": "biologis"
+        },
+        {
+          "label": "D",
+          "text": "jumlah penduduk"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Interaksi dengan kebudayaan masyarakat lain berasal dari luar masyarakat sehingga termasuk faktor eksternal.",
+      "topic": "Tema 1 - Penyebab perubahan",
+      "difficulty": "mudah"
+    },
+    {
+      "id": "IPS9-S1-PG-15",
+      "type": "multiple_choice",
+      "question": "Salah satu dampak positif perubahan sosial adalah ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "meningkatnya kesenjangan"
+        },
+        {
+          "label": "B",
+          "text": "terbukanya mobilitas sosial"
+        },
+        {
+          "label": "C",
+          "text": "bertambahnya pencemaran"
+        },
+        {
+          "label": "D",
+          "text": "meningkatnya perilaku konsumtif"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Perubahan sosial dapat membuka peluang seseorang memperbaiki kedudukan sosial melalui pendidikan dan pekerjaan.",
+      "topic": "Tema 1 - Dampak perubahan",
+      "difficulty": "mudah"
+    },
+    {
+      "id": "IPS9-S1-PG-16",
+      "type": "multiple_choice",
+      "question": "Ketidaksetaraan yang besar dalam kemampuan masyarakat memenuhi kebutuhan hidup disebut ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "mobilitas sosial"
+        },
+        {
+          "label": "B",
+          "text": "kesenjangan sosial"
+        },
+        {
+          "label": "C",
+          "text": "globalisasi"
+        },
+        {
+          "label": "D",
+          "text": "urbanisasi"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Kesenjangan sosial adalah ketidaksetaraan kemampuan secara signifikan dalam memenuhi kebutuhan hidup.",
+      "topic": "Tema 1 - Dampak perubahan",
+      "difficulty": "mudah"
+    },
+    {
+      "id": "IPS9-S1-PG-17",
+      "type": "multiple_choice",
+      "question": "Membeli barang berulang kali karena mengikuti tren walaupun tidak dibutuhkan merupakan contoh ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "gotong royong"
+        },
+        {
+          "label": "B",
+          "text": "konsumerisme"
+        },
+        {
+          "label": "C",
+          "text": "mobilitas sosial"
+        },
+        {
+          "label": "D",
+          "text": "kearifan lokal"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Konsumerisme merupakan kecenderungan mengonsumsi atau membeli barang secara berlebihan.",
+      "topic": "Tema 1 - Dampak perubahan",
+      "difficulty": "mudah"
+    },
+    {
+      "id": "IPS9-S1-PG-18",
+      "type": "multiple_choice",
+      "question": "Modernisasi adalah proses ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "meniru seluruh kebudayaan Barat"
+        },
+        {
+          "label": "B",
+          "text": "menuju cara-cara masa kini"
+        },
+        {
+          "label": "C",
+          "text": "menolak semua teknologi"
+        },
+        {
+          "label": "D",
+          "text": "menghapus seluruh adat"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Modernisasi adalah proses menuju cara-cara masa kini dan perubahan mentalitas sesuai tuntutan masa kini.",
+      "topic": "Tema 1 - Modernisasi",
+      "difficulty": "mudah"
+    },
+    {
+      "id": "IPS9-S1-PG-19",
+      "type": "multiple_choice",
+      "question": "Contoh modernisasi tanpa meninggalkan tradisi lokal adalah ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "meninggalkan semua adat"
+        },
+        {
+          "label": "B",
+          "text": "menggunakan teknologi untuk mendukung kegiatan adat"
+        },
+        {
+          "label": "C",
+          "text": "menolak ilmu pengetahuan"
+        },
+        {
+          "label": "D",
+          "text": "mengganti seluruh bahasa daerah"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Tradisi dan teknologi dapat berjalan berdampingan apabila digunakan secara tepat.",
+      "topic": "Tema 1 - Modernisasi",
+      "difficulty": "sedang"
+    },
+    {
+      "id": "IPS9-S1-PG-20",
+      "type": "multiple_choice",
+      "question": "Perpindahan penduduk dari desa ke kota disebut ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "transmigrasi"
+        },
+        {
+          "label": "B",
+          "text": "urbanisasi"
+        },
+        {
+          "label": "C",
+          "text": "imigrasi"
+        },
+        {
+          "label": "D",
+          "text": "evakuasi"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Urbanisasi merupakan perpindahan penduduk dari desa ke kota.",
+      "topic": "Tema 1 - Modernisasi",
+      "difficulty": "mudah"
+    },
+    {
+      "id": "IPS9-S1-PG-21",
+      "type": "multiple_choice",
+      "question": "Salah satu akibat urbanisasi yang tidak terkendali adalah ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "berkurangnya seluruh kebutuhan kota"
+        },
+        {
+          "label": "B",
+          "text": "meningkatnya pengangguran dan permukiman padat"
+        },
+        {
+          "label": "C",
+          "text": "hilangnya kebutuhan transportasi"
+        },
+        {
+          "label": "D",
+          "text": "berkurangnya jumlah penduduk kota"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Urbanisasi yang tidak terkendali dapat meningkatkan pengangguran, kepadatan, dan permukiman kumuh.",
+      "topic": "Tema 1 - Modernisasi",
+      "difficulty": "sedang"
+    },
+    {
+      "id": "IPS9-S1-PG-22",
+      "type": "multiple_choice",
+      "question": "Perbedaan paling tepat antara modernisasi dan westernisasi adalah ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "modernisasi berarti meniru Barat, westernisasi berarti teknologi"
+        },
+        {
+          "label": "B",
+          "text": "modernisasi menuju cara masa kini, westernisasi meniru kebudayaan Barat"
+        },
+        {
+          "label": "C",
+          "text": "keduanya memiliki arti yang selalu sama"
+        },
+        {
+          "label": "D",
+          "text": "modernisasi hanya terjadi di desa"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Modernisasi merupakan proses pembaruan, sedangkan westernisasi adalah kecenderungan meniru budaya Barat.",
+      "topic": "Tema 1 - Modernisasi",
+      "difficulty": "sedang"
+    },
+    {
+      "id": "IPS9-S1-PG-23",
+      "type": "multiple_choice",
+      "question": "Globalisasi adalah proses ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "terputusnya hubungan antarnegara"
+        },
+        {
+          "label": "B",
+          "text": "keterhubungan masyarakat dan wilayah di seluruh dunia"
+        },
+        {
+          "label": "C",
+          "text": "perubahan cuaca dunia"
+        },
+        {
+          "label": "D",
+          "text": "perpindahan penduduk dalam satu desa"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Globalisasi merupakan proses semakin terhubungnya berbagai wilayah dan masyarakat di dunia.",
+      "topic": "Tema 1 - Globalisasi",
+      "difficulty": "mudah"
+    },
+    {
+      "id": "IPS9-S1-PG-24",
+      "type": "multiple_choice",
+      "question": "Pada periode klasik, perkembangan globalisasi ditandai antara lain oleh ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "jalur perdagangan kuno yang menghubungkan pusat peradaban"
+        },
+        {
+          "label": "B",
+          "text": "internet dan media sosial"
+        },
+        {
+          "label": "C",
+          "text": "pembayaran digital"
+        },
+        {
+          "label": "D",
+          "text": "telepon pintar"
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Periode klasik ditandai keterhubungan pusat peradaban melalui jalur perdagangan kuno.",
+      "topic": "Tema 1 - Globalisasi",
+      "difficulty": "sedang"
+    },
+    {
+      "id": "IPS9-S1-PG-25",
+      "type": "multiple_choice",
+      "question": "Perusahaan yang menjalankan kegiatan usaha di lebih dari satu negara disebut ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "perusahaan daerah"
+        },
+        {
+          "label": "B",
+          "text": "perusahaan multinasional"
+        },
+        {
+          "label": "C",
+          "text": "koperasi sekolah"
+        },
+        {
+          "label": "D",
+          "text": "usaha rumah tangga"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Perusahaan multinasional beroperasi di lebih dari satu negara.",
+      "topic": "Tema 1 - Globalisasi",
+      "difficulty": "mudah"
+    },
+    {
+      "id": "IPS9-S1-PG-26",
+      "type": "multiple_choice",
+      "question": "Merebaknya film, musik, dan makanan dari negara lain di Indonesia merupakan globalisasi aspek ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "politik"
+        },
+        {
+          "label": "B",
+          "text": "kebudayaan"
+        },
+        {
+          "label": "C",
+          "text": "geologi"
+        },
+        {
+          "label": "D",
+          "text": "iklim"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Penyebaran hiburan, makanan, dan gaya hidup termasuk globalisasi kebudayaan.",
+      "topic": "Tema 1 - Globalisasi",
+      "difficulty": "mudah"
+    },
+    {
+      "id": "IPS9-S1-PG-27",
+      "type": "multiple_choice",
+      "question": "Perdagangan bebas dan meluasnya kegiatan jual beli antarnegara merupakan globalisasi aspek ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "ekonomi"
+        },
+        {
+          "label": "B",
+          "text": "budaya saja"
+        },
+        {
+          "label": "C",
+          "text": "geologi"
+        },
+        {
+          "label": "D",
+          "text": "biologi"
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Globalisasi ekonomi ditandai keterhubungan perdagangan, investasi, dan kegiatan usaha antarnegara.",
+      "topic": "Tema 1 - Globalisasi",
+      "difficulty": "mudah"
+    },
+    {
+      "id": "IPS9-S1-PG-28",
+      "type": "multiple_choice",
+      "question": "Sikap paling tepat dalam menghadapi globalisasi adalah ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "menolak seluruh pengaruh luar"
+        },
+        {
+          "label": "B",
+          "text": "menerima semua hal tanpa pertimbangan"
+        },
+        {
+          "label": "C",
+          "text": "bersikap selektif dan kritis"
+        },
+        {
+          "label": "D",
+          "text": "menghindari ilmu pengetahuan"
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Sikap selektif berarti menerima pengaruh yang bermanfaat dan menilai pengaruh lain secara kritis.",
+      "topic": "Tema 1 - Globalisasi",
+      "difficulty": "mudah"
+    },
+    {
+      "id": "IPS9-S1-PG-29",
+      "type": "multiple_choice",
+      "question": "Nilai kebijaksanaan yang berkembang dalam masyarakat dan diwariskan turun-temurun disebut ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "konsumerisme"
+        },
+        {
+          "label": "B",
+          "text": "kearifan lokal"
+        },
+        {
+          "label": "C",
+          "text": "modernisasi"
+        },
+        {
+          "label": "D",
+          "text": "urbanisasi"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Kearifan lokal merupakan nilai kebijaksanaan atau ajaran kebaikan yang diwariskan dalam masyarakat.",
+      "topic": "Tema 1 - Kearifan lokal",
+      "difficulty": "mudah"
+    },
+    {
+      "id": "IPS9-S1-PG-30",
+      "type": "multiple_choice",
+      "question": "Menurut J.J. Hoenigman, tiga wujud kebudayaan adalah ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "politik, ekonomi, sosial"
+        },
+        {
+          "label": "B",
+          "text": "gagasan, aktivitas, artefak"
+        },
+        {
+          "label": "C",
+          "text": "desa, kota, negara"
+        },
+        {
+          "label": "D",
+          "text": "masa lalu, kini, masa depan"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Tiga wujud kebudayaan menurut J.J. Hoenigman adalah gagasan, aktivitas, dan artefak.",
+      "topic": "Tema 1 - Kearifan lokal",
+      "difficulty": "mudah"
+    },
+    {
+      "id": "IPS9-S1-PG-31",
+      "type": "multiple_choice",
+      "question": "Nasihat, nilai, norma, dan aturan adat termasuk wujud budaya berupa ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "artefak"
+        },
+        {
+          "label": "B",
+          "text": "aktivitas"
+        },
+        {
+          "label": "C",
+          "text": "gagasan"
+        },
+        {
+          "label": "D",
+          "text": "alat pembayaran"
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Gagasan berupa ide, pemikiran, nilai, norma, dan aturan yang bersifat abstrak.",
+      "topic": "Tema 1 - Kearifan lokal",
+      "difficulty": "mudah"
+    },
+    {
+      "id": "IPS9-S1-PG-32",
+      "type": "multiple_choice",
+      "question": "Rumah adat dan perkakas tradisional termasuk wujud kebudayaan berupa ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "gagasan"
+        },
+        {
+          "label": "B",
+          "text": "artefak"
+        },
+        {
+          "label": "C",
+          "text": "norma"
+        },
+        {
+          "label": "D",
+          "text": "aktivitas"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Artefak adalah hasil karya atau benda budaya yang dapat dilihat dan diraba.",
+      "topic": "Tema 1 - Kearifan lokal",
+      "difficulty": "mudah"
+    },
+    {
+      "id": "IPS9-S1-PG-33",
+      "type": "multiple_choice",
+      "question": "Pitutur Tilu dalam masyarakat Sunda terdiri atas ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "Tata Wayah, Tata Lampah, Tata Wilayah"
+        },
+        {
+          "label": "B",
+          "text": "Respect, Educate, Protect"
+        },
+        {
+          "label": "C",
+          "text": "Earning, Spending, Saving"
+        },
+        {
+          "label": "D",
+          "text": "Gagasan, Evolusi, Revolusi"
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Pitutur Tilu berarti tiga nasihat: Tata Wayah (waktu), Tata Lampah (perilaku), dan Tata Wilayah (ruang).",
+      "topic": "Tema 1 - Kearifan lokal",
+      "difficulty": "sedang"
+    },
+    {
+      "id": "IPS9-S1-PG-34",
+      "type": "multiple_choice",
+      "question": "Tradisi Mappalette Bola dari masyarakat Bugis menunjukkan nilai ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "persaingan bebas"
+        },
+        {
+          "label": "B",
+          "text": "gotong royong dan kerja sama"
+        },
+        {
+          "label": "C",
+          "text": "konsumsi berlebihan"
+        },
+        {
+          "label": "D",
+          "text": "individualisme"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Mappalette Bola merupakan tradisi memindahkan rumah bersama-sama dan menunjukkan gotong royong.",
+      "topic": "Tema 1 - Kearifan lokal",
+      "difficulty": "sedang"
+    },
+    {
+      "id": "IPS9-S1-PG-35",
+      "type": "multiple_choice",
+      "question": "Tradisi Sasi di wilayah Papua dan kawasan timur Indonesia bertujuan untuk ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "meningkatkan eksploitasi tanpa batas"
+        },
+        {
+          "label": "B",
+          "text": "melindungi wilayah atau sumber daya agar tetap lestari"
+        },
+        {
+          "label": "C",
+          "text": "menghapus kegiatan adat"
+        },
+        {
+          "label": "D",
+          "text": "memindahkan penduduk ke kota"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Sasi membatasi pemanfaatan wilayah atau sumber daya agar alam memiliki kesempatan untuk pulih.",
+      "topic": "Tema 1 - Kearifan lokal",
+      "difficulty": "sedang"
+    },
+    {
+      "id": "IPS9-S1-PG-36",
+      "type": "multiple_choice",
+      "question": "Masyarakat yang aktivitas dan hubungannya banyak ditopang teknologi informasi dan komunikasi disebut ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "masyarakat agraris"
+        },
+        {
+          "label": "B",
+          "text": "masyarakat jaringan"
+        },
+        {
+          "label": "C",
+          "text": "masyarakat tertutup"
+        },
+        {
+          "label": "D",
+          "text": "masyarakat nomaden"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Network society adalah masyarakat yang ditopang oleh jaringan teknologi informasi dan komunikasi.",
+      "topic": "Tema 2 - Masyarakat jaringan",
+      "difficulty": "mudah"
+    },
+    {
+      "id": "IPS9-S1-PG-37",
+      "type": "multiple_choice",
+      "question": "Istilah masyarakat jaringan (*Nettsamfunn*) pertama kali disampaikan oleh ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "Manuel Castells"
+        },
+        {
+          "label": "B",
+          "text": "Stein Braten"
+        },
+        {
+          "label": "C",
+          "text": "Selo Soemardjan"
+        },
+        {
+          "label": "D",
+          "text": "J.J. Hoenigman"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Istilah masyarakat jaringan dikaitkan dengan Stein Braten pada 1981.",
+      "topic": "Tema 2 - Masyarakat jaringan",
+      "difficulty": "sedang"
+    },
+    {
+      "id": "IPS9-S1-PG-38",
+      "type": "multiple_choice",
+      "question": "Tokoh yang menerbitkan karya *The Rise of the Network Society* pada 1996 adalah ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "Manuel Castells"
+        },
+        {
+          "label": "B",
+          "text": "Mike Ribble"
+        },
+        {
+          "label": "C",
+          "text": "Jan van Dijk"
+        },
+        {
+          "label": "D",
+          "text": "Peter Bellwood"
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Manuel Castells mengembangkan kajian masyarakat jaringan dan menerbitkan karya tersebut pada 1996.",
+      "topic": "Tema 2 - Masyarakat jaringan",
+      "difficulty": "sedang"
+    },
+    {
+      "id": "IPS9-S1-PG-39",
+      "type": "multiple_choice",
+      "question": "Orang yang menggunakan dan berpartisipasi di ruang internet disebut ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "urbanis"
+        },
+        {
+          "label": "B",
+          "text": "netizen"
+        },
+        {
+          "label": "C",
+          "text": "konsumen primer"
+        },
+        {
+          "label": "D",
+          "text": "produsen lokal"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Netizen atau warganet adalah warga internet.",
+      "topic": "Tema 2 - Masyarakat jaringan",
+      "difficulty": "mudah"
+    },
+    {
+      "id": "IPS9-S1-PG-40",
+      "type": "multiple_choice",
+      "question": "Menggunakan bahasa sopan dan tidak menghina orang di media sosial merupakan penerapan prinsip ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "Protect"
+        },
+        {
+          "label": "B",
+          "text": "Educate"
+        },
+        {
+          "label": "C",
+          "text": "Respect"
+        },
+        {
+          "label": "D",
+          "text": "Saving"
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Respect berarti menghargai orang lain dalam interaksi digital.",
+      "topic": "Tema 2 - Etika digital",
+      "difficulty": "mudah"
+    },
+    {
+      "id": "IPS9-S1-PG-41",
+      "type": "multiple_choice",
+      "question": "Mempelajari cara menggunakan internet dengan tepat dan memeriksa informasi sebelum membagikannya merupakan prinsip ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "Educate"
+        },
+        {
+          "label": "B",
+          "text": "Protect"
+        },
+        {
+          "label": "C",
+          "text": "Regress"
+        },
+        {
+          "label": "D",
+          "text": "Earning"
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Educate berarti terdidik atau memiliki pemahaman yang baik terkait penggunaan internet.",
+      "topic": "Tema 2 - Etika digital",
+      "difficulty": "sedang"
+    },
+    {
+      "id": "IPS9-S1-PG-42",
+      "type": "multiple_choice",
+      "question": "Menjaga kata sandi dan tidak menyebarkan data pribadi sembarangan termasuk prinsip ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "Respect"
+        },
+        {
+          "label": "B",
+          "text": "Educate"
+        },
+        {
+          "label": "C",
+          "text": "Protect"
+        },
+        {
+          "label": "D",
+          "text": "Sharing"
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Protect berarti melindungi diri dan orang lain dari risiko kejahatan digital.",
+      "topic": "Tema 2 - Etika digital",
+      "difficulty": "mudah"
+    },
+    {
+      "id": "IPS9-S1-PG-43",
+      "type": "multiple_choice",
+      "question": "Kegiatan jual beli barang atau jasa melalui media elektronik dan internet disebut ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "barter"
+        },
+        {
+          "label": "B",
+          "text": "E-Commerce"
+        },
+        {
+          "label": "C",
+          "text": "urbanisasi"
+        },
+        {
+          "label": "D",
+          "text": "modernisasi"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "E-Commerce merupakan kegiatan jual beli melalui media elektronik, terutama internet.",
+      "topic": "Tema 2 - Transaksi digital",
+      "difficulty": "mudah"
+    },
+    {
+      "id": "IPS9-S1-PG-44",
+      "type": "multiple_choice",
+      "question": "Dua bidang teknologi yang sangat mendukung kelancaran perdagangan modern adalah ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "transportasi dan komunikasi"
+        },
+        {
+          "label": "B",
+          "text": "pertanian dan seni"
+        },
+        {
+          "label": "C",
+          "text": "olahraga dan budaya"
+        },
+        {
+          "label": "D",
+          "text": "cuaca dan geologi"
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Transportasi membantu pengiriman barang, sedangkan komunikasi membantu interaksi penjual dan pembeli.",
+      "topic": "Tema 2 - Transaksi digital",
+      "difficulty": "sedang"
+    },
+    {
+      "id": "IPS9-S1-PG-45",
+      "type": "multiple_choice",
+      "question": "Salah satu keuntungan E-Commerce bagi pembeli adalah ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "pilihan barang menjadi lebih sedikit"
+        },
+        {
+          "label": "B",
+          "text": "bisa membandingkan pilihan produk dan harga"
+        },
+        {
+          "label": "C",
+          "text": "tidak perlu memeriksa penjual"
+        },
+        {
+          "label": "D",
+          "text": "selalu bebas dari penipuan"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "E-Commerce menyediakan berbagai pilihan sehingga pembeli dapat membandingkan barang dan harga.",
+      "topic": "Tema 2 - Transaksi digital",
+      "difficulty": "mudah"
+    },
+    {
+      "id": "IPS9-S1-PG-46",
+      "type": "multiple_choice",
+      "question": "Salah satu risiko transaksi daring adalah ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "selalu bertemu langsung dengan penjual"
+        },
+        {
+          "label": "B",
+          "text": "barang atau toko palsu dan penipuan"
+        },
+        {
+          "label": "C",
+          "text": "tidak ada kemungkinan keterlambatan"
+        },
+        {
+          "label": "D",
+          "text": "tidak perlu internet"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Transaksi daring memiliki risiko barang tidak sesuai, toko palsu, dan penipuan.",
+      "topic": "Tema 2 - Transaksi digital",
+      "difficulty": "mudah"
+    },
+    {
+      "id": "IPS9-S1-PG-47",
+      "type": "multiple_choice",
+      "question": "Teknologi finansial atau fintech merupakan gabungan antara ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "jasa keuangan dan teknologi"
+        },
+        {
+          "label": "B",
+          "text": "pertanian dan olahraga"
+        },
+        {
+          "label": "C",
+          "text": "adat dan bahasa"
+        },
+        {
+          "label": "D",
+          "text": "transportasi dan iklim"
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Fintech atau tekfin adalah pemanfaatan teknologi untuk menyediakan atau mendukung layanan keuangan.",
+      "topic": "Tema 2 - Transaksi digital",
+      "difficulty": "sedang"
+    },
+    {
+      "id": "IPS9-S1-PG-48",
+      "type": "multiple_choice",
+      "question": "Pembayaran menggunakan uang kertas dan uang logam disebut pembayaran ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "non-tunai"
+        },
+        {
+          "label": "B",
+          "text": "tunai"
+        },
+        {
+          "label": "C",
+          "text": "digital saja"
+        },
+        {
+          "label": "D",
+          "text": "kredit"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Pembayaran tunai menggunakan uang fisik atau uang kartal.",
+      "topic": "Tema 2 - Pembayaran modern",
+      "difficulty": "mudah"
+    },
+    {
+      "id": "IPS9-S1-PG-49",
+      "type": "multiple_choice",
+      "question": "Alat pembayaran non-tunai adalah ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "uang kertas"
+        },
+        {
+          "label": "B",
+          "text": "uang logam"
+        },
+        {
+          "label": "C",
+          "text": "alat pembayaran dengan media selain uang fisik"
+        },
+        {
+          "label": "D",
+          "text": "barang yang ditukar dengan barang"
+        }
+      ],
+      "correct_answer": "C",
+      "explanation": "Pembayaran non-tunai menggunakan media atau sistem tertentu sebagai pengganti uang fisik.",
+      "topic": "Tema 2 - Pembayaran modern",
+      "difficulty": "sedang"
+    },
+    {
+      "id": "IPS9-S1-PG-50",
+      "type": "multiple_choice",
+      "question": "Literasi finansial adalah kemampuan untuk ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "menghabiskan uang secepat mungkin"
+        },
+        {
+          "label": "B",
+          "text": "memahami dan menerapkan pengetahuan pengelolaan keuangan"
+        },
+        {
+          "label": "C",
+          "text": "membeli semua barang yang diiklankan"
+        },
+        {
+          "label": "D",
+          "text": "menghindari semua bentuk transaksi"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Literasi finansial adalah kemampuan memahami dan menerapkan pengetahuan pengelolaan keuangan.",
+      "topic": "Tema 2 - Literasi finansial",
+      "difficulty": "mudah"
+    },
+    {
+      "id": "IPS9-S1-PG-51",
+      "type": "multiple_choice",
+      "question": "Mengenali sumber serta jumlah uang yang diterima disebut kemampuan ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "spending"
+        },
+        {
+          "label": "B",
+          "text": "earning"
+        },
+        {
+          "label": "C",
+          "text": "sharing"
+        },
+        {
+          "label": "D",
+          "text": "protect"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Earning adalah mengenali pemasukan atau penghasilan.",
+      "topic": "Tema 2 - Literasi finansial",
+      "difficulty": "mudah"
+    },
+    {
+      "id": "IPS9-S1-PG-52",
+      "type": "multiple_choice",
+      "question": "Membuat anggaran agar pengeluaran sesuai kebutuhan dan kemampuan termasuk ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "earning"
+        },
+        {
+          "label": "B",
+          "text": "spending"
+        },
+        {
+          "label": "C",
+          "text": "artefak"
+        },
+        {
+          "label": "D",
+          "text": "urbanisasi"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Spending adalah mengelola pengeluaran, salah satunya dengan membuat anggaran.",
+      "topic": "Tema 2 - Literasi finansial",
+      "difficulty": "mudah"
+    },
+    {
+      "id": "IPS9-S1-PG-53",
+      "type": "multiple_choice",
+      "question": "Menyisihkan sebagian uang untuk kebutuhan masa depan termasuk ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "saving"
+        },
+        {
+          "label": "B",
+          "text": "regress"
+        },
+        {
+          "label": "C",
+          "text": "westernisasi"
+        },
+        {
+          "label": "D",
+          "text": "individualisasi"
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Saving adalah merancang tabungan atau menyisihkan uang untuk kebutuhan mendatang.",
+      "topic": "Tema 2 - Literasi finansial",
+      "difficulty": "mudah"
+    },
+    {
+      "id": "IPS9-S1-PG-54",
+      "type": "multiple_choice",
+      "question": "Menyisihkan uang untuk membantu orang lain atau kepentingan bersama termasuk cakupan ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "earning"
+        },
+        {
+          "label": "B",
+          "text": "sharing"
+        },
+        {
+          "label": "C",
+          "text": "evolusi"
+        },
+        {
+          "label": "D",
+          "text": "urbanisasi"
+        }
+      ],
+      "correct_answer": "B",
+      "explanation": "Sharing adalah merancang alokasi untuk berbagi, termasuk kewajiban pajak dan bantuan sukarela.",
+      "topic": "Tema 2 - Literasi finansial",
+      "difficulty": "sedang"
+    },
+    {
+      "id": "IPS9-S1-PG-55",
+      "type": "multiple_choice",
+      "question": "Kemampuan mengenali penipuan, penyalahgunaan dana, dan korupsi termasuk cakupan literasi finansial ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "mengenali praktik tidak baik dan kejahatan finansial"
+        },
+        {
+          "label": "B",
+          "text": "mengenali mode pakaian"
+        },
+        {
+          "label": "C",
+          "text": "menambah konsumsi"
+        },
+        {
+          "label": "D",
+          "text": "mempercepat urbanisasi"
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Literasi finansial juga mengajarkan mengenali penyalahgunaan keuangan agar tidak menjadi korban atau pelaku.",
+      "topic": "Tema 2 - Literasi finansial",
+      "difficulty": "sedang"
+    },
+    {
+      "id": "IPS9-S1-PG-56",
+      "type": "multiple_choice",
+      "question": "Seorang siswa memeriksa kebenaran berita sebelum membagikannya ke grup kelas. Tindakan tersebut paling sesuai dengan prinsip ....",
+      "options": [
+        {
+          "label": "A",
+          "text": "Educate"
+        },
+        {
+          "label": "B",
+          "text": "Regress"
+        },
+        {
+          "label": "C",
+          "text": "Sharing"
+        },
+        {
+          "label": "D",
+          "text": "Westernisasi"
+        }
+      ],
+      "correct_answer": "A",
+      "explanation": "Memeriksa informasi menunjukkan pemahaman dan tanggung jawab dalam menggunakan media digital, sesuai Educate.",
+      "topic": "Tema 2 - Etika digital",
+      "difficulty": "sedang"
+    },
+    {
+      "id": "IPS9-S1-UR-01",
+      "type": "essay",
+      "question": "Jelaskan pengertian perubahan sosial menurut pemahamanmu dan berikan dua contoh yang ada di lingkungan masyarakat.",
+      "answer_guide": "Perubahan sosial adalah perubahan pada kehidupan, pola perilaku, nilai, hubungan, atau lembaga dalam masyarakat. Contoh dapat berupa perubahan cara berkomunikasi dari surat ke pesan digital serta perubahan cara berbelanja dari toko fisik ke perdagangan daring.",
+      "topic": "Tema 1 - Perubahan sosial"
+    },
+    {
+      "id": "IPS9-S1-UR-02",
+      "type": "essay",
+      "question": "Jelaskan perbedaan evolusi dan revolusi serta berikan satu contoh masing-masing.",
+      "answer_guide": "Evolusi berlangsung lambat dan bertahap; contohnya perubahan kebiasaan komunikasi secara bertahap dari surat, telepon, hingga pesan digital. Revolusi berlangsung cepat dan mendasar; contohnya perubahan sistem politik setelah peristiwa besar yang mengubah pemerintahan.",
+      "topic": "Tema 1 - Bentuk perubahan"
+    },
+    {
+      "id": "IPS9-S1-UR-03",
+      "type": "essay",
+      "question": "Sebutkan tiga faktor internal dan dua faktor eksternal penyebab perubahan sosial.",
+      "answer_guide": "Faktor internal: perkembangan jumlah penduduk, penemuan baru, dan konflik dalam masyarakat. Faktor eksternal: interaksi dengan lingkungan alam serta interaksi dengan kebudayaan masyarakat lain. Perang atau pengaruh dari luar juga dapat menjadi faktor eksternal.",
+      "topic": "Tema 1 - Penyebab perubahan"
+    },
+    {
+      "id": "IPS9-S1-UR-04",
+      "type": "essay",
+      "question": "Jelaskan dua dampak positif dan dua dampak negatif perubahan sosial.",
+      "answer_guide": "Positif: berkembangnya ilmu pengetahuan dan teknologi; terbukanya mobilitas sosial atau meningkatnya pengakuan HAM. Negatif: kesenjangan sosial; konsumerisme, individualisme, perilaku negatif, atau kerusakan lingkungan.",
+      "topic": "Tema 1 - Dampak perubahan"
+    },
+    {
+      "id": "IPS9-S1-UR-05",
+      "type": "essay",
+      "question": "Apa perbedaan modernisasi dan globalisasi? Berikan masing-masing satu contoh.",
+      "answer_guide": "Modernisasi adalah proses menuju cara-cara masa kini, misalnya penggunaan mesin untuk meningkatkan efisiensi pertanian. Globalisasi adalah semakin terhubungnya masyarakat dan wilayah dunia, misalnya penyebaran film, musik, atau produk antarnegara.",
+      "topic": "Tema 1 - Modernisasi dan globalisasi"
+    },
+    {
+      "id": "IPS9-S1-UR-06",
+      "type": "essay",
+      "question": "Jelaskan tiga wujud kebudayaan menurut J.J. Hoenigman dan berikan contohnya.",
+      "answer_guide": "Gagasan: ide, nilai, norma, aturan; contoh nasihat adat. Aktivitas: kebiasaan atau ritual; contoh gotong royong. Artefak: benda hasil karya; contoh rumah adat atau pakaian tradisional.",
+      "topic": "Tema 1 - Kearifan lokal"
+    },
+    {
+      "id": "IPS9-S1-UR-07",
+      "type": "essay",
+      "question": "Jelaskan makna Pitutur Tilu, Mappalette Bola, dan Sasi sebagai contoh kearifan lokal.",
+      "answer_guide": "Pitutur Tilu adalah tiga nasihat Sunda: Tata Wayah (waktu), Tata Lampah (perilaku), Tata Wilayah (ruang). Mappalette Bola adalah tradisi Bugis memindahkan rumah panggung bersama-sama, mencerminkan gotong royong. Sasi adalah tradisi melindungi wilayah/sumber daya agar tidak dieksploitasi berlebihan dan tetap lestari.",
+      "topic": "Tema 1 - Kearifan lokal"
+    },
+    {
+      "id": "IPS9-S1-UR-08",
+      "type": "essay",
+      "question": "Jelaskan arti Respect, Educate, dan Protect saat menggunakan internet, masing-masing sertai satu contoh.",
+      "answer_guide": "Respect: menghargai orang lain, misalnya tidak menghina di komentar. Educate: memahami penggunaan internet dan memeriksa informasi, misalnya mengecek sumber berita. Protect: menjaga keamanan, misalnya merahasiakan kata sandi dan data pribadi.",
+      "topic": "Tema 2 - Etika digital"
+    },
+    {
+      "id": "IPS9-S1-UR-09",
+      "type": "essay",
+      "question": "Jelaskan dua keuntungan dan dua risiko E-Commerce serta cara bertransaksi yang lebih aman.",
+      "answer_guide": "Keuntungan: pilihan produk banyak, mudah membandingkan harga, dapat berbelanja dari berbagai tempat, dan pembayaran lebih mudah. Risiko: toko palsu, barang tidak sesuai, penipuan, dan penyalahgunaan data. Cara aman: periksa toko dan ulasan, cek deskripsi/ketentuan, jangan bagikan OTP atau kata sandi, gunakan pembayaran yang jelas, dan simpan bukti transaksi.",
+      "topic": "Tema 2 - Transaksi digital"
+    },
+    {
+      "id": "IPS9-S1-UR-10",
+      "type": "essay",
+      "question": "Sebutkan dan jelaskan enam cakupan kemampuan literasi finansial.",
+      "answer_guide": "(1) Memahami transaksi ekonomi; (2) mengenali pemasukan/earning; (3) mengelola pengeluaran/spending; (4) merancang tabungan/saving; (5) merancang alokasi berbagi/sharing; (6) mengenali praktik tidak baik dan kejahatan finansial.",
+      "topic": "Tema 2 - Literasi finansial"
+    }
+  ]
+}
