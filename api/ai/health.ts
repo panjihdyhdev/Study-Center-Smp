@@ -12,10 +12,24 @@ interface VercelRes {
 
 export default function handler(req: VercelReq, res: VercelRes) {
   res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
   if (req.method !== 'GET') {
     res.setHeader('Allow', 'GET');
-    res.status(405).json({ ok: false, errorMessage: 'Method not allowed' });
+    res.status(405).json({ ok: false, errorCode: 'METHOD_NOT_ALLOWED', errorMessage: 'Method not allowed' });
     return;
   }
-  res.status(200).json(getAiHealthStatus());
+
+  try {
+    res.status(200).json(getAiHealthStatus());
+  } catch (error) {
+    console.error('[AI Tutor] Health check failed:', error);
+    res.status(503).json({
+      ok: false,
+      aiConfigured: false,
+      searchSupported: false,
+      errorCode: 'SERVICE_UNAVAILABLE',
+      errorMessage:
+        'Backend AI Tutor tidak dapat memuat file materi. Periksa konfigurasi includeFiles pada deployment Vercel.',
+    });
+  }
 }

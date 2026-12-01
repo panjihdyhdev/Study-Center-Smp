@@ -43,6 +43,7 @@ interface HealthState {
   aiConfigured: boolean;
   searchSupported: boolean;
   offlineOrError: boolean;
+  errorMessage?: string;
 }
 
 const MAX_INPUT_LENGTH = 600;
@@ -159,14 +160,25 @@ export const TutorPage: React.FC<TutorPageProps> = ({
     const checkHealth = async () => {
       try {
         const res = await fetch('/api/ai/health', { method: 'GET' });
-        if (!res.ok) {
-          throw new Error(`HTTP ${res.status}`);
-        }
-        const data = (await res.json()) as {
+        const data = (await res.json().catch(() => ({}))) as {
           ok?: boolean;
           aiConfigured?: boolean;
           searchSupported?: boolean;
+          errorMessage?: string;
         };
+        if (!res.ok || !data.ok) {
+          if (!cancelled) {
+            setHealth({
+              checked: true,
+              aiConfigured: false,
+              searchSupported: false,
+              offlineOrError: true,
+              errorMessage:
+                data.errorMessage || `Pemeriksaan server AI gagal (HTTP ${res.status}).`,
+            });
+          }
+          return;
+        }
         if (!cancelled) {
           setHealth({
             checked: true,
@@ -182,6 +194,8 @@ export const TutorPage: React.FC<TutorPageProps> = ({
             aiConfigured: false,
             searchSupported: false,
             offlineOrError: true,
+            errorMessage:
+              'Tidak dapat menghubungi /api/ai/health. Pastikan aplikasi berjalan di Vercel atau server API aktif.',
           });
         }
       }
@@ -314,7 +328,9 @@ export const TutorPage: React.FC<TutorPageProps> = ({
 
       const contentType = response.headers.get('content-type') ?? '';
       if (!contentType.includes('application/json')) {
-        throw new Error('NON_JSON');
+        throw new Error(
+          `Server AI mengembalikan respons bukan JSON (HTTP ${response.status}). Periksa deployment /api/ai/chat di Vercel.`
+        );
       }
 
       const data = (await response.json()) as TutorChatResponse;
@@ -323,7 +339,7 @@ export const TutorPage: React.FC<TutorPageProps> = ({
         setTutorMessages((prev) => prev.filter((m) => m.id !== userMsg.id));
         const msg =
           data.errorMessage ||
-          'Gagal mendapatkan jawaban dari Tutor. Silakan coba lagi.';
+          `Gagal mendapatkan jawaban dari Tutor (HTTP ${response.status}). Silakan coba lagi.`;
         setErrorBanner({
           message: msg,
           lastQuestion: trimmed,
@@ -363,7 +379,9 @@ export const TutorPage: React.FC<TutorPageProps> = ({
       if (!isAbort) {
         setErrorBanner({
           message:
-            'Tidak dapat terhubung ke layanan AI Tutor atau waktu tunggu habis. Periksa koneksi lalu coba lagi.',
+            err instanceof Error && err.message
+              ? err.message
+              : 'Tidak dapat terhubung ke /api/ai/chat. Periksa koneksi dan status fungsi AI Tutor di Vercel.',
           lastQuestion: trimmed,
           lastMode: effectiveMode,
         });
@@ -436,7 +454,7 @@ export const TutorPage: React.FC<TutorPageProps> = ({
               type="button"
               onClick={() => setConfirmClearOpen(true)}
               disabled={isLoading}
-              className="min-h-[40px] inline-flex items-center gap-1.5 rounded-[8px] border border-[var(--line)] bg-[var(--milk)] px-3 py-1.5 text-[13px] font-medium text-[var(--charcoal)] hover:bg-[var(--cream)] transition-colors shrink-0 cursor-pointer disabled:opacity-50"
+              className="min-h-[40px] inline-flex items-center gap-1.5 rounded-[8px] border border-[var(--line)] bg-[var(--milk)] px-3 py-1.5 text-[13px] font-medium text-[var(--charcoal)] hover:bg-[var(--cream)] cursor-pointer disabled:opacity-50"
             >
               <Plus className="h-4 w-4 text-[var(--pandan-deep)]" aria-hidden="true" />
               <span>Obrolan baru</span>
@@ -550,10 +568,10 @@ export const TutorPage: React.FC<TutorPageProps> = ({
         <div
           role="region"
           aria-label="Informasi penggunaan pencarian web"
-          className="mt-3 rounded-[8px] border border-[var(--line)] bg-[var(--milk)] px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-[12px] sm:text-[13px] text-[var(--charcoal)] no-copy"
+          className="mt-3 rounded-[8px] border border-[var(--line)] bg-[var(--milk)] px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-[12px] sm:text-[13px] text-[var(--charcoal)]"
         >
           <p className="text-[var(--muted)] leading-snug">
-            Mode default <strong className="text-[var(--charcoal)]">Materi + Google</strong> mencari materi Study Center terlebih dahulu lalu memakai Google Search (menggunakan kuota API tambahan sesuai akun/model aktif).
+            Mode default <strong className="text-[var(--charcoal)]">Materi + Google</strong> mencari materi Study Center terlebih dahulu lalu memakai Google Search (menggunakan kuota API tambahan).
           </p>
           <div className="flex items-center gap-2 shrink-0">
             <button
@@ -575,7 +593,7 @@ export const TutorPage: React.FC<TutorPageProps> = ({
       )}
 
       {/* Server/Key Availability Notice */}
-      {health.checked && !health.aiConfigured && (
+      {health.checked && (!health.aiConfigured || health.offlineOrError) && (
         <div
           role="status"
           className="mt-3 rounded-[8px] border border-[var(--line)] bg-[var(--milk)] p-3.5 flex items-start gap-2.5 text-[13px] text-[var(--charcoal)] no-copy"
@@ -587,8 +605,8 @@ export const TutorPage: React.FC<TutorPageProps> = ({
           <div className="space-y-0.5">
             <p className="font-semibold">
               {health.offlineOrError
-                ? 'Layanan server AI Tutor tidak terjangkau saat ini.'
-                : 'AI Tutor belum diaktifkan pada konfigurasi server.'}
+                ? health.errorMessage || 'Layanan server AI Tutor tidak terjangkau saat ini.'
+                : 'AI Tutor belum diaktifkan: environment variable GEMINI_API_KEY belum tersedia di server Vercel.'}
             </p>
             <p className="text-[12px] text-[var(--muted)]">
               Halaman materi dan latihan soal tetap dapat digunakan seperti biasa.
@@ -609,7 +627,7 @@ export const TutorPage: React.FC<TutorPageProps> = ({
           <button
             type="button"
             onClick={() => navigateTo({ name: 'quiz-session' })}
-            className="min-h-[44px] inline-flex items-center justify-center rounded-[8px] bg-[var(--pandan)] px-4 py-2 text-[14px] font-semibold text-[var(--btn-text)] hover:bg-[var(--pandan-deep)] transition-colors cursor-pointer"
+            className="min-h-[44px] inline-flex items-center justify-center rounded-[8px] bg-[var(--pandan)] px-4 py-2 text-[14px] font-semibold text-[var(--btn-text)] hover:bg-[var(--pandan-deep)] cursor-pointer"
           >
             Kembali ke Sesi Ujian
           </button>
@@ -641,7 +659,7 @@ export const TutorPage: React.FC<TutorPageProps> = ({
                       type="button"
                       disabled={isLoading}
                       onClick={() => submitQuestion(promptText)}
-                      className="min-h-[42px] rounded-[10px] border border-[var(--line)] bg-[var(--milk)] px-3.5 py-2 text-left text-[13px] sm:text-[14px] text-[var(--charcoal)] hover:border-[var(--pandan)]/60 hover:bg-[var(--cream)]/40 transition-colors cursor-pointer disabled:opacity-50"
+                      className="min-h-[42px] rounded-[10px] border border-[var(--line)] bg-[var(--milk)] px-3.5 py-2 text-left text-[13px] sm:text-[14px] text-[var(--charcoal)] hover:border-[var(--pandan)] disabled:opacity-50 cursor-pointer"
                     >
                       {promptText}
                     </button>
@@ -659,7 +677,7 @@ export const TutorPage: React.FC<TutorPageProps> = ({
                   if (isUser) {
                     return (
                       <div key={msg.id} className="flex justify-end">
-                        <div className="max-w-[88%] sm:max-w-[78%] rounded-2xl border border-[var(--line)] bg-[var(--milk)] px-4 py-2.5 text-[15px] leading-relaxed text-[var(--charcoal)] whitespace-pre-wrap break-words select-text">
+                        <div className="max-w-[88%] sm:max-w-[78%] rounded-2xl border border-[var(--line)] bg-[var(--milk)] px-4 py-2.5 text-[15px] leading-relaxed text-[var(--charcoal)] whitespace-pre-wrap">
                           {msg.text}
                         </div>
                       </div>
@@ -716,7 +734,7 @@ export const TutorPage: React.FC<TutorPageProps> = ({
                               setMode('hybrid');
                               submitQuestion(prevQuestion, 'hybrid');
                             }}
-                            className="min-h-[38px] inline-flex items-center gap-1.5 rounded-[8px] border border-[var(--line)] bg-[var(--milk)] px-3 py-1.5 text-[12px] font-semibold text-[var(--pandan-deep)] hover:bg-[var(--cream)] cursor-pointer"
+                            className="min-h-[38px] inline-flex items-center gap-1.5 rounded-[8px] border border-[var(--line)] bg-[var(--milk)] px-3 py-1.5 text-[12px] font-semibold text-[var(--charcoal)] hover:bg-[var(--cream)] disabled:opacity-50 cursor-pointer"
                           >
                             <Globe className="h-3.5 w-3.5" aria-hidden="true" />
                             <span>Coba dengan Materi + Google</span>
@@ -744,7 +762,7 @@ export const TutorPage: React.FC<TutorPageProps> = ({
                                       groupId: src.groupId,
                                     })
                                   }
-                                  className="inline-flex items-center gap-1 rounded-[6px] border border-[var(--line)] bg-[var(--milk)] px-2 py-0.5 text-[12px] font-medium text-[var(--charcoal)] hover:border-[var(--pandan)] cursor-pointer"
+                                  className="inline-flex items-center gap-1 rounded-[6px] border border-[var(--line)] bg-[var(--milk)] px-2 py-0.5 text-[12px] font-medium text-[var(--charcoal)] hover:bg-[var(--cream)] cursor-pointer"
                                 >
                                   <span>
                                     {src.subjectName} &rsaquo; {src.groupTitle}
@@ -813,7 +831,7 @@ export const TutorPage: React.FC<TutorPageProps> = ({
                               type="button"
                               disabled={isLoading}
                               onClick={() => submitQuestion(prevQuestion, msg.mode ?? mode)}
-                              className="min-h-[34px] inline-flex items-center gap-1 rounded-[6px] px-2 py-1 text-[12px] font-medium text-[var(--muted)] hover:bg-[var(--milk)] hover:text-[var(--charcoal)] cursor-pointer disabled:opacity-50"
+                              className="min-h-[34px] inline-flex items-center gap-1 rounded-[6px] px-2 py-1 text-[12px] font-medium text-[var(--muted)] hover:bg-[var(--milk)] hover:text-[var(--charcoal)] disabled:opacity-50 cursor-pointer"
                             >
                               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                               <span>Tanya ulang</span>
@@ -889,7 +907,7 @@ export const TutorPage: React.FC<TutorPageProps> = ({
             {errorBanner && (
               <div
                 role="alert"
-                className="mt-3 rounded-[10px] border border-[var(--wrong)]/40 bg-[var(--wrong-bg)] p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-[13px] text-[var(--wrong)] no-copy"
+                className="mt-3 rounded-[10px] border border-[var(--wrong)]/40 bg-[var(--wrong-bg)] p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-[13px] text-[var(--charcoal)]"
               >
                 <span>{errorBanner.message}</span>
                 <div className="flex flex-wrap items-center gap-2 shrink-0">
@@ -974,7 +992,7 @@ export const TutorPage: React.FC<TutorPageProps> = ({
                     type="button"
                     onClick={handleStopRequest}
                     aria-label="Hentikan"
-                    className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl border border-[var(--line)] bg-[var(--cream)] text-[var(--charcoal)] hover:bg-[var(--khaki)]/45 transition-colors cursor-pointer shrink-0"
+                    className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl border border-[var(--line)] bg-[var(--cream)] text-[var(--charcoal)] hover:bg-[var(--khaki)] cursor-pointer"
                   >
                     <Square className="h-4 w-4 fill-current" aria-hidden="true" />
                   </button>
@@ -983,7 +1001,7 @@ export const TutorPage: React.FC<TutorPageProps> = ({
                     type="submit"
                     aria-label="Kirim pertanyaan"
                     disabled={sessionLimitReached || inputText.trim().length === 0}
-                    className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl bg-[var(--pandan)] text-[var(--btn-text)] hover:bg-[var(--pandan-deep)] transition-colors cursor-pointer disabled:opacity-45 disabled:cursor-not-allowed shrink-0"
+                    className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl bg-[var(--pandan)] text-[var(--btn-text)] hover:bg-[var(--pandan-deep)] transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                   >
                     <ArrowUp className="h-5 w-5" aria-hidden="true" />
                   </button>

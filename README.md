@@ -1,28 +1,41 @@
-# Study Center — V2 Preparation
+# Study Center SMP
 
-Aplikasi belajar pribadi kelas 9 SMP. Paket ini memuat source project yang telah disiapkan untuk tahap pembangunan V2.
+Aplikasi belajar kelas 9 SMP/MTs untuk mempelajari materi dan berlatih menghadapi ujian akhir semester. Aplikasi menyediakan materi, bank soal, kuis, riwayat belajar, dan AI Tutor.
 
-## Existing features in source
+## Fitur
 
-- Beranda, mata pelajaran, detail mapel, materi, setup latihan, sesi kuis, hasil, riwayat, dan pengaturan.
-- Bank soal MTK dan PAI (masing-masing 40 soal) dan penyimpanan lokal.
-- Quiz engine dengan pengacakan soal/pilihan serta perhitungan nilai.
+- Materi dan latihan untuk Matematika serta PAI.
+- Bank soal, simulasi kuis, hasil, dan riwayat yang disimpan di browser.
+- AI Tutor dengan pilihan mode **Materi saja** atau **Materi + Google Search**.
+- Pencarian materi lokal dan pemeriksaan perhitungan matematika.
 
-## Changes in this prepared archive
+## Menjalankan secara lokal
 
-- Materi MTK Markdown diperbarui dengan notasi kerucut yang lebih konsisten dan tiga model bola (utuh/pejal, berongga, setengah bola).
-- Ditambahkan dokumen panduan dan JSON rumus tiga model bola pada `docs/`.
-- Dihapus aset publik handoff lama yang berisi Master Prompt lama dan duplikasi file materi/bank soal. Source utama tetap ada di `src/content/`.
-- Metadata tidak lagi mengklaim server-side Gemini capability sebelum backend AI benar-benar tersedia.
+Persyaratan: Node.js `>=20.19.0`.
 
-## Important status
+```bash
+npm install
+npm run dev
+```
 
-**AI Tutor dan Google Search belum diimplementasikan di source ini.** Untuk membangunnya, buka dokumen `docs/Study_Center_Master_Prompt_AI_Studio_V2_AI_Tutor.md` di Google AI Studio Build Mode. Prompt tersebut menginstruksikan implementasi Gemini di server, dua mode (materi website dan Google Search), citations, pengujian, dan perlindungan API key.
+Validasi build dan TypeScript:
 
-## Add more subjects
+```bash
+npm run lint
+npm run build
+```
 
-Baca `src/content/SCHEMA.md`. Registry saat ini bersifat eksplisit; mapel baru memerlukan adapter dan pendaftaran pada `src/content/registry.ts`.
+## Deploy ke Vercel
 
-## Local development
+Impor repository ini ke Vercel dengan framework preset **Vite**. Konfigurasi `vercel.json` membangun frontend ke `dist` dan mendaftarkan endpoint serverless di `api/`. Endpoint AI menyertakan file materi yang dibutuhkan dari `src/content/` dan `docs/` ke dalam bundle fungsi.
 
-Gunakan Node.js versi yang sesuai dengan `package.json`, jalankan `npm install`, lalu `npm run dev`. Untuk validasi sebelum deploy, jalankan `npm run lint` dan `npm run build`. Perintah tersebut belum dieksekusi berhasil dalam audit ini karena dependency belum terpasang.
+Tambahkan environment variable berikut di **Vercel → Project Settings → Environment Variables**, lalu redeploy:
+
+- `GEMINI_API_KEY` — wajib; kunci API Google Gemini hanya digunakan di server. Jangan gunakan awalan `VITE_` dan jangan menyimpan kunci di source code.
+- `GEMINI_MODEL` — opsional; model Gemini yang valid. Jika tidak diatur, aplikasi menggunakan model bawaan layanan.
+
+Periksa `https://<domain-anda>/api/ai/health` setelah deploy. Respons yang berhasil berisi status konfigurasi AI, jumlah materi, dan jumlah mata pelajaran. Jika endpoint gagal, periksa log fungsi serverless Vercel dan pastikan file materi ikut terpaket. Endpoint chat menerima `POST` JSON pada `https://<domain-anda>/api/ai/chat`.
+
+## Menambah mata pelajaran
+
+Baca `src/content/SCHEMA.md`. Registry mata pelajaran bersifat eksplisit; mapel baru membutuhkan adapter dan pendaftaran pada `src/content/registry.ts`.
