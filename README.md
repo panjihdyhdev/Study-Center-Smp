@@ -1,17 +1,28 @@
-# Study Center — Persiapan UAS Semester 1 (Kelas 9 SMP)
+# Study Center — V2 Preparation
 
-Aplikasi belajar pribadi berbasis konten lokal untuk siswa kelas 9 SMP mempersiapkan Ujian Akhir Semester 1 pada mata pelajaran **Matematika** dan **Pendidikan Agama Islam dan Budi Pekerti (PAI)**.
+Aplikasi belajar pribadi kelas 9 SMP. Paket ini memuat source project yang telah disiapkan untuk tahap pembangunan V2.
 
-## Struktur Proyek
+## Existing features in source
 
-- `src/content/` — Bank soal JSON, materi Markdown resmi, adapter per mata pelajaran (`matematika/adapter.ts`, `pai/adapter.ts`), dan `registry.ts`.
-- `src/features/quiz/quizEngine.ts` — Pemilihan soal (kuota merata per bab untuk PAI; putaran antartopik untuk Matematika), pengacakan Fisher–Yates, dan penilaian.
-- `src/services/storageService.ts` — Penyimpanan lokal browser (`localStorage`) dengan key berversi (`study-center:v1:*`).
-- `src/pages/` — Beranda, Mata Pelajaran, Detail Mapel, Materi, Pengaturan Latihan, Sesi Soal, Hasil & Pembahasan, Riwayat, dan Pengaturan (3 tema warna & hapus data).
+- Beranda, mata pelajaran, detail mapel, materi, setup latihan, sesi kuis, hasil, riwayat, dan pengaturan.
+- Bank soal MTK dan PAI (masing-masing 40 soal) dan penyimpanan lokal.
+- Quiz engine dengan pengacakan soal/pilihan serta perhitungan nilai.
 
-## Cara Menambah Mata Pelajaran Baru
+## Changes in this prepared archive
 
-Lihat skema di `src/content/SCHEMA.md`:
-1. Buat folder `src/content/<id-mapel>/` berisi file JSON bank soal dan materi.
-2. Buat adapter yang memetakan data ke interface `Subject` (`src/types/study.ts`).
-3. Daftarkan adapter baru ke `SUBJECT_REGISTRY` di `src/content/registry.ts`.
+- Materi MTK Markdown diperbarui dengan notasi kerucut yang lebih konsisten dan tiga model bola (utuh/pejal, berongga, setengah bola).
+- Ditambahkan dokumen panduan dan JSON rumus tiga model bola pada `docs/`.
+- Dihapus aset publik handoff lama yang berisi Master Prompt lama dan duplikasi file materi/bank soal. Source utama tetap ada di `src/content/`.
+- Metadata tidak lagi mengklaim server-side Gemini capability sebelum backend AI benar-benar tersedia.
+
+## Important status
+
+**AI Tutor dan Google Search belum diimplementasikan di source ini.** Untuk membangunnya, buka dokumen `docs/Study_Center_Master_Prompt_AI_Studio_V2_AI_Tutor.md` di Google AI Studio Build Mode. Prompt tersebut menginstruksikan implementasi Gemini di server, dua mode (materi website dan Google Search), citations, pengujian, dan perlindungan API key.
+
+## Add more subjects
+
+Baca `src/content/SCHEMA.md`. Registry saat ini bersifat eksplisit; mapel baru memerlukan adapter dan pendaftaran pada `src/content/registry.ts`.
+
+## Local development
+
+Gunakan Node.js versi yang sesuai dengan `package.json`, jalankan `npm install`, lalu `npm run dev`. Untuk validasi sebelum deploy, jalankan `npm run lint` dan `npm run build`. Perintah tersebut belum dieksekusi berhasil dalam audit ini karena dependency belum terpasang.

@@ -3,6 +3,7 @@ export type AppRoute =
   | { name: 'subjects' }
   | { name: 'subject-detail'; subjectId: string }
   | { name: 'materials'; subjectId: string; groupId?: string }
+  | { name: 'tutor'; subjectId?: string; groupId?: string; reviewQuestionId?: string }
   | { name: 'quiz-setup'; subjectId?: string }
   | { name: 'quiz-session' }
   | { name: 'quiz-result'; attemptId: string }
@@ -30,6 +31,13 @@ export function parseHashRoute(hash: string): AppRoute {
       return { name: 'quiz-setup', subjectId };
     }
     return { name: 'subject-detail', subjectId };
+  }
+
+  if (segments[0] === 'tutor') {
+    const subjectId = params.get('mapel') ?? undefined;
+    const groupId = params.get('topik') ?? undefined;
+    const reviewQuestionId = params.get('soal') ?? undefined;
+    return { name: 'tutor', subjectId, groupId, reviewQuestionId };
   }
 
   if (segments[0] === 'latihan') {
@@ -67,6 +75,14 @@ export function buildHashUrl(route: AppRoute): string {
     case 'materials': {
       const base = `#/mapel/${encodeURIComponent(route.subjectId)}/materi`;
       return route.groupId ? `${base}?topik=${encodeURIComponent(route.groupId)}` : base;
+    }
+    case 'tutor': {
+      const params = new URLSearchParams();
+      if (route.subjectId) params.set('mapel', route.subjectId);
+      if (route.groupId) params.set('topik', route.groupId);
+      if (route.reviewQuestionId) params.set('soal', route.reviewQuestionId);
+      const q = params.toString();
+      return q ? `#/tutor?${q}` : '#/tutor';
     }
     case 'quiz-setup':
       return route.subjectId

@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "Tiga Model Bola - Matematika Kelas IX SMP",
+  "grade": "Kelas IX SMP/MTs",
+  "purpose": "Referensi tambahan untuk membedakan bola utuh/pejal, bola berongga, dan setengah bola.",
+  "scopeNote": "Kisi-kisi guru hanya menyebut bola dan luas permukaan bola. Bola utuh adalah rumus inti; bola berongga dan setengah bola adalah pendalaman dan perlu disesuaikan dengan arahan guru.",
+  "symbols": {
+    "r": "jari-jari bola utuh atau jari-jari bagian dalam bola berongga",
+    "R": "jari-jari luar bola berongga",
+    "h": "ketebalan kulit bola berongga, h = R - r",
+    "d": "diameter, d = 2r",
+    "pi": "gunakan 22/7 atau 3.14 sesuai petunjuk soal"
+  },
+  "models": [
+    {
+      "id": "sphere-solid",
+      "name": "Bola utuh / pejal",
+      "status": "core_reference",
+      "description": "Bola dengan bagian dalam penuh.",
+      "formulas": {
+        "diameter": "d = 2r",
+        "radius_from_diameter": "r = d / 2",
+        "surface_area": "L = 4*pi*r^2",
+        "volume": "V = (4/3)*pi*r^3"
+      },
+      "workedExample": {
+        "given": "r = 7 cm, pi = 22/7",
+        "surfaceArea": "4*(22/7)*7^2 = 616 cm^2"
+      }
+    },
+    {
+      "id": "sphere-hollow-shell",
+      "name": "Bola berongga / kulit bola",
+      "status": "supplementary_requires_inner_and_outer_radius",
+      "description": "Bola berdinding dengan rongga. R adalah jari-jari luar dan r adalah jari-jari dalam.",
+      "formulas": {
+        "thickness": "h = R - r",
+        "outer_enclosed_volume": "V_outer = (4/3)*pi*R^3",
+        "inner_cavity_volume": "V_inner = (4/3)*pi*r^3",
+        "shell_material_volume": "V_shell = (4/3)*pi*(R^3 - r^3)",
+        "outer_surface_only": "L_outer = 4*pi*R^2",
+        "inner_surface_only": "L_inner = 4*pi*r^2",
+        "both_surfaces": "L_both = 4*pi*(R^2 + r^2)"
+      },
+      "caution": "Pastikan yang diminta adalah permukaan luar saja atau seluruh dua sisi kulit. Volume rongga tidak sama dengan volume bahan kulit."
+    },
+    {
+      "id": "hemisphere-solid",
+      "name": "Setengah bola",
+      "status": "supplementary",
+      "description": "Setengah bagian bola yang dipotong melalui bidang lingkaran di tengahnya.",
+      "formulas": {
+        "volume": "V = (2/3)*pi*r^3",
+        "curved_surface_only": "L_curved = 2*pi*r^2",
+        "base_circle_area": "L_base = pi*r^2",
+        "closed_surface_including_base": "L_closed = 3*pi*r^2"
+      },
+      "caution": "Jika pertanyaan meminta luas permukaan, periksa apakah bidang alas datar ikut dihitung."
+    }
+  ],
+  "references": [
+    {
+      "title": "Matematika untuk SMP/MTs Kelas IX",
+      "publisher": "Pusat Perbukuan, Kemendikbudristek",
+      "year": 2022,
+      "url": "https://static.sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/Matematika_BS_KLS_IX.pdf"
+    },
+    {
+      "title": "Matematika Kelas IX Modul 12",
+      "publisher": "SMP Terbuka / Repositori Kemendikdasmen",
+      "url": "https://repositori.kemendikdasmen.go.id/36313/1/Matematika%20Kelas%20IX%20Modul%2012.pdf"
+    }
+  ]
+}

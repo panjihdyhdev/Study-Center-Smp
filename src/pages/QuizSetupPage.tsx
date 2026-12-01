@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Clock, PlayCircle } from 'lucide-react';
 import { navigateTo } from '../app/router';
 import { useStudy } from '../app/StudyContext';
@@ -28,6 +28,25 @@ export const QuizSetupPage: React.FC<{ initialSubjectId?: string }> = ({
   );
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [confirmReplaceOpen, setConfirmReplaceOpen] = useState<boolean>(false);
+  const prevInitialSubjectRef = useRef<string | undefined>(initialSubjectId);
+
+  useEffect(() => {
+    if (initialSubjectId !== prevInitialSubjectRef.current) {
+      prevInitialSubjectRef.current = initialSubjectId;
+      if (initialSubjectId) {
+        const nextSubj = getSubjectById(initialSubjectId);
+        if (nextSubj) {
+          setSubjectId(nextSubj.id);
+          setErrorMsg(null);
+          setQuestionCount((prevCount) =>
+            nextSubj.allowedQuizSizes.includes(prevCount)
+              ? prevCount
+              : nextSubj.allowedQuizSizes[0] ?? 15
+          );
+        }
+      }
+    }
+  }, [initialSubjectId]);
 
   const quizSizes = useMemo(() => {
     const base = [15, 25, 35, 40];

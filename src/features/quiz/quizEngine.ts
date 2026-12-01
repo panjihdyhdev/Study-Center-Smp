@@ -43,7 +43,6 @@ export function selectQuestionsForQuiz(subject: Subject, count: number): Questio
     byGroup.set(q.groupId, list);
   }
 
-  // Shuffle questions inside each group
   const shuffledPools = new Map<string, Question[]>();
   for (const [groupId, qs] of byGroup.entries()) {
     shuffledPools.set(groupId, shuffleArray(qs));
@@ -53,7 +52,9 @@ export function selectQuestionsForQuiz(subject: Subject, count: number): Questio
   const usedIds = new Set<string>();
 
   if (subject.selectionStrategy === 'balanced-chapter') {
-    const groupIds = subject.groups.map((g) => g.id).filter((id) => (shuffledPools.get(id)?.length ?? 0) > 0);
+    const groupIds = subject.groups
+      .map((g) => g.id)
+      .filter((id) => (shuffledPools.get(id)?.length ?? 0) > 0);
     const baseQuota = Math.floor(count / groupIds.length);
     const remainder = count % groupIds.length;
     const rotatedGroups = shuffleArray(groupIds);
@@ -70,7 +71,6 @@ export function selectQuestionsForQuiz(subject: Subject, count: number): Questio
       }
     });
 
-    // Distribute remainder or fill shortfall if any group had fewer questions
     let guard = 0;
     while (selected.length < count && guard < subject.questions.length * 2) {
       const groupId = rotatedGroups[guard % rotatedGroups.length];
@@ -86,7 +86,6 @@ export function selectQuestionsForQuiz(subject: Subject, count: number): Questio
       guard++;
     }
   } else {
-    // Round-robin across topics while questions remain
     const activeGroupIds = shuffleArray(
       subject.groups.map((g) => g.id).filter((id) => (shuffledPools.get(id)?.length ?? 0) > 0)
     );
@@ -151,9 +150,28 @@ export function createQuizSession(
       totalSeconds: totalTimerSeconds,
       remainingSeconds: totalTimerSeconds,
       lastUpdatedAt: now,
+      deadlineAt: timerEnabled ? now + totalTimerSeconds * 1000 : null,
     },
     elapsedSeconds: 0,
+    startedAt: now,
   };
+}
+
+export function computeRemainingSeconds(session: QuizSession, nowMs: number = Date.now()): number {
+  if (!session.timerState.enabled) return 0;
+  if (typeof session.timerState.deadlineAt === 'number' && Number.isFinite(session.timerState.deadlineAt)) {
+    return Math.max(0, Math.ceil((session.timerState.deadlineAt - nowMs) / 1000));
+  }
+  const delta = Math.max(0, Math.floor((nowMs - (session.timerState.lastUpdatedAt || nowMs)) / 1000));
+  return Math.max(0, session.timerState.remainingSeconds - delta);
+}
+
+export function computeElapsedSeconds(session: QuizSession, nowMs: number = Date.now()): number {
+  if (typeof session.startedAt === 'number' && Number.isFinite(session.startedAt)) {
+    return Math.max(session.elapsedSeconds || 0, Math.floor((nowMs - session.startedAt) / 1000));
+  }
+  const delta = Math.max(0, Math.floor((nowMs - (session.timerState.lastUpdatedAt || nowMs)) / 1000));
+  return Math.max(0, (session.elapsedSeconds || 0) + delta);
 }
 
 export function getDisplayOptions(question: Question, optionOrder?: OptionId[]): ShuffledOption[] {

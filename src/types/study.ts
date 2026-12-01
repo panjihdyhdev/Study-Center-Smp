@@ -91,6 +91,7 @@ export interface TimerState {
   totalSeconds: number;
   remainingSeconds: number;
   lastUpdatedAt: number;
+  deadlineAt?: number | null;
 }
 
 export interface QuizSession {
@@ -106,6 +107,7 @@ export interface QuizSession {
   currentIndex: number;
   timerState: TimerState;
   elapsedSeconds: number;
+  startedAt?: number;
 }
 
 export interface QuizResponse {
@@ -159,6 +161,8 @@ export interface AppSettings {
   defaultSecondsPerQuestion: number;
   readingFontSize: 'normal' | 'large';
   theme: ThemeMode;
+  saveTutorHistory?: boolean;
+  webSearchConsentAccepted?: boolean;
 }
 
 export interface ValidationIssue {
@@ -182,12 +186,77 @@ export interface ValidationReport {
   issues: ValidationIssue[];
 }
 
-export interface BackupPayload {
-  app: 'study-center';
-  schemaVersion: 1;
-  exportedAt: string;
-  progress: ProgressRecord[];
-  history: QuizAttempt[];
-  settings: AppSettings;
-  lastActivity: LastActivity | null;
+export type TutorMode = 'hybrid' | 'local';
+
+export type ContentSourceKind = 'core-material' | 'supplementary' | 'teacher-scope';
+
+export interface TutorLocalSource {
+  chunkId: string;
+  subjectId: string;
+  subjectName: string;
+  groupId: string;
+  groupTitle: string;
+  sectionTitle: string;
+  sourceKind?: ContentSourceKind;
+  snippet: string;
+}
+
+export interface TutorWebSource {
+  title: string;
+  url: string;
+  domain: string;
+}
+
+export interface TutorMessage {
+  id: string;
+  role: 'user' | 'assistant';
+  text: string;
+  mode?: TutorMode;
+  subjectId?: string;
+  groupId?: string;
+  groupTitle?: string;
+  createdAt: string;
+  localSources?: TutorLocalSource[];
+  webSources?: TutorWebSource[];
+  notFoundInLocal?: boolean;
+  webSearchAttempted?: boolean;
+  webSearchUsed?: boolean;
+  webSearchFailed?: boolean;
+  webSearchError?: string;
+  verifiedCalculation?: string;
+  feedback?: 'helpful' | 'needs-check' | null;
+}
+
+export interface TutorChatRequest {
+  message: string;
+  mode?: TutorMode;
+  subjectId?: string;
+  groupId?: string;
+  history?: { role: 'user' | 'assistant'; text: string }[];
+  activeExamMode?: boolean;
+  reviewQuestionId?: string;
+}
+
+export interface TutorChatResponse {
+  ok: boolean;
+  answer?: string;
+  mode: TutorMode;
+  modelUsed?: string;
+  localSources: TutorLocalSource[];
+  webSources: TutorWebSource[];
+  notFoundInLocal?: boolean;
+  webSearchAttempted?: boolean;
+  webSearchUsed?: boolean;
+  webSearchFailed?: boolean;
+  webSearchError?: string;
+  verifiedCalculation?: string;
+  errorCode?:
+    | 'MISSING_KEY'
+    | 'RATE_LIMIT'
+    | 'QUOTA_EXCEEDED'
+    | 'INVALID_INPUT'
+    | 'TIMEOUT'
+    | 'MODEL_ERROR'
+    | 'EXAM_RESTRICTED';
+  errorMessage?: string;
 }

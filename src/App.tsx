@@ -11,6 +11,7 @@ import { QuizSetupPage } from './pages/QuizSetupPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { SubjectDetailPage } from './pages/SubjectDetailPage';
 import { SubjectsPage } from './pages/SubjectsPage';
+import { TutorPage } from './pages/TutorPage';
 
 function AppRouterView() {
   const [route, setRoute] = useState<AppRoute>(() =>
@@ -35,6 +36,14 @@ function AppRouterView() {
         return <SubjectDetailPage subjectId={route.subjectId} />;
       case 'materials':
         return <MaterialsPage subjectId={route.subjectId} groupId={route.groupId} />;
+      case 'tutor':
+        return (
+          <TutorPage
+            initialSubjectId={route.subjectId}
+            initialGroupId={route.groupId}
+            reviewQuestionId={route.reviewQuestionId}
+          />
+        );
       case 'quiz-setup':
         return <QuizSetupPage initialSubjectId={route.subjectId} />;
       case 'quiz-session':

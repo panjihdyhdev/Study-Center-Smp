@@ -1,8 +1,9 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   BookOpen,
   CheckCircle2,
+  MessageSquare,
   MinusCircle,
   RotateCcw,
   XCircle,
@@ -18,6 +19,10 @@ type ReviewFilter = 'all' | 'review' | 'correct';
 export const QuizResultPage: React.FC<{ attemptId: string }> = ({ attemptId }) => {
   const { history } = useStudy();
   const [filter, setFilter] = useState<ReviewFilter>('all');
+
+  useEffect(() => {
+    setFilter('all');
+  }, [attemptId]);
 
   const attempt = history.find((item) => item.id === attemptId);
   const subject = attempt ? getSubjectById(attempt.subjectId) : undefined;
@@ -310,6 +315,24 @@ export const QuizResultPage: React.FC<{ attemptId: string }> = ({ attemptId }) =
                   <div className="rounded-[8px] bg-[var(--cream)]/65 p-3 text-[14px] leading-relaxed text-[var(--charcoal)]">
                     <span className="font-semibold">Pembahasan: </span>
                     {q.explanation}
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-end gap-2 pt-0.5">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        navigateTo({
+                          name: 'tutor',
+                          subjectId: subject.id,
+                          groupId: q.groupId,
+                          reviewQuestionId: q.id,
+                        })
+                      }
+                      className="min-h-[38px] inline-flex items-center gap-1.5 rounded-[8px] border border-[var(--line)] bg-[var(--cream)] px-3 py-1.5 text-[13px] font-medium text-[var(--charcoal)] hover:bg-[var(--khaki)]/45 transition-colors cursor-pointer"
+                    >
+                      <MessageSquare className="h-3.5 w-3.5 text-[var(--pandan-deep)]" aria-hidden="true" />
+                      <span>Tanya pembahasan</span>
+                    </button>
                   </div>
                 </article>
               );

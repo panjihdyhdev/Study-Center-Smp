@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Circle } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Circle, MessageSquare } from 'lucide-react';
 import { navigateTo } from '../app/router';
 import { useStudy } from '../app/StudyContext';
 import { getSubjectById } from '../content/registry';
@@ -46,8 +46,8 @@ export const SubjectDetailPage: React.FC<{ subjectId: string }> = ({ subjectId }
         </p>
       </div>
 
-      {/* Dua tombol utama */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      {/* Aksi utama */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <button
           type="button"
           onClick={() => navigateTo({ name: 'materials', subjectId: subject.id })}
@@ -56,6 +56,18 @@ export const SubjectDetailPage: React.FC<{ subjectId: string }> = ({ subjectId }
           <span className="inline-flex items-center gap-2.5 text-[15px] font-semibold text-[var(--charcoal)]">
             <BookOpen className="h-5 w-5 text-[var(--pandan-deep)]" aria-hidden="true" />
             <span>Baca Materi</span>
+          </span>
+          <ArrowRight className="h-4 w-4 text-[var(--muted)]" aria-hidden="true" />
+        </button>
+
+        <button
+          type="button"
+          onClick={() => navigateTo({ name: 'tutor', subjectId: subject.id })}
+          className="min-h-[52px] flex items-center justify-between rounded-[10px] border border-[var(--line)] bg-[var(--milk)] px-4 py-3 text-left hover:bg-[var(--cream)] transition-colors cursor-pointer"
+        >
+          <span className="inline-flex items-center gap-2.5 text-[15px] font-semibold text-[var(--charcoal)]">
+            <MessageSquare className="h-5 w-5 text-[var(--pandan-deep)]" aria-hidden="true" />
+            <span>Tanya Tutor</span>
           </span>
           <ArrowRight className="h-4 w-4 text-[var(--muted)]" aria-hidden="true" />
         </button>

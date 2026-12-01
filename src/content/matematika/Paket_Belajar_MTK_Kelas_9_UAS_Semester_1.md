@@ -4,7 +4,7 @@
 **Sasaran:** kelas 9 SMP, persiapan Ujian Akhir Semester (UAS) 1.  
 **Isi:** ringkasan materi, rumus, contoh singkat, 40 soal pilihan ganda, kunci, dan pembahasan.
 
-> Catatan penyusunan: urutan dan cakupan mengikuti kisi-kisi guru. Kata “luas kubus” ditafsirkan sebagai **luas permukaan kubus**. Baris “tabung” tidak merinci kompetensinya, sehingga paket mencakup volume dan luas permukaan tabung agar persiapan lebih aman. Catatan “bola biasa” belum terkonfirmasi; bagian bola memuat luas permukaan dan volume bola pejal sebagai cakupan umum bola di kelas IX.
+> Catatan penyusunan: urutan dan cakupan mengikuti kisi-kisi guru. Kata “luas kubus” ditafsirkan sebagai **luas permukaan kubus**. Baris “tabung” tidak merinci kompetensinya, sehingga paket mencakup volume dan luas permukaan tabung sebagai persiapan tambahan. Catatan “bola biasa” belum terkonfirmasi. Karena itu, rumus bola utuh/pejal tetap menjadi rumus inti, sedangkan bola berongga dan setengah bola dijelaskan terpisah sebagai model tambahan agar tidak tertukar.
 
 ## Daftar cakupan
 
@@ -17,7 +17,7 @@
 7. Tabung: unsur, luas permukaan, dan volume.
 8. Kerucut: volume, jari-jari, tinggi, dan garis pelukis.
 9. Translasi (pergeseran).
-10. Bola: luas permukaan dan volume bola pejal.
+10. Bola: luas permukaan dan volume bola utuh/pejal; model bola berongga dan setengah bola ada pada catatan tambahan, bukan otomatis bagian kisi-kisi guru.
 
 ---
 
@@ -49,43 +49,58 @@
 
 Kubus memiliki 6 sisi persegi yang sama besar, 12 rusuk sama panjang, dan 8 titik sudut.
 
-- Volume: **V = s³**
-- Luas permukaan: **L = 6s²**
-- Panjang rusuk dari volume: **s = ∛V**
+- Volume: $V = s^3$
+- Luas permukaan: $L = 6s^2$
+- Panjang rusuk dari volume: $s = \sqrt[3]{V}$
 
-Keterangan: s = panjang rusuk.
+Keterangan: $s$ adalah panjang rusuk kubus.
 
-**Contoh:** rusuk kubus 4 cm.  
-V = 4³ = **64 cm³**.  
-L = 6 × 4² = 6 × 16 = **96 cm²**.
+**Contoh:** rusuk kubus $4\text{ cm}$.
 
-**Waspada:** volume menggunakan satuan kubik (cm³), sedangkan luas permukaan menggunakan satuan persegi (cm²).
+$$
+V = 4^3 = 64\text{ cm}^3
+$$
+
+$$
+L = 6 \times 4^2 = 6 \times 16 = 96\text{ cm}^2
+$$
+
+**Waspada:** volume menggunakan satuan kubik ($\text{cm}^3$), sedangkan luas permukaan menggunakan satuan persegi ($\text{cm}^2$).
 
 ## 3. Balok
 
 Balok memiliki 6 sisi berbentuk persegi panjang, 12 rusuk, dan 8 titik sudut. Sisi yang berhadapan sama ukuran.
 
-- Volume: **V = p × l × t**
-- Luas permukaan: **L = 2(pl + pt + lt)**
+- Volume: $V = p \times l \times t$
+- Luas permukaan: $L = 2(pl + pt + lt)$
 
-Keterangan: p = panjang, l = lebar, t = tinggi.
+Keterangan: $p$ panjang, $l$ lebar, dan $t$ tinggi balok.
 
-**Contoh:** p = 8 cm, l = 5 cm, t = 3 cm.  
-V = 8 × 5 × 3 = **120 cm³**.  
-L = 2[(8×5) + (8×3) + (5×3)] = 2(40 + 24 + 15) = **158 cm²**.
+**Contoh:** $p = 8\text{ cm}$, $l = 5\text{ cm}$, $t = 3\text{ cm}$.
+
+$$
+V = 8 \times 5 \times 3 = 120\text{ cm}^3
+$$
+
+$$
+L = 2[(8 \times 5) + (8 \times 3) + (5 \times 3)] = 2(40 + 24 + 15) = 158\text{ cm}^2
+$$
 
 ## 4. Limas
 
 Limas memiliki satu alas berbentuk segi banyak dan sisi-sisi tegak berbentuk segitiga yang bertemu di satu titik puncak.
 
-- Volume: **V = ⅓ × L_alas × t**
-- Jika yang ditanya tinggi: **t = 3V ÷ L_alas**
-- Jika yang ditanya luas alas: **L_alas = 3V ÷ t**
+- Volume: $V = \frac{1}{3} \times L_{\text{alas}} \times t$
+- Jika yang ditanya tinggi: $t = \frac{3V}{L_{\text{alas}}}$
+- Jika yang ditanya luas alas: $L_{\text{alas}} = \frac{3V}{t}$
 
-Keterangan: L_alas = luas alas; t = tinggi tegak limas, yaitu jarak tegak lurus dari puncak ke bidang alas.
+Keterangan: $L_{\text{alas}}$ adalah luas alas dan $t$ adalah tinggi tegak limas (jarak tegak lurus dari puncak ke bidang alas).
 
-**Contoh:** luas alas 36 cm² dan tinggi limas 9 cm.  
-V = ⅓ × 36 × 9 = **108 cm³**.
+**Contoh:** luas alas $36\text{ cm}^2$ dan tinggi limas $9\text{ cm}$.
+
+$$
+V = \frac{1}{3} \times 36 \times 9 = 108\text{ cm}^3
+$$
 
 **Jangan tertukar:** tinggi tegak limas tidak selalu sama dengan tinggi sisi segitiga pada selimut limas.
 
@@ -93,91 +108,216 @@ V = ⅓ × 36 × 9 = **108 cm³**.
 
 Prisma mempunyai dua alas yang sejajar dan kongruen (sama bentuk serta ukuran). Sisi tegaknya menghubungkan kedua alas.
 
-- Volume: **V = L_alas × t_prisma**
-- Luas permukaan prisma tegak: **L = 2L_alas + K_alas × t_prisma**
+- Volume: $V = L_{\text{alas}} \times t_{\text{prisma}}$
+- Luas permukaan prisma tegak: $L = 2L_{\text{alas}} + K_{\text{alas}} \times t_{\text{prisma}}$
 
-Keterangan: K_alas = keliling alas. Untuk prisma tegak, luas selimut sama dengan keliling alas dikali tinggi prisma.
+Keterangan: $K_{\text{alas}}$ adalah keliling alas dan $t_{\text{prisma}}$ tinggi prisma. Untuk prisma tegak, luas selimut sama dengan keliling alas dikali tinggi prisma.
 
-**Contoh:** prisma memiliki luas alas 20 cm², keliling alas 18 cm, dan tinggi 7 cm.  
-V = 20 × 7 = **140 cm³**.  
-L = 2 × 20 + 18 × 7 = 40 + 126 = **166 cm²**.
+**Contoh:** prisma memiliki luas alas $20\text{ cm}^2$, keliling alas $18\text{ cm}$, dan tinggi $7\text{ cm}$.
+
+$$
+V = 20 \times 7 = 140\text{ cm}^3
+$$
+
+$$
+L = 2 \times 20 + 18 \times 7 = 40 + 126 = 166\text{ cm}^2
+$$
 
 ## 6. Lingkaran
 
-- Diameter dan jari-jari: **d = 2r** dan **r = d ÷ 2**.
-- Keliling: **K = 2πr** atau **K = πd**.
-- Luas: **L = πr²**.
-- Gunakan **π = 22/7** jika jari-jari/diameter sesuai kelipatan 7; gunakan **π = 3,14** untuk ukuran lain jika diminta atau sesuai petunjuk soal.
+- Diameter dan jari-jari: $d = 2r$ dan $r = \frac{d}{2}$
+- Keliling: $K = 2\pi r$ atau $K = \pi d$
+- Luas: $L = \pi r^2$
+- Gunakan $\pi = \frac{22}{7}$ jika jari-jari/diameter sesuai kelipatan 7; gunakan $\pi = 3{,}14$ untuk ukuran lain jika diminta atau sesuai petunjuk soal.
 
-**Contoh:** r = 7 cm.  
-K = 2 × 22/7 × 7 = **44 cm**.  
-L = 22/7 × 7² = **154 cm²**.
+**Contoh:** $r = 7\text{ cm}$.
+
+$$
+K = 2 \times \frac{22}{7} \times 7 = 44\text{ cm}
+$$
+
+$$
+L = \frac{22}{7} \times 7^2 = 154\text{ cm}^2
+$$
 
 ## 7. Tabung
 
 Tabung memiliki dua bidang alas/atas berbentuk lingkaran yang sama besar dan sejajar, serta satu selimut lengkung.
 
-- Volume: **V = πr²t**
-- Luas selimut: **L_selimut = 2πrt**
-- Luas permukaan tabung tertutup: **L = 2πr² + 2πrt = 2πr(r+t)**
+- Volume: $V = \pi r^2 t$
+- Luas selimut: $L_{\text{selimut}} = 2\pi r t$
+- Luas permukaan tabung tertutup: $L = 2\pi r^2 + 2\pi r t = 2\pi r(r + t)$
 
-Keterangan: r = jari-jari alas; t = tinggi tabung. Rumus luas permukaan di atas untuk tabung tertutup (memiliki dua lingkaran: alas dan tutup).
+Keterangan: $r$ adalah jari-jari alas dan $t$ adalah tinggi tabung. Rumus luas permukaan di atas berlaku untuk tabung tertutup (memiliki dua lingkaran: alas dan tutup).
 
-**Contoh:** r = 7 cm dan t = 10 cm, π = 22/7.  
-V = 22/7 × 7² × 10 = **1.540 cm³**.  
-L = 2 × 22/7 × 7 × (7 + 10) = **748 cm²**.
+**Contoh:** $r = 7\text{ cm}$ dan $t = 10\text{ cm}$, dengan $\pi = \frac{22}{7}$.
+
+$$
+V = \frac{22}{7} \times 7^2 \times 10 = 1.540\text{ cm}^3
+$$
+
+$$
+L = 2 \times \frac{22}{7} \times 7 \times (7 + 10) = 748\text{ cm}^2
+$$
 
 ## 8. Kerucut
 
-Kerucut memiliki satu alas berbentuk lingkaran, satu selimut lengkung, dan satu titik puncak.
+Kerucut memiliki satu alas berbentuk lingkaran, satu sisi tegak berupa selimut lengkung, dan satu titik puncak.
 
-- Volume: **V = ⅓πr²t**
-- Mencari tinggi: **t = 3V ÷ (πr²)**
-- Mencari jari-jari: **r = √[3V ÷ (πt)]**
-- Diameter: **d = 2r**
-- Garis pelukis: **g = √(r² + t²)** untuk kerucut tegak.
-- Luas permukaan kerucut tertutup: **L = πr² + πrg = πr(r+g)**.
+**Rumus yang digunakan:**
 
-Keterangan: r = jari-jari alas; t = tinggi tegak; g = garis pelukis (garis miring dari puncak ke tepi alas). Jangan menyamakan tinggi tegak dengan garis pelukis.
+- Volume kerucut: $V = \frac{1}{3} \times L_{\text{alas}} \times t = \frac{1}{3}\pi r^2 t$
+- Mencari tinggi dari volume: $t = \frac{3V}{\pi r^2}$
+- Mencari jari-jari dari volume: $r = \sqrt{\frac{3V}{\pi t}}$
+- Diameter: $d = 2r$
+- Garis pelukis kerucut tegak:
 
-**Contoh 1 — volume:** r = 7 cm, t = 12 cm, π = 22/7.  
-V = ⅓ × 22/7 × 49 × 12 = **616 cm³**.
+$$
+\ell = \sqrt{r^2 + t^2}
+$$
 
-**Contoh 2 — mencari tinggi:** V = 308 cm³, r = 7 cm, π = 22/7.  
-t = 3 × 308 ÷ (22/7 × 49) = 924 ÷ 154 = **6 cm**.
+- Luas permukaan kerucut tertutup:
+
+$$
+L = \pi r^2 + \pi r \ell = \pi r(r + \ell)
+$$
+
+Keterangan: $r$ adalah jari-jari alas, $t$ adalah tinggi tegak (jarak tegak lurus dari puncak ke pusat alas), dan $\ell$ adalah garis pelukis (garis miring dari puncak ke tepi lingkaran alas). Buku teks kelas IX menuliskan bentuk luas permukaan menggunakan jari-jari dan tinggi, yaitu $L = \pi r\left(r + \sqrt{r^2 + t^2}\right)$. Bentuk dengan $\ell$ di atas setara karena $\ell = \sqrt{r^2 + t^2}$. Jangan menyamakan tinggi tegak dengan garis pelukis.
+
+**Contoh 1 — volume:** $r = 7\text{ cm}$, $t = 12\text{ cm}$, $\pi = \frac{22}{7}$.
+
+$$
+V = \frac{1}{3} \times \frac{22}{7} \times 7^2 \times 12 = \frac{1}{3} \times \frac{22}{7} \times 49 \times 12 = 616\text{ cm}^3
+$$
+
+**Contoh 2 — mencari tinggi:** $V = 308\text{ cm}^3$, $r = 7\text{ cm}$, $\pi = \frac{22}{7}$.
+
+$$
+t = \frac{3 \times 308}{\frac{22}{7} \times 49} = \frac{924}{154} = 6\text{ cm}
+$$
+
+**Contoh 3 — mencari tinggi dari garis pelukis:** $r = 5\text{ cm}$ dan $\ell = 13\text{ cm}$.
+
+$$
+t = \sqrt{\ell^2 - r^2} = \sqrt{13^2 - 5^2} = \sqrt{144} = 12\text{ cm}
+$$
 
 ## 9. Translasi (pergeseran)
 
 Translasi adalah perubahan posisi titik atau bangun dengan jarak dan arah tertentu. Bentuk, ukuran, dan orientasi bangun tetap; yang berubah adalah posisinya.
 
-Jika titik A(x, y) ditranslasikan oleh vektor **(a, b)**, bayangannya adalah:
+Jika titik $A(x, y)$ ditranslasikan oleh vektor $(a, b)$, bayangannya adalah:
 
-**A′(x+a, y+b)**
+$$
+A'(x + a, y + b)
+$$
 
-- a positif: bergeser ke kanan; a negatif: ke kiri.
-- b positif: bergeser ke atas; b negatif: ke bawah.
-- Untuk mencari vektor dari A(x, y) ke A′(x′, y′): **(a, b) = (x′−x, y′−y)**.
+- $a$ positif berarti bergeser ke kanan; $a$ negatif ke kiri.
+- $b$ positif berarti bergeser ke atas; $b$ negatif ke bawah.
+- Untuk mencari vektor dari $A(x, y)$ ke $A'(x', y')$: $(a, b) = (x' - x, y' - y)$.
 
-**Contoh:** A(2, 3) ditranslasikan oleh (4, −2).  
-A′ = (2+4, 3−2) = **(6, 1)**.
+**Contoh:** $A(2, 3)$ ditranslasikan oleh $(4, -2)$.
 
-**Contoh bangun:** jika setiap titik segitiga digeser oleh vektor yang sama, tambahkan komponen a pada semua koordinat x dan komponen b pada semua koordinat y.
+$$
+A' = (2 + 4,\ 3 - 2) = (6, 1)
+$$
+
+**Contoh bangun:** jika setiap titik segitiga digeser oleh vektor yang sama, tambahkan komponen $a$ pada semua koordinat $x$ dan komponen $b$ pada semua koordinat $y$.
 
 ## 10. Bola
 
-Bola memiliki satu sisi lengkung, tidak memiliki rusuk, dan tidak memiliki titik sudut. Diameter adalah dua kali jari-jari.
+Bola utuh memiliki satu sisi lengkung, tidak memiliki rusuk, dan tidak memiliki titik sudut. Diameter adalah dua kali jari-jari.
 
-- Luas permukaan: **L = 4πr²**
-- Volume bola pejal: **V = ⁴⁄₃πr³**
-- **r = d ÷ 2**
+### A. Bola utuh/pejal — rumus inti
 
-**Contoh:** r = 7 cm, π = 22/7.  
-L = 4 × 22/7 × 49 = **616 cm²**.
+- Diameter dan jari-jari: $d = 2r$ dan $r = \frac{d}{2}$
+- Luas permukaan bola:
 
-Jika r = 3 cm dan π = 3,14:  
-V = ⁴⁄₃ × 3,14 × 27 = **113,04 cm³**.
+$$
+L = 4\pi r^2
+$$
 
-**Tentang “bola biasa”:** catatan tulisan tangan belum cukup untuk memastikan apakah istilah yang dimaksud guru adalah “bola pejal”. Paket ini memasukkan volume bola pejal karena itu rumus volume bola yang umum dipakai. Jika yang dimaksud bola berongga/kulit bola, perlu informasi khusus tentang ketebalan atau jari-jari bagian dalam.
+- Volume bola:
+
+$$
+V = \frac{4}{3}\pi r^3
+$$
+
+Buku Matematika Kelas IX menggunakan rumus luas permukaan $4\pi r^2$ dan volume $\frac{4}{3}\pi r^3$ untuk bola berjari-jari $r$. Untuk soal umum yang hanya menyebut “bola” tanpa keterangan rongga, rumus ini adalah acuan yang paling aman.
+
+**Contoh luas permukaan:** $r = 7\text{ cm}$, $\pi = \frac{22}{7}$.
+
+$$
+L = 4 \times \frac{22}{7} \times 7^2 = 4 \times \frac{22}{7} \times 49 = 616\text{ cm}^2
+$$
+
+**Contoh volume:** $r = 3\text{ cm}$ dan $\pi = 3{,}14$.
+
+$$
+V = \frac{4}{3} \times 3{,}14 \times 3^3 = \frac{4}{3} \times 3{,}14 \times 27 = 113{,}04\text{ cm}^3
+$$
+
+### B. Bola berongga/kulit bola — materi tambahan
+
+Bola berongga memiliki kulit dengan ruang kosong di bagian dalam. Untuk menghitung bahan pembentuk kulit, dibutuhkan **jari-jari luar $R$** dan **jari-jari dalam $r$**. Ketebalan kulit adalah $h = R - r$.
+
+- Volume ruang yang dibatasi permukaan luar: $V_{\text{luar}} = \frac{4}{3}\pi R^3$
+- Volume rongga bagian dalam: $V_{\text{dalam}} = \frac{4}{3}\pi r^3$
+- Volume bahan/kulit bola:
+
+$$
+V_{\text{kulit}} = \frac{4}{3}\pi(R^3 - r^3)
+$$
+
+- Luas permukaan luar saja: $L_{\text{luar}} = 4\pi R^2$
+- Luas permukaan dalam saja: $L_{\text{dalam}} = 4\pi r^2$
+- Jumlah luas sisi kulit (permukaan luar + permukaan dalam): $L_{\text{total}} = 4\pi(R^2 + r^2)$
+
+**Penting:** jika soal menanyakan luas bagian luar bola berongga, gunakan $4\pi R^2$, bukan jumlah luas bagian dalam dan luar. Jika soal meminta seluruh permukaan kulit yang bersentuhan dengan udara/ruang di kedua sisi, jumlahkan keduanya. Jangan menghitung volume rongga sebagai volume bahan.
+
+**Contoh bentuk:** bola memiliki $R = 5\text{ cm}$ dan $r = 4\text{ cm}$. Maka volume bahan kulit adalah:
+
+$$
+V_{\text{kulit}} = \frac{4}{3}\pi(5^3 - 4^3) = \frac{4}{3}\pi(61) = \frac{244}{3}\pi\text{ cm}^3
+$$
+
+Jika $\pi = 3{,}14$, nilainya sekitar $255{,}39\text{ cm}^3$ (atau sekitar $255{,}52\text{ cm}^3$ bila memakai $\pi \approx 3{,}1416$).
+
+### C. Setengah bola — materi tambahan
+
+Setengah bola adalah separuh bola yang dipotong melalui bidang lingkaran berdiameter sama dengan diameter bola asal.
+
+- Volume setengah bola: $V = \frac{1}{2} \times \frac{4}{3}\pi r^3 = \frac{2}{3}\pi r^3$
+- Luas sisi lengkung saja: $L_{\text{lengkung}} = \frac{1}{2} \times 4\pi r^2 = 2\pi r^2$
+- Luas alas lingkaran: $L_{\text{alas}} = \pi r^2$
+- Luas permukaan setengah bola tertutup (sisi lengkung + alas):
+
+$$
+L_{\text{total}} = 2\pi r^2 + \pi r^2 = 3\pi r^2
+$$
+
+**Contoh:** $r = 7\text{ cm}$ dan $\pi = \frac{22}{7}$.
+
+$$
+V = \frac{2}{3} \times \frac{22}{7} \times 7^3 = 718\frac{2}{3}\text{ cm}^3
+$$
+
+$$
+L_{\text{lengkung}} = 2 \times \frac{22}{7} \times 49 = 308\text{ cm}^2
+$$
+
+$$
+L_{\text{total}} = 3 \times \frac{22}{7} \times 49 = 462\text{ cm}^2
+$$
+
+### Cara memilih rumus bola
+
+1. Jika soal hanya menyebut bola utuh/pejal, gunakan rumus bola utuh.
+2. Jika disebut bola berongga dan diketahui jari-jari luar serta dalam, gunakan selisih pangkat tiga jari-jari untuk volume bahan.
+3. Jika disebut setengah bola, periksa apakah soal meminta sisi lengkung saja atau permukaan tertutup termasuk alas.
+4. Selalu periksa apakah ukuran yang diberikan adalah jari-jari atau diameter.
+
+**Catatan kisi-kisi:** istilah “bola biasa” pada catatan tangan belum dapat dipastikan. Karena itu, rumus bola utuh/pejal tetap menjadi materi inti. Bola berongga dan setengah bola disertakan sebagai pembanding/pendalaman, bukan klaim bahwa keduanya pasti akan diujikan. Bank soal 40 nomor yang sudah ada tetap tidak diubah oleh penambahan ini; empat soal bola yang ada saat ini menggunakan rumus bola utuh.
 
 ---
 
@@ -568,7 +708,8 @@ Pilih satu jawaban yang paling tepat. Untuk latihan website, soal dapat diambil 
    - PDF buku: https://static.sc.cloudapp.web.id/content/pdf/bukuteks/kurikulum21/Matematika_BS_KLS_IX.pdf
 3. Rumah Pendidikan Kemendikdasmen, materi sumber belajar jenjang SMP (termasuk luas/keliling lingkaran, volume bangun ruang, limas, prisma, tabung, kerucut, dan bola):
    - https://pusatinformasi.rumahpendidikan.kemendikdasmen.go.id/hc/id/articles/52341574551193-Materi-Sumber-Belajar-Jenjang-Sekolah-Menengah-Pertama-SMP
-4. SimuMath 3D — Bangun Ruang SMP Kelas 9, Kemendikdasmen (visualisasi kubus, balok, prisma, limas, tabung, dan kerucut):
+4. Modul Pembelajaran Matematika Kelas IX Modul 12, SMP Terbuka, repositori Kemendikdasmen — pembahasan bola, termasuk kegiatan model bola kosong/pejal dan setengah bola: https://repositori.kemendikdasmen.go.id/36313/1/Matematika%20Kelas%20IX%20Modul%2012.pdf
+5. SimuMath 3D — Bangun Ruang SMP Kelas 9, Kemendikdasmen (visualisasi kubus, balok, prisma, limas, tabung, dan kerucut):
    - https://bgtkriau.kemendikdasmen.go.id/simgidu/bangun_ruang/bangun_ruang.html
 
 **Catatan semester:** buku teks kelas IX tersebut mengelompokkan materi berdasarkan bab, bukan menetapkan pembagian semester yang berlaku seragam untuk semua sekolah. Materi dalam file ini sengaja mengikuti kisi-kisi guru yang dikirim, dan tidak menambahkan topik lain seperti refleksi, rotasi, dilatasi, peluang, atau SPLDV.

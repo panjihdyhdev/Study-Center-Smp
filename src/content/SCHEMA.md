@@ -1,6 +1,8 @@
-# Skema Penambahan Mata Pelajaran Baru — Study Center
+# Skema Penambahan Mata Pelajaran — Study Center
 
-Untuk menambahkan mata pelajaran baru (misalnya IPA atau Bahasa Indonesia) tanpa mengubah halaman utama:
+Registry mata pelajaran (`src/content/registry.ts`) disusun **secara eksplisit dan manual** agar setiap file sumber tervalidasi penuh sebelum tampil ke siswa.
+
+Untuk menambahkan mata pelajaran baru (misalnya IPA atau Bahasa Indonesia):
 
 1. **Buat folder konten baru**: `src/content/<id-mapel>/`.
 2. **Siapkan data materi dan bank soal JSON** yang memenuhi aturan berikut:
@@ -11,6 +13,5 @@ Untuk menambahkan mata pelajaran baru (misalnya IPA atau Bahasa Indonesia) tanpa
    - Setiap soal terpetakan ke salah satu `Group` (`groups[].id`) yang valid.
    - `available_quiz_lengths` / `allowedQuizSizes` mencantumkan ukuran sesi yang tersedia (mis. `[15, 25, 35, 40]`) dan tidak melebihi jumlah soal tersedia.
 3. **Buat file adapter** (`src/content/<id-mapel>/adapter.ts`) yang mengembalikan `{ subject: Subject; issues: ValidationIssue[] }` sesuai interface `Subject` di `src/types/study.ts`.
-4. **Daftarkan di `src/content/registry.ts`**: tambahkan hasil adapter baru ke array `builtSubjects`.
-
-Halaman beranda, daftar mata pelajaran, detail mata pelajaran, materi, pengaturan sesi, sesi latihan, hasil, dan riwayat otomatis membaca data dari `SUBJECT_REGISTRY`.
+4. **Daftarkan secara eksplisit di `src/content/registry.ts`**: tambahkan hasil adapter baru ke array `builtSubjects`.
+5. **Indeks AI Tutor**: `src/features/tutor/retrievalCore.ts` dan `server/aiTutorService.ts` otomatis membaca materi dari sumber kanonik saat didaftarkan.

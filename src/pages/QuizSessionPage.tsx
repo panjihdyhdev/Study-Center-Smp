@@ -12,7 +12,11 @@ import { navigateTo } from '../app/router';
 import { useStudy } from '../app/StudyContext';
 import { ConfirmDialog } from '../components/ConfirmDialog';
 import { getSubjectById } from '../content/registry';
-import { getDisplayOptions } from '../features/quiz/quizEngine';
+import {
+  computeElapsedSeconds,
+  computeRemainingSeconds,
+  getDisplayOptions,
+} from '../features/quiz/quizEngine';
 import { formatClockTimer } from '../utils/formatters';
 
 export const QuizSessionPage: React.FC = () => {
@@ -29,7 +33,12 @@ export const QuizSessionPage: React.FC = () => {
   const [confirmFinishOpen, setConfirmFinishOpen] = useState(false);
   const [confirmExitOpen, setConfirmExitOpen] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [displayRemaining, setDisplayRemaining] = useState<number>(() =>
+    activeSession ? computeRemainingSeconds(activeSession) : 0
+  );
   const timeExpiredRef = useRef(false);
+  const latestSessionRef = useRef(activeSession);
+  latestSessionRef.current = activeSession;
 
   const subject = activeSession ? getSubjectById(activeSession.subjectId) : undefined;
 
@@ -48,31 +57,58 @@ export const QuizSessionPage: React.FC = () => {
     }
   }, [finishActiveSession]);
 
+  const finishRef = useRef(handleFinishConfirmed);
+  finishRef.current = handleFinishConfirmed;
+
+  const updateTimerRef = useRef(updateSessionTimer);
+  updateTimerRef.current = updateSessionTimer;
+
+  const sessionId = activeSession?.id ?? null;
+
   useEffect(() => {
-    if (!activeSession) return;
+    if (!sessionId) return;
+    timeExpiredRef.current = false;
+
+    let tickCount = 0;
+
+    const syncClock = (forcePersist: boolean) => {
+      const sess = latestSessionRef.current;
+      if (!sess) return;
+      const now = Date.now();
+      const remaining = computeRemainingSeconds(sess, now);
+      const elapsed = computeElapsedSeconds(sess, now);
+      setDisplayRemaining(remaining);
+
+      if (forcePersist || tickCount % 5 === 0) {
+        updateTimerRef.current(remaining, elapsed);
+      }
+
+      if (sess.timerState.enabled && remaining <= 0 && !timeExpiredRef.current) {
+        timeExpiredRef.current = true;
+        finishRef.current();
+      }
+    };
+
+    syncClock(false);
 
     const interval = window.setInterval(() => {
-      const now = Date.now();
-      const delta = Math.max(
-        1,
-        Math.round((now - (activeSession.timerState.lastUpdatedAt || now)) / 1000)
-      );
-      const nextElapsed = (activeSession.elapsedSeconds || 0) + delta;
-
-      if (activeSession.timerState.enabled) {
-        const nextRemaining = Math.max(0, activeSession.timerState.remainingSeconds - delta);
-        updateSessionTimer(nextRemaining, nextElapsed);
-        if (nextRemaining <= 0 && !timeExpiredRef.current) {
-          timeExpiredRef.current = true;
-          handleFinishConfirmed();
-        }
-      } else {
-        updateSessionTimer(0, nextElapsed);
-      }
+      tickCount += 1;
+      syncClock(false);
     }, 1000);
 
-    return () => window.clearInterval(interval);
-  }, [activeSession, updateSessionTimer, handleFinishConfirmed]);
+    const onVisibilityOrPageHide = () => {
+      syncClock(true);
+    };
+
+    document.addEventListener('visibilitychange', onVisibilityOrPageHide);
+    window.addEventListener('pagehide', onVisibilityOrPageHide);
+
+    return () => {
+      window.clearInterval(interval);
+      document.removeEventListener('visibilitychange', onVisibilityOrPageHide);
+      window.removeEventListener('pagehide', onVisibilityOrPageHide);
+    };
+  }, [sessionId]);
 
   if (!activeSession || !subject) {
     return (
@@ -222,13 +258,13 @@ export const QuizSessionPage: React.FC = () => {
             <div
               aria-live="polite"
               className={`min-h-[40px] inline-flex items-center gap-1.5 rounded-[8px] border px-2.5 py-1.5 text-[14px] font-semibold tabular-nums ${
-                activeSession.timerState.remainingSeconds <= 60
+                displayRemaining <= 60
                   ? 'border-[var(--wrong)]/40 bg-[var(--wrong-bg)] text-[var(--wrong)]'
                   : 'border-[var(--line)] bg-[var(--cream)] text-[var(--charcoal)]'
               }`}
             >
               <Clock className="h-4 w-4" aria-hidden="true" />
-              <span>{formatClockTimer(activeSession.timerState.remainingSeconds)}</span>
+              <span>{formatClockTimer(displayRemaining)}</span>
             </div>
           )}
 

@@ -1,6 +1,11 @@
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 import { getSubjectById } from '../content/registry';
-import { createQuizSession, scoreQuizSession } from '../features/quiz/quizEngine';
+import {
+  computeElapsedSeconds,
+  computeRemainingSeconds,
+  createQuizSession,
+  scoreQuizSession,
+} from '../features/quiz/quizEngine';
 import { DEFAULT_SETTINGS, storageService } from '../services/storageService';
 import {
   AppSettings,
@@ -10,7 +15,83 @@ import {
   QuizAttempt,
   QuizMode,
   QuizSession,
+  TutorMessage,
 } from '../types/study';
+
+interface BootstrapState {
+  activeSession: QuizSession | null;
+  history: QuizAttempt[];
+  progress: ProgressRecord[];
+  settings: AppSettings;
+  lastActivity: LastActivity | null;
+  tutorHistory: TutorMessage[];
+  storageNotice: string | null;
+  corruptedKeys: string[];
+}
+
+function loadInitialStudyState(): BootstrapState {
+  if (!storageService.checkAvailability()) {
+    return {
+      activeSession: null,
+      history: [],
+      progress: [],
+      settings: DEFAULT_SETTINGS,
+      lastActivity: null,
+      tutorHistory: [],
+      storageNotice: 'Penyimpanan browser tidak aktif. Progres tidak tersimpan setelah tab ditutup.',
+      corruptedKeys: [],
+    };
+  }
+
+  const sessionRes = storageService.loadActiveSession();
+  const historyRes = storageService.loadHistory();
+  const progressRes = storageService.loadProgress();
+  const settingsRes = storageService.loadSettings();
+  const activityRes = storageService.loadLastActivity();
+  const tutorRes = settingsRes.data.saveTutorHistory === false
+    ? { data: [] as TutorMessage[] }
+    : storageService.loadTutorHistory();
+
+  const errors: string[] = [];
+  const corruptedKeys: string[] = [];
+
+  for (const res of [sessionRes, historyRes, progressRes, settingsRes, activityRes, tutorRes]) {
+    if (res.error) errors.push(res.error);
+    if (res.corrupted && res.corruptedKey) corruptedKeys.push(res.corruptedKey);
+  }
+
+  // Re-sync session timer against wall clock on bootstrap if restored after refresh
+  let hydratedSession = sessionRes.data;
+  if (hydratedSession) {
+    const now = Date.now();
+    const elapsed = computeElapsedSeconds(hydratedSession, now);
+    const remaining = computeRemainingSeconds(hydratedSession, now);
+    hydratedSession = {
+      ...hydratedSession,
+      elapsedSeconds: elapsed,
+      startedAt: hydratedSession.startedAt ?? now - elapsed * 1000,
+      timerState: {
+        ...hydratedSession.timerState,
+        remainingSeconds: remaining,
+        deadlineAt: hydratedSession.timerState.enabled
+          ? hydratedSession.timerState.deadlineAt ?? now + remaining * 1000
+          : null,
+        lastUpdatedAt: now,
+      },
+    };
+  }
+
+  return {
+    activeSession: hydratedSession,
+    history: historyRes.data,
+    progress: progressRes.data,
+    settings: settingsRes.data,
+    lastActivity: activityRes.data,
+    tutorHistory: tutorRes.data,
+    storageNotice: errors.length > 0 ? errors[0] : null,
+    corruptedKeys,
+  };
+}
 
 interface StudyContextValue {
   activeSession: QuizSession | null;
@@ -18,8 +99,11 @@ interface StudyContextValue {
   progress: ProgressRecord[];
   settings: AppSettings;
   lastActivity: LastActivity | null;
+  tutorHistory: TutorMessage[];
   storageNotice: string | null;
+  corruptedKeys: string[];
   dismissStorageNotice: () => void;
+  clearCorruptedStorage: () => void;
   isSectionCompleted: (subjectId: string, sectionId: string) => boolean;
   getSubjectProgressCount: (subjectId: string) => number;
   toggleSectionCompleted: (subjectId: string, sectionId: string) => void;
@@ -41,6 +125,8 @@ interface StudyContextValue {
   deleteHistoryAttempt: (attemptId: string) => void;
   clearAllHistory: () => void;
   clearAllProgress: () => void;
+  setTutorMessages: (updater: (prev: TutorMessage[]) => TutorMessage[]) => void;
+  clearTutorHistory: () => void;
   updateSettings: (next: AppSettings) => void;
   resetAllData: () => { ok: boolean; error?: string };
 }
@@ -48,35 +134,16 @@ interface StudyContextValue {
 const StudyContext = createContext<StudyContextValue | null>(null);
 
 export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [storageNotice, setStorageNotice] = useState<string | null>(null);
+  const [bootstrap] = useState<BootstrapState>(() => loadInitialStudyState());
 
-  const [activeSession, setActiveSession] = useState<QuizSession | null>(() => {
-    const res = storageService.loadActiveSession();
-    if (res.error) setStorageNotice(res.error);
-    return res.data;
-  });
-
-  const [history, setHistory] = useState<QuizAttempt[]>(() => {
-    const res = storageService.loadHistory();
-    if (res.error) setStorageNotice(res.error);
-    return res.data;
-  });
-
-  const [progress, setProgress] = useState<ProgressRecord[]>(() => {
-    const res = storageService.loadProgress();
-    if (res.error) setStorageNotice(res.error);
-    return res.data;
-  });
-
-  const [settings, setSettings] = useState<AppSettings>(() => {
-    const res = storageService.loadSettings();
-    return res.data ?? DEFAULT_SETTINGS;
-  });
-
-  const [lastActivity, setLastActivity] = useState<LastActivity | null>(() => {
-    const res = storageService.loadLastActivity();
-    return res.data;
-  });
+  const [storageNotice, setStorageNotice] = useState<string | null>(bootstrap.storageNotice);
+  const [corruptedKeys, setCorruptedKeys] = useState<string[]>(bootstrap.corruptedKeys);
+  const [activeSession, setActiveSession] = useState<QuizSession | null>(bootstrap.activeSession);
+  const [history, setHistory] = useState<QuizAttempt[]>(bootstrap.history);
+  const [progress, setProgress] = useState<ProgressRecord[]>(bootstrap.progress);
+  const [settings, setSettings] = useState<AppSettings>(bootstrap.settings);
+  const [lastActivity, setLastActivity] = useState<LastActivity | null>(bootstrap.lastActivity);
+  const [tutorHistory, setTutorHistory] = useState<TutorMessage[]>(bootstrap.tutorHistory);
 
   const finishingRef = useRef(false);
 
@@ -91,15 +158,22 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   }, [settings.theme]);
 
-  useEffect(() => {
-    if (!storageService.checkAvailability()) {
-      setStorageNotice('Penyimpanan browser tidak aktif. Progres tidak tersimpan setelah tab ditutup.');
-    }
+  const notifyStorageError = useCallback((err?: string) => {
+    if (!err) return;
+    queueMicrotask(() => setStorageNotice(err));
   }, []);
 
   const dismissStorageNotice = useCallback(() => {
     setStorageNotice(null);
   }, []);
+
+  const clearCorruptedStorage = useCallback(() => {
+    for (const key of corruptedKeys) {
+      storageService.clearKey(key);
+    }
+    setCorruptedKeys([]);
+    setStorageNotice(null);
+  }, [corruptedKeys]);
 
   const isSectionCompleted = useCallback(
     (subjectId: string, sectionId: string) => {
@@ -123,10 +197,10 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         ? prev.filter((p) => !(p.subjectId === subjectId && p.sectionId === sectionId))
         : [...prev, { subjectId, sectionId, completedAt: new Date().toISOString() }];
       const res = storageService.saveProgress(next);
-      if (!res.ok && res.error) setStorageNotice(res.error);
+      if (!res.ok) notifyStorageError(res.error);
       return next;
     });
-  }, []);
+  }, [notifyStorageError]);
 
   const recordMaterialVisit = useCallback((subjectId: string, sectionId: string, label: string) => {
     const activity: LastActivity = {
@@ -185,10 +259,10 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       if (!prev) return prev;
       const next = updater(prev);
       const res = storageService.saveActiveSession(next);
-      if (!res.ok && res.error) setStorageNotice(res.error);
+      if (!res.ok) notifyStorageError(res.error);
       return next;
     });
-  }, []);
+  }, [notifyStorageError]);
 
   const selectAnswer = useCallback(
     (questionId: string, originalOptionId: OptionId) => {
@@ -268,20 +342,20 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
 
     finishingRef.current = true;
+    const now = Date.now();
+    const computedElapsed = computeElapsedSeconds(activeSession, now);
+    const computedRemaining = computeRemainingSeconds(activeSession, now);
     const durationSeconds =
       activeSession.timerState.enabled
-        ? Math.max(
-            activeSession.elapsedSeconds,
-            activeSession.timerState.totalSeconds - activeSession.timerState.remainingSeconds
-          )
-        : activeSession.elapsedSeconds;
+        ? Math.max(computedElapsed, activeSession.timerState.totalSeconds - computedRemaining)
+        : computedElapsed;
 
     const attempt = scoreQuizSession(subject, activeSession, durationSeconds);
 
     setHistory((prev) => {
       const next = [attempt, ...prev];
       const res = storageService.saveHistory(next);
-      if (!res.ok && res.error) setStorageNotice(res.error);
+      if (!res.ok) notifyStorageError(res.error);
       return next;
     });
 
@@ -297,33 +371,32 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     });
 
     return attempt;
-  }, [activeSession]);
+  }, [activeSession, notifyStorageError]);
 
   const abandonActiveSession = useCallback(() => {
     finishingRef.current = false;
-    setActiveSession((prev) => {
-      if (prev) {
-        setLastActivity((curr) => {
-          if (curr && curr.type === 'session' && curr.sessionId === prev.id) {
-            storageService.saveLastActivity(null);
-            return null;
-          }
-          return curr;
-        });
-      }
-      return null;
-    });
+    const abandonedId = activeSession?.id;
+    setActiveSession(null);
     storageService.clearActiveSession();
-  }, []);
+    if (abandonedId) {
+      setLastActivity((curr) => {
+        if (curr && curr.type === 'session' && curr.sessionId === abandonedId) {
+          storageService.saveLastActivity(null);
+          return null;
+        }
+        return curr;
+      });
+    }
+  }, [activeSession]);
 
   const deleteHistoryAttempt = useCallback((attemptId: string) => {
     setHistory((prev) => {
       const next = prev.filter((item) => item.id !== attemptId);
       const res = storageService.saveHistory(next);
-      if (!res.ok && res.error) setStorageNotice(res.error);
+      if (!res.ok) notifyStorageError(res.error);
       return next;
     });
-  }, []);
+  }, [notifyStorageError]);
 
   const clearAllHistory = useCallback(() => {
     setHistory([]);
@@ -344,10 +417,32 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     });
   }, []);
 
+  const setTutorMessages = useCallback(
+    (updater: (prev: TutorMessage[]) => TutorMessage[]) => {
+      setTutorHistory((prev) => {
+        const next = updater(prev);
+        if (settings.saveTutorHistory !== false) {
+          const res = storageService.saveTutorHistory(next);
+          if (!res.ok) notifyStorageError(res.error);
+        }
+        return next;
+      });
+    },
+    [settings.saveTutorHistory, notifyStorageError]
+  );
+
+  const clearTutorHistory = useCallback(() => {
+    setTutorHistory([]);
+    storageService.clearTutorHistory();
+  }, []);
+
   const updateSettings = useCallback((next: AppSettings) => {
     setSettings(next);
     const res = storageService.saveSettings(next);
     if (!res.ok && res.error) setStorageNotice(res.error);
+    if (next.saveTutorHistory === false) {
+      storageService.clearTutorHistory();
+    }
   }, []);
 
   const resetAllData = useCallback(() => {
@@ -359,8 +454,11 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setActiveSession(null);
     setHistory([]);
     setProgress([]);
+    setTutorHistory([]);
     setSettings(DEFAULT_SETTINGS);
     setLastActivity(null);
+    setCorruptedKeys([]);
+    setStorageNotice(null);
     return { ok: true };
   }, []);
 
@@ -372,8 +470,11 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         progress,
         settings,
         lastActivity,
+        tutorHistory,
         storageNotice,
+        corruptedKeys,
         dismissStorageNotice,
+        clearCorruptedStorage,
         isSectionCompleted,
         getSubjectProgressCount,
         toggleSectionCompleted,
@@ -389,6 +490,8 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         deleteHistoryAttempt,
         clearAllHistory,
         clearAllProgress,
+        setTutorMessages,
+        clearTutorHistory,
         updateSettings,
         resetAllData,
       }}

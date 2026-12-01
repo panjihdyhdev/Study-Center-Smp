@@ -4,6 +4,7 @@ import {
   ProgressRecord,
   QuizAttempt,
   QuizSession,
+  TutorMessage,
 } from '../types/study';
 
 export const STORAGE_KEYS = {
@@ -12,16 +13,21 @@ export const STORAGE_KEYS = {
   PROGRESS: 'study-center:v1:progress',
   SETTINGS: 'study-center:v1:settings',
   LAST_ACTIVITY: 'study-center:v1:last-activity',
+  TUTOR_HISTORY: 'study-center:v1:tutor-history',
 } as const;
 
 export const DEFAULT_SETTINGS: AppSettings = {
   defaultSecondsPerQuestion: 90,
   readingFontSize: 'normal',
   theme: 'light',
+  saveTutorHistory: true,
+  webSearchConsentAccepted: false,
 };
 
 export interface StorageReadResult<T> {
   data: T;
+  corrupted?: boolean;
+  corruptedKey?: string;
   error?: string;
 }
 
@@ -43,6 +49,7 @@ function isStorageAvailable(): boolean {
 
 function safeReadJson<T>(
   key: string,
+  label: string,
   fallback: T,
   validator: (val: unknown) => val is T
 ): StorageReadResult<T> {
@@ -60,11 +67,21 @@ function safeReadJson<T>(
     }
     const parsed: unknown = JSON.parse(raw);
     if (!validator(parsed)) {
-      return { data: fallback };
+      return {
+        data: fallback,
+        corrupted: true,
+        corruptedKey: key,
+        error: `Data ${label} yang tersimpan tidak sesuai format dan tidak ditimpa otomatis.`,
+      };
     }
     return { data: parsed };
   } catch {
-    return { data: fallback };
+    return {
+      data: fallback,
+      corrupted: true,
+      corruptedKey: key,
+      error: `Data ${label} di browser rusak atau gagal dibaca. Data lama masih dibiarkan aman di penyimpanan.`,
+    };
   }
 }
 
@@ -181,6 +198,20 @@ function isLastActivity(val: unknown): val is LastActivity {
   return false;
 }
 
+function isTutorMessage(val: unknown): val is TutorMessage {
+  if (!isRecord(val)) return false;
+  return (
+    typeof val.id === 'string' &&
+    (val.role === 'user' || val.role === 'assistant') &&
+    typeof val.text === 'string' &&
+    typeof val.createdAt === 'string'
+  );
+}
+
+function isTutorMessageArray(val: unknown): val is TutorMessage[] {
+  return Array.isArray(val) && val.every(isTutorMessage);
+}
+
 export const storageService = {
   checkAvailability(): boolean {
     return isStorageAvailable();
@@ -189,6 +220,7 @@ export const storageService = {
   loadActiveSession(): StorageReadResult<QuizSession | null> {
     return safeReadJson<QuizSession | null>(
       STORAGE_KEYS.ACTIVE_SESSION,
+      'sesi aktif',
       null,
       (v): v is QuizSession | null => v === null || isQuizSession(v)
     );
@@ -203,7 +235,7 @@ export const storageService = {
   },
 
   loadHistory(): StorageReadResult<QuizAttempt[]> {
-    return safeReadJson<QuizAttempt[]>(STORAGE_KEYS.HISTORY, [], isQuizAttemptArray);
+    return safeReadJson<QuizAttempt[]>(STORAGE_KEYS.HISTORY, 'riwayat latihan', [], isQuizAttemptArray);
   },
 
   saveHistory(history: QuizAttempt[]): StorageWriteResult {
@@ -211,7 +243,7 @@ export const storageService = {
   },
 
   loadProgress(): StorageReadResult<ProgressRecord[]> {
-    return safeReadJson<ProgressRecord[]>(STORAGE_KEYS.PROGRESS, [], isProgressArray);
+    return safeReadJson<ProgressRecord[]>(STORAGE_KEYS.PROGRESS, 'progres materi', [], isProgressArray);
   },
 
   saveProgress(progress: ProgressRecord[]): StorageWriteResult {
@@ -219,7 +251,7 @@ export const storageService = {
   },
 
   loadSettings(): StorageReadResult<AppSettings> {
-    const res = safeReadJson<AppSettings>(STORAGE_KEYS.SETTINGS, DEFAULT_SETTINGS, isAppSettings);
+    const res = safeReadJson<AppSettings>(STORAGE_KEYS.SETTINGS, 'pengaturan', DEFAULT_SETTINGS, isAppSettings);
     return {
       ...res,
       data: {
@@ -236,6 +268,7 @@ export const storageService = {
   loadLastActivity(): StorageReadResult<LastActivity | null> {
     return safeReadJson<LastActivity | null>(
       STORAGE_KEYS.LAST_ACTIVITY,
+      'aktivitas terakhir',
       null,
       (v): v is LastActivity | null => v === null || isLastActivity(v)
     );
@@ -246,6 +279,36 @@ export const storageService = {
       return safeRemove(STORAGE_KEYS.LAST_ACTIVITY);
     }
     return safeWriteJson(STORAGE_KEYS.LAST_ACTIVITY, activity);
+  },
+
+  loadTutorHistory(): StorageReadResult<TutorMessage[]> {
+    const res = safeReadJson<TutorMessage[]>(
+      STORAGE_KEYS.TUTOR_HISTORY,
+      'riwayat tutor',
+      [],
+      isTutorMessageArray
+    );
+    return {
+      ...res,
+      data: res.data.map((m) => ({
+        ...m,
+        mode: (m.mode as string) === 'web' ? 'hybrid' : m.mode,
+      })),
+    };
+  },
+
+  saveTutorHistory(messages: TutorMessage[]): StorageWriteResult {
+    // Keep at most 40 recent messages locally to prevent quota bloat
+    const trimmed = messages.slice(-40);
+    return safeWriteJson(STORAGE_KEYS.TUTOR_HISTORY, trimmed);
+  },
+
+  clearTutorHistory(): StorageWriteResult {
+    return safeRemove(STORAGE_KEYS.TUTOR_HISTORY);
+  },
+
+  clearKey(key: string): StorageWriteResult {
+    return safeRemove(key);
   },
 
   resetAllData(): StorageWriteResult {

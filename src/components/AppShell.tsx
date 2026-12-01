@@ -1,5 +1,5 @@
 import React from 'react';
-import { BookOpen, Clock, Home, Settings } from 'lucide-react';
+import { BookOpen, Clock, Home, MessageSquare, Settings } from 'lucide-react';
 import { AppRoute, navigateTo } from '../app/router';
 import { useStudy } from '../app/StudyContext';
 
@@ -9,10 +9,16 @@ interface AppShellProps {
 }
 
 export const AppShell: React.FC<AppShellProps> = ({ route, children }) => {
-  const { activeSession, storageNotice, dismissStorageNotice } = useStudy();
+  const {
+    activeSession,
+    storageNotice,
+    corruptedKeys,
+    dismissStorageNotice,
+    clearCorruptedStorage,
+  } = useStudy();
   const isSessionView = route.name === 'quiz-session';
 
-  const isActiveTab = (tab: 'home' | 'subjects' | 'history' | 'settings'): boolean => {
+  const isActiveTab = (tab: 'home' | 'subjects' | 'tutor' | 'history' | 'settings'): boolean => {
     if (tab === 'home') return route.name === 'home';
     if (tab === 'subjects') {
       return (
@@ -22,6 +28,7 @@ export const AppShell: React.FC<AppShellProps> = ({ route, children }) => {
         route.name === 'quiz-setup'
       );
     }
+    if (tab === 'tutor') return route.name === 'tutor';
     if (tab === 'history') return route.name === 'history' || route.name === 'quiz-result';
     return route.name === 'settings';
   };
@@ -30,7 +37,7 @@ export const AppShell: React.FC<AppShellProps> = ({ route, children }) => {
     <div className="min-h-dvh flex flex-col bg-[var(--cream)] text-[var(--charcoal)]">
       {!isSessionView && (
         <header className="sticky top-0 z-30 border-b border-[var(--line)] bg-[var(--milk)] no-copy">
-          <div className="mx-auto flex h-14 max-w-4xl items-center justify-between gap-6 px-4 sm:px-6">
+          <div className="mx-auto flex h-14 max-w-4xl items-center justify-between gap-4 px-4 sm:px-6">
             <a
               href="#/"
               onClick={(e) => {
@@ -44,7 +51,7 @@ export const AppShell: React.FC<AppShellProps> = ({ route, children }) => {
 
             <nav
               aria-label="Navigasi utama"
-              className="hidden md:flex items-center gap-6 text-[14px] font-medium"
+              className="hidden md:flex items-center gap-5 text-[14px] font-medium"
             >
               <button
                 type="button"
@@ -67,6 +74,17 @@ export const AppShell: React.FC<AppShellProps> = ({ route, children }) => {
                 }`}
               >
                 Mapel
+              </button>
+              <button
+                type="button"
+                onClick={() => navigateTo({ name: 'tutor' })}
+                className={`whitespace-nowrap shrink-0 py-1 border-b-2 transition-colors cursor-pointer ${
+                  isActiveTab('tutor')
+                    ? 'border-[var(--pandan)] text-[var(--pandan-deep)] font-semibold'
+                    : 'border-transparent text-[var(--muted)] hover:text-[var(--charcoal)]'
+                }`}
+              >
+                Tutor
               </button>
               <button
                 type="button"
@@ -120,15 +138,26 @@ export const AppShell: React.FC<AppShellProps> = ({ route, children }) => {
           role="status"
           className="border-b border-[var(--line)] bg-[var(--wrong-bg)] px-4 py-2 text-[13px] text-[var(--wrong)] no-copy"
         >
-          <div className="mx-auto flex max-w-4xl items-center justify-between gap-3">
+          <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-2.5">
             <span>{storageNotice}</span>
-            <button
-              type="button"
-              onClick={dismissStorageNotice}
-              className="min-h-[32px] shrink-0 rounded-[6px] border border-[var(--wrong)]/30 px-2.5 py-1 text-[12px] font-medium cursor-pointer"
-            >
-              Tutup
-            </button>
+            <div className="flex items-center gap-2 shrink-0">
+              {corruptedKeys.length > 0 && (
+                <button
+                  type="button"
+                  onClick={clearCorruptedStorage}
+                  className="min-h-[32px] rounded-[6px] bg-[var(--wrong)] px-2.5 py-1 text-[12px] font-semibold text-white cursor-pointer"
+                >
+                  Bersihkan Data Rusak
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={dismissStorageNotice}
+                className="min-h-[32px] rounded-[6px] border border-[var(--wrong)]/30 px-2.5 py-1 text-[12px] font-medium cursor-pointer"
+              >
+                Tutup
+              </button>
+            </div>
           </div>
         </div>
       )}
@@ -146,7 +175,7 @@ export const AppShell: React.FC<AppShellProps> = ({ route, children }) => {
           aria-label="Navigasi bawah"
           className="md:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-[var(--line)] bg-[var(--milk)] pb-safe no-copy"
         >
-          <div className="grid grid-cols-4 h-[58px]">
+          <div className="grid grid-cols-5 h-[58px]">
             <button
               type="button"
               onClick={() => navigateTo({ name: 'home' })}
@@ -172,6 +201,19 @@ export const AppShell: React.FC<AppShellProps> = ({ route, children }) => {
             >
               <BookOpen className="h-5 w-5" aria-hidden="true" />
               <span>Mapel</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => navigateTo({ name: 'tutor' })}
+              className={`flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium cursor-pointer ${
+                isActiveTab('tutor')
+                  ? 'text-[var(--pandan-deep)] font-semibold'
+                  : 'text-[var(--muted)]'
+              }`}
+              aria-current={isActiveTab('tutor') ? 'page' : undefined}
+            >
+              <MessageSquare className="h-5 w-5" aria-hidden="true" />
+              <span>Tutor</span>
             </button>
             <button
               type="button"

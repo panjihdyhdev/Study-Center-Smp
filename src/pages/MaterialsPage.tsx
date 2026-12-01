@@ -6,6 +6,7 @@ import {
   ChevronDown,
   ChevronUp,
   List,
+  MessageSquare,
 } from 'lucide-react';
 import { navigateTo } from '../app/router';
 import { useStudy } from '../app/StudyContext';
@@ -133,6 +134,10 @@ export const MaterialsPage: React.FC<{ subjectId: string; groupId?: string }> = 
     groupId ? sections.findIndex((s) => s.groupId === groupId) : 0
   );
   const activeSection = sections[activeIndex];
+
+  useEffect(() => {
+    setTocOpenMobile(false);
+  }, [subjectId, groupId]);
 
   useEffect(() => {
     if (subject && activeSection) {
@@ -331,14 +336,31 @@ export const MaterialsPage: React.FC<{ subjectId: string; groupId?: string }> = 
                 <span>{completed ? 'Sudah dipelajari' : 'Tandai sudah dipelajari'}</span>
               </button>
 
-              <button
-                type="button"
-                onClick={() => navigateTo({ name: 'quiz-setup', subjectId: subject.id })}
-                className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-[8px] border border-[var(--line)] bg-[var(--cream)] px-4 py-2 text-[14px] font-medium text-[var(--charcoal)] hover:bg-[var(--khaki)]/45 transition-colors cursor-pointer"
-              >
-                <span>Latihan {subject.shortName}</span>
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </button>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    navigateTo({
+                      name: 'tutor',
+                      subjectId: subject.id,
+                      groupId: activeSection.groupId,
+                    })
+                  }
+                  className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-[8px] border border-[var(--line)] bg-[var(--milk)] px-4 py-2 text-[14px] font-medium text-[var(--charcoal)] hover:bg-[var(--cream)] transition-colors cursor-pointer"
+                >
+                  <MessageSquare className="h-4 w-4 text-[var(--pandan-deep)]" aria-hidden="true" />
+                  <span>Tanya materi ini</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => navigateTo({ name: 'quiz-setup', subjectId: subject.id })}
+                  className="min-h-[44px] inline-flex items-center justify-center gap-1.5 rounded-[8px] border border-[var(--line)] bg-[var(--cream)] px-4 py-2 text-[14px] font-medium text-[var(--charcoal)] hover:bg-[var(--khaki)]/45 transition-colors cursor-pointer"
+                >
+                  <span>Latihan {subject.shortName}</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </div>
             </div>
 
             <div className="flex items-center justify-between gap-3 pt-1">

@@ -48,15 +48,21 @@ export const SettingsPage: React.FC = () => {
   const {
     history,
     progress,
+    tutorHistory,
     settings,
+    corruptedKeys,
     updateSettings,
     clearAllHistory,
     clearAllProgress,
+    clearTutorHistory,
+    clearCorruptedStorage,
     resetAllData,
   } = useStudy();
 
   const [notice, setNotice] = useState<string | null>(null);
-  const [confirmAction, setConfirmAction] = useState<'history' | 'progress' | 'all' | null>(null);
+  const [confirmAction, setConfirmAction] = useState<
+    'history' | 'progress' | 'tutor' | 'all' | null
+  >(null);
 
   const handleConfirmDelete = () => {
     if (confirmAction === 'history') {
@@ -65,6 +71,9 @@ export const SettingsPage: React.FC = () => {
     } else if (confirmAction === 'progress') {
       clearAllProgress();
       setNotice('Progres materi sudah dihapus.');
+    } else if (confirmAction === 'tutor') {
+      clearTutorHistory();
+      setNotice('Riwayat percakapan AI Tutor sudah dihapus.');
     } else if (confirmAction === 'all') {
       const res = resetAllData();
       setNotice(res.ok ? 'Semua data sudah dihapus.' : res.error ?? 'Gagal menghapus data.');
@@ -196,6 +205,42 @@ export const SettingsPage: React.FC = () => {
             <span className="text-[13px] text-[var(--muted)]">detik</span>
           </div>
         </div>
+
+        <div className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <p className="text-[15px] font-medium text-[var(--charcoal)]">Simpan riwayat AI Tutor</p>
+            <p className="text-[12px] text-[var(--muted)]">
+              Disimpan lokal di browser ini saja, tidak dikirim ke database luar.
+            </p>
+          </div>
+          <div className="inline-flex rounded-[8px] border border-[var(--line)] bg-[var(--cream)] p-0.5 self-start">
+            <button
+              type="button"
+              onClick={() => updateSettings({ ...settings, saveTutorHistory: true })}
+              className={`min-h-[38px] rounded-[6px] px-3.5 text-[13px] font-medium cursor-pointer ${
+                settings.saveTutorHistory !== false
+                  ? 'bg-[var(--pandan)] text-[var(--btn-text)]'
+                  : 'text-[var(--charcoal)]'
+              }`}
+            >
+              Simpan
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                clearTutorHistory();
+                updateSettings({ ...settings, saveTutorHistory: false });
+              }}
+              className={`min-h-[38px] rounded-[6px] px-3.5 text-[13px] font-medium cursor-pointer ${
+                settings.saveTutorHistory === false
+                  ? 'bg-[var(--pandan)] text-[var(--btn-text)]'
+                  : 'text-[var(--charcoal)]'
+              }`}
+            >
+              Jangan Simpan
+            </button>
+          </div>
+        </div>
       </section>
 
       {/* Hapus Data */}
@@ -238,6 +283,32 @@ export const SettingsPage: React.FC = () => {
 
           <button
             type="button"
+            disabled={tutorHistory.length === 0}
+            onClick={() => setConfirmAction('tutor')}
+            className={`min-h-[42px] inline-flex items-center gap-1.5 rounded-[8px] border px-3.5 py-2 text-[13px] font-medium transition-colors ${
+              tutorHistory.length === 0
+                ? 'border-[var(--line)] bg-[var(--cream)]/40 text-[var(--muted)]/50 cursor-not-allowed'
+                : 'border-[var(--line)] bg-[var(--cream)] text-[var(--charcoal)] hover:bg-[var(--khaki)]/45 cursor-pointer'
+            }`}
+          >
+            <span>Hapus Riwayat Tutor ({tutorHistory.length})</span>
+          </button>
+
+          {corruptedKeys.length > 0 && (
+            <button
+              type="button"
+              onClick={() => {
+                clearCorruptedStorage();
+                setNotice('Data penyimpanan yang rusak sudah dibersihkan.');
+              }}
+              className="min-h-[42px] inline-flex items-center gap-1.5 rounded-[8px] border border-[var(--wrong)]/40 bg-[var(--wrong-bg)]/50 px-3.5 py-2 text-[13px] font-medium text-[var(--wrong)] cursor-pointer"
+            >
+              <span>Bersihkan Data Rusak ({corruptedKeys.length})</span>
+            </button>
+          )}
+
+          <button
+            type="button"
             onClick={() => setConfirmAction('all')}
             className="min-h-[42px] inline-flex items-center gap-1.5 rounded-[8px] border border-[var(--wrong)]/40 bg-[var(--milk)] px-3.5 py-2 text-[13px] font-medium text-[var(--wrong)] hover:bg-[var(--wrong-bg)]/50 transition-colors cursor-pointer"
           >
@@ -254,6 +325,8 @@ export const SettingsPage: React.FC = () => {
             ? 'Hapus semua riwayat?'
             : confirmAction === 'progress'
             ? 'Hapus progres materi?'
+            : confirmAction === 'tutor'
+            ? 'Hapus riwayat AI Tutor?'
             : 'Reset semua data?'
         }
         description={
@@ -261,7 +334,9 @@ export const SettingsPage: React.FC = () => {
             ? 'Seluruh catatan nilai dan pembahasan latihan akan dihapus.'
             : confirmAction === 'progress'
             ? 'Semua tanda materi selesai akan dihapus.'
-            : 'Riwayat, progres materi, sesi aktif, dan pengaturan akan dikembalikan ke awal.'
+            : confirmAction === 'tutor'
+            ? 'Semua percakapan AI Tutor yang tersimpan di browser ini akan dihapus.'
+            : 'Riwayat, progres materi, riwayat AI Tutor, sesi aktif, dan pengaturan akan dikembalikan ke awal.'
         }
         confirmLabel="Ya, Hapus"
         danger
