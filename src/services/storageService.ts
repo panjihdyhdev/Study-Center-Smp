@@ -4,6 +4,7 @@ import {
   ProgressRecord,
   QuizAttempt,
   QuizSession,
+  StudentProfile,
   TutorMessage,
 } from '../types/study';
 
@@ -14,6 +15,8 @@ export const STORAGE_KEYS = {
   SETTINGS: 'study-center:v1:settings',
   LAST_ACTIVITY: 'study-center:v1:last-activity',
   TUTOR_HISTORY: 'study-center:v1:tutor-history',
+  STUDENT_PROFILE: 'study-center:v1:student-profile',
+  CONTENT_VERSION: 'study-center:v1:content-version',
 } as const;
 
 export const DEFAULT_SETTINGS: AppSettings = {
@@ -212,6 +215,15 @@ function isTutorMessageArray(val: unknown): val is TutorMessage[] {
   return Array.isArray(val) && val.every(isTutorMessage);
 }
 
+function isStudentProfile(val: unknown): val is StudentProfile {
+  if (!isRecord(val)) return false;
+  return (
+    typeof val.name === 'string' &&
+    val.name.trim().length > 0 &&
+    typeof val.updatedAt === 'string'
+  );
+}
+
 export const storageService = {
   checkAvailability(): boolean {
     return isStorageAvailable();
@@ -305,6 +317,44 @@ export const storageService = {
 
   clearTutorHistory(): StorageWriteResult {
     return safeRemove(STORAGE_KEYS.TUTOR_HISTORY);
+  },
+
+  loadStudentProfile(): StorageReadResult<StudentProfile | null> {
+    return safeReadJson<StudentProfile | null>(
+      STORAGE_KEYS.STUDENT_PROFILE,
+      'nama pengguna',
+      null,
+      (v): v is StudentProfile | null => v === null || isStudentProfile(v)
+    );
+  },
+
+  saveStudentProfile(profile: StudentProfile): StorageWriteResult {
+    return safeWriteJson(STORAGE_KEYS.STUDENT_PROFILE, profile);
+  },
+
+  clearStudentProfile(): StorageWriteResult {
+    return safeRemove(STORAGE_KEYS.STUDENT_PROFILE);
+  },
+
+  loadContentVersion(): string | null {
+    if (!isStorageAvailable()) return null;
+    try {
+      return window.localStorage.getItem(STORAGE_KEYS.CONTENT_VERSION);
+    } catch {
+      return null;
+    }
+  },
+
+  saveContentVersion(version: string): StorageWriteResult {
+    if (!isStorageAvailable()) {
+      return { ok: false, error: 'Penyimpanan browser tidak tersedia.' };
+    }
+    try {
+      window.localStorage.setItem(STORAGE_KEYS.CONTENT_VERSION, version);
+      return { ok: true };
+    } catch {
+      return { ok: false, error: 'Gagal menyimpan versi materi.' };
+    }
   },
 
   clearKey(key: string): StorageWriteResult {

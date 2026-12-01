@@ -11,6 +11,7 @@ import {
 import { navigateTo } from '../app/router';
 import { useStudy } from '../app/StudyContext';
 import { ConfirmDialog } from '../components/ConfirmDialog';
+import { MarkdownRenderer } from '../components/MarkdownRenderer';
 import { getSubjectById } from '../content/registry';
 import {
   computeElapsedSeconds,
@@ -33,6 +34,7 @@ export const QuizSessionPage: React.FC = () => {
   const [confirmFinishOpen, setConfirmFinishOpen] = useState(false);
   const [confirmExitOpen, setConfirmExitOpen] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [timerExpiredWithBlanks, setTimerExpiredWithBlanks] = useState(false);
   const [displayRemaining, setDisplayRemaining] = useState<number>(() =>
     activeSession ? computeRemainingSeconds(activeSession) : 0
   );
@@ -48,6 +50,13 @@ export const QuizSessionPage: React.FC = () => {
   }, [subject]);
 
   const handleFinishConfirmed = useCallback(() => {
+    const sess = latestSessionRef.current;
+    if (sess) {
+      const answeredTotal = Object.keys(sess.answers).length;
+      if (answeredTotal < sess.questionOrder.length) {
+        return;
+      }
+    }
     setConfirmFinishOpen(false);
     const attempt = finishActiveSession();
     if (attempt) {
@@ -85,7 +94,12 @@ export const QuizSessionPage: React.FC = () => {
 
       if (sess.timerState.enabled && remaining <= 0 && !timeExpiredRef.current) {
         timeExpiredRef.current = true;
-        finishRef.current();
+        const answered = Object.keys(sess.answers).length;
+        if (answered >= sess.questionOrder.length) {
+          finishRef.current();
+        } else {
+          setTimerExpiredWithBlanks(true);
+        }
       }
     };
 
@@ -158,6 +172,9 @@ export const QuizSessionPage: React.FC = () => {
 
   const answeredCount = Object.keys(activeSession.answers).length;
   const blankCount = totalQuestions - answeredCount;
+  const unansweredNumbers = activeSession.questionOrder
+    .map((qId, idx) => (!activeSession.answers[qId] ? idx + 1 : null))
+    .filter((num): num is number => num !== null);
   const currentGroup = subject.groups.find((g) => g.id === currentQuestion.groupId);
 
   const blockCopy = (e: React.SyntheticEvent) => {
@@ -278,6 +295,33 @@ export const QuizSessionPage: React.FC = () => {
         </div>
       </div>
 
+      {timerExpiredWithBlanks && blankCount > 0 && (
+        <div
+          role="alert"
+          className="rounded-[10px] border border-[var(--wrong)]/40 bg-[var(--wrong-bg)] px-4 py-3 text-[13px] text-[var(--charcoal)] space-y-2"
+        >
+          <p className="font-semibold text-[var(--wrong)]">
+            Waktu timer sudah habis — masih ada {blankCount} soal yang belum dijawab.
+          </p>
+          <p>
+            Semua soal wajib diisi terlebih dahulu sebelum pengumpulan. Pilih nomor soal kosong
+            berikut untuk melengkapinya:
+          </p>
+          <div className="flex flex-wrap gap-1.5">
+            {unansweredNumbers.map((num) => (
+              <button
+                key={num}
+                type="button"
+                onClick={() => setSessionIndex(num - 1)}
+                className="min-h-[32px] min-w-[36px] rounded-[6px] border border-[var(--wrong)]/40 bg-[var(--milk)] px-2 text-[12px] font-bold text-[var(--wrong)] hover:bg-[var(--cream)] cursor-pointer tabular-nums"
+              >
+                {num}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         <section
           aria-label={`Soal nomor ${currentIndex + 1}`}
@@ -306,9 +350,9 @@ export const QuizSessionPage: React.FC = () => {
             </button>
           </div>
 
-          <p className="text-[17px] sm:text-[18px] leading-[1.65] font-medium text-[var(--charcoal)]">
-            {currentQuestion.text}
-          </p>
+          <div className="text-[17px] sm:text-[18px] leading-[1.65] font-medium text-[var(--charcoal)]">
+            <MarkdownRenderer content={currentQuestion.text} compact />
+          </div>
 
           <div role="radiogroup" aria-label="Pilihan jawaban" className="space-y-2.5">
             {displayOptions.map((opt) => {
@@ -335,8 +379,8 @@ export const QuizSessionPage: React.FC = () => {
                   >
                     {opt.displayLabel}
                   </span>
-                  <span className="flex-1 text-[15px] sm:text-[16px] leading-relaxed">
-                    {opt.text}
+                  <span className="flex-1 min-w-0 text-[15px] sm:text-[16px] leading-relaxed">
+                    <MarkdownRenderer content={opt.text} compact />
                   </span>
                   {isSelected && (
                     <Check
@@ -427,17 +471,38 @@ export const QuizSessionPage: React.FC = () => {
 
       <ConfirmDialog
         open={confirmFinishOpen}
-        title="Selesaikan sesi?"
+        title={
+          blankCount > 0 ? 'Masih ada soal yang belum dijawab' : 'Kumpulkan jawaban sekarang?'
+        }
         description={
           blankCount > 0
-            ? `Masih ada ${blankCount} soal yang belum dijawab. Lanjut selesai dan lihat nilai?`
-            : `Semua ${totalQuestions} soal sudah dijawab. Lihat nilai dan pembahasan sekarang?`
+            ? `Semua ${totalQuestions} soal wajib dijawab terlebih dahulu. Masih ada ${blankCount} soal kosong. Klik nomor di bawah ini untuk langsung memeriksa:`
+            : `Semua ${totalQuestions} soal sudah dijawab. Kumpulkan jawaban dan lihat nilai beserta pembahasannya?`
         }
-        confirmLabel="Ya, Selesai"
-        cancelLabel="Kembali"
+        confirmLabel="Ya, Kumpulkan"
+        cancelLabel={blankCount > 0 ? 'Periksa Soal Kosong' : 'Kembali'}
+        hideConfirm={blankCount > 0}
         onCancel={() => setConfirmFinishOpen(false)}
         onConfirm={handleFinishConfirmed}
-      />
+      >
+        {blankCount > 0 && (
+          <div className="flex flex-wrap gap-2 max-h-48 overflow-y-auto pt-1">
+            {unansweredNumbers.map((num) => (
+              <button
+                key={num}
+                type="button"
+                onClick={() => {
+                  setSessionIndex(num - 1);
+                  setConfirmFinishOpen(false);
+                }}
+                className="min-h-[38px] min-w-[42px] rounded-[8px] border border-[var(--wrong)]/40 bg-[var(--wrong-bg)]/65 px-2.5 py-1 text-[13px] font-bold text-[var(--wrong)] hover:border-[var(--wrong)] cursor-pointer tabular-nums"
+              >
+                No. {num}
+              </button>
+            ))}
+          </div>
+        )}
+      </ConfirmDialog>
 
       <ConfirmDialog
         open={confirmExitOpen}

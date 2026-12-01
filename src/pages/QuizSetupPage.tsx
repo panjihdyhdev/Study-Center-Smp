@@ -49,10 +49,7 @@ export const QuizSetupPage: React.FC<{ initialSubjectId?: string }> = ({
   }, [initialSubjectId]);
 
   const quizSizes = useMemo(() => {
-    const base = [15, 25, 35, 40];
-    return Array.from(new Set([...base, ...selectedSubject.allowedQuizSizes])).sort(
-      (a, b) => a - b
-    );
+    return Array.from(new Set(selectedSubject.allowedQuizSizes)).sort((a, b) => a - b);
   }, [selectedSubject]);
 
   const handleSubjectChange = (nextId: string) => {
@@ -140,7 +137,7 @@ export const QuizSetupPage: React.FC<{ initialSubjectId?: string }> = ({
           <h2 id="setup-subject-label" className="text-[14px] font-semibold text-[var(--muted)]">
             Pelajaran
           </h2>
-          <div className="grid grid-cols-2 gap-2.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             {SUBJECT_REGISTRY.map((subj) => {
               const selected = subj.id === selectedSubject.id;
               return (
@@ -159,7 +156,7 @@ export const QuizSetupPage: React.FC<{ initialSubjectId?: string }> = ({
                     {subj.shortName}
                   </p>
                   <p className="text-[12px] text-[var(--muted)] tabular-nums">
-                    {subj.questions.length} soal
+                    {subj.questions.length} soal PG
                   </p>
                 </button>
               );
@@ -213,7 +210,11 @@ export const QuizSetupPage: React.FC<{ initialSubjectId?: string }> = ({
             </span>
           </div>
 
-          <div className="grid grid-cols-4 gap-2">
+          <div
+            className={`grid gap-2 ${
+              quizSizes.length <= 3 ? 'grid-cols-3' : 'grid-cols-2 sm:grid-cols-4'
+            }`}
+          >
             {quizSizes.map((size) => {
               const exceedsBank = size > selectedSubject.questions.length;
               const selected = questionCount === size && !exceedsBank;
@@ -232,7 +233,7 @@ export const QuizSetupPage: React.FC<{ initialSubjectId?: string }> = ({
                       : 'border-[var(--line)] bg-[var(--cream)]/40 text-[var(--charcoal)] hover:bg-[var(--cream)] cursor-pointer'
                   }`}
                 >
-                  {size}
+                  {size} soal
                 </button>
               );
             })}
@@ -323,6 +324,10 @@ export const QuizSetupPage: React.FC<{ initialSubjectId?: string }> = ({
         </span>
         <ArrowRight className="h-4 w-4" aria-hidden="true" />
       </button>
+
+      <p className="text-[12px] leading-relaxed text-[var(--muted)]">
+        Soal simulasi berasal dari bank soal JSON proyek sebagai latihan persiapan mandiri — bukan kisi-kisi resmi atau prediksi pasti ujian sekolah.
+      </p>
 
       <ConfirmDialog
         open={confirmReplaceOpen}

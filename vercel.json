@@ -6,7 +6,7 @@
   "outputDirectory": "dist",
   "functions": {
     "api/**/*.ts": {
-      "includeFiles": "{src/content/**,docs/**}",
+      "includeFiles": "{src/content/**,docs/**,Materi_Mapel/**,Paket_Belajar_*.md,Bank_Soal_*.json,*_BS_KLS_IX.pdf}",
       "maxDuration": 60
     }
   }

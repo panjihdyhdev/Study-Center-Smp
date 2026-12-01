@@ -363,6 +363,10 @@ export const MaterialsPage: React.FC<{ subjectId: string; groupId?: string }> = 
               </div>
             </div>
 
+            <p className="text-[12px] text-[var(--muted)]">
+              Catatan: Materi ini adalah bahan persiapan belajar dari sumber buku paket proyek, bukan kisi-kisi resmi atau prediksi pasti soal ujian sekolah.
+            </p>
+
             <div className="flex items-center justify-between gap-3 pt-1">
               {prevSection ? (
                 <button

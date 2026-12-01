@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { AppRoute, parseHashRoute } from './app/router';
-import { StudyProvider } from './app/StudyContext';
+import { StudyProvider, useStudy } from './app/StudyContext';
 import { AppShell } from './components/AppShell';
+import { NameEntryScreen } from './components/NameEntryScreen';
 import { HistoryPage } from './pages/HistoryPage';
 import { HomePage } from './pages/HomePage';
 import { MaterialsPage } from './pages/MaterialsPage';
@@ -14,17 +15,30 @@ import { SubjectsPage } from './pages/SubjectsPage';
 import { TutorPage } from './pages/TutorPage';
 
 function AppRouterView() {
+  const { studentProfile } = useStudy();
   const [route, setRoute] = useState<AppRoute>(() =>
     parseHashRoute(window.location.hash)
   );
 
   useEffect(() => {
-    const onHashChange = () => {
-      setRoute(parseHashRoute(window.location.hash));
+    const syncAndNormalizeHash = () => {
+      const parsed = parseHashRoute(window.location.hash);
+      if (/bank-soal/i.test(window.location.hash) && parsed.name === 'quiz-setup') {
+        const target = parsed.subjectId
+          ? `#/mapel/${encodeURIComponent(parsed.subjectId)}/latihan`
+          : '#/latihan';
+        window.history.replaceState(null, '', target);
+      }
+      setRoute(parsed);
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    syncAndNormalizeHash();
+    window.addEventListener('hashchange', syncAndNormalizeHash);
+    return () => window.removeEventListener('hashchange', syncAndNormalizeHash);
   }, []);
+
+  if (!studentProfile) {
+    return <NameEntryScreen />;
+  }
 
   const renderPage = () => {
     switch (route.name) {

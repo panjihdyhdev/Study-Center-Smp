@@ -28,7 +28,12 @@ export function getLocalTutorChunks(): ContentChunk[] {
 
 export function searchLocalStudyMaterials(
   query: string,
-  options?: { subjectId?: string; groupId?: string; limit?: number }
+  options?: {
+    subjectId?: string;
+    groupId?: string;
+    limit?: number;
+    strictSubjectFilter?: boolean;
+  }
 ): TutorLocalSource[] {
   return retrieveRelevantChunks(getLocalTutorChunks(), query, options);
 }

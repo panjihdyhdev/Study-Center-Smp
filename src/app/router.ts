@@ -27,10 +27,18 @@ export function parseHashRoute(hash: string): AppRoute {
       const groupId = params.get('topik') ?? undefined;
       return { name: 'materials', subjectId, groupId };
     }
+    if (segments[2] === 'bank-soal') {
+      return { name: 'quiz-setup', subjectId };
+    }
     if (segments[2] === 'latihan') {
       return { name: 'quiz-setup', subjectId };
     }
     return { name: 'subject-detail', subjectId };
+  }
+
+  if (segments[0] === 'bank-soal') {
+    const subjectId = params.get('mapel') ?? undefined;
+    return { name: 'quiz-setup', subjectId };
   }
 
   if (segments[0] === 'tutor') {

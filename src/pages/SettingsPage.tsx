@@ -50,6 +50,8 @@ export const SettingsPage: React.FC = () => {
     progress,
     tutorHistory,
     settings,
+    studentProfile,
+    setStudentName,
     corruptedKeys,
     updateSettings,
     clearAllHistory,
@@ -59,10 +61,23 @@ export const SettingsPage: React.FC = () => {
     resetAllData,
   } = useStudy();
 
+  const [nameInput, setNameInput] = useState(studentProfile?.name ?? '');
+  const [nameError, setNameError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [confirmAction, setConfirmAction] = useState<
     'history' | 'progress' | 'tutor' | 'all' | null
   >(null);
+
+  const handleRenameSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const res = setStudentName(nameInput);
+    if (!res.ok) {
+      setNameError(res.error ?? 'Nama tidak boleh kosong.');
+      return;
+    }
+    setNameError(null);
+    setNotice('Nama berhasil diperbarui.');
+  };
 
   const handleConfirmDelete = () => {
     if (confirmAction === 'history') {
@@ -97,6 +112,47 @@ export const SettingsPage: React.FC = () => {
           {notice}
         </div>
       )}
+
+      {/* Identitas Lokal (Nama Siswa) */}
+      <section aria-labelledby="name-heading" className="rounded-[10px] border border-[var(--line)] bg-[var(--milk)] p-4 sm:p-5 space-y-3">
+        <div>
+          <h2 id="name-heading" className="text-[15px] font-semibold text-[var(--charcoal)]">
+            Nama Pengguna
+          </h2>
+          <p className="mt-0.5 text-[12px] text-[var(--muted)] leading-relaxed">
+            Hanya identitas lokal di browser perangkat ini untuk menyapa kamu saat belajar — bukan sistem login, password, atau keamanan akun.
+          </p>
+        </div>
+
+        <form onSubmit={handleRenameSubmit} className="flex flex-col sm:flex-row gap-2.5" noValidate>
+          <label htmlFor="settings-name-input" className="sr-only">
+            Nama pengguna
+          </label>
+          <input
+            id="settings-name-input"
+            type="text"
+            value={nameInput}
+            maxLength={50}
+            onChange={(e) => {
+              setNameInput(e.target.value);
+              if (nameError) setNameError(null);
+            }}
+            placeholder="Masukkan namamu"
+            className="flex-1 min-h-[42px] rounded-[8px] border border-[var(--line)] bg-[var(--cream)]/55 px-3 py-1.5 text-[14px] text-[var(--charcoal)] focus:border-[var(--pandan)] focus:outline-none"
+          />
+          <button
+            type="submit"
+            className="min-h-[42px] rounded-[8px] bg-[var(--pandan)] px-4 py-1.5 text-[13px] font-semibold text-[var(--btn-text)] hover:bg-[var(--pandan-deep)] cursor-pointer shrink-0"
+          >
+            Simpan Nama
+          </button>
+        </form>
+        {nameError && (
+          <p role="alert" className="text-[12px] font-medium text-[var(--wrong)]">
+            {nameError}
+          </p>
+        )}
+      </section>
 
       {/* 3 Tema Warna */}
       <section aria-labelledby="theme-heading" className="rounded-[10px] border border-[var(--line)] bg-[var(--milk)] p-4 sm:p-5 space-y-3">

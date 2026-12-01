@@ -1,4 +1,4 @@
-import { getAiHealthStatus } from '../../server/aiTutorService.ts';
+import { getDetailedAiHealthStatus } from '../../server/aiTutorService.ts';
 
 interface VercelReq {
   method?: string;
@@ -10,7 +10,7 @@ interface VercelRes {
   setHeader: (name: string, value: string) => void;
 }
 
-export default function handler(req: VercelReq, res: VercelRes) {
+export default async function handler(req: VercelReq, res: VercelRes) {
   res.setHeader('Cache-Control', 'no-store');
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   if (req.method !== 'GET') {
@@ -20,13 +20,15 @@ export default function handler(req: VercelReq, res: VercelRes) {
   }
 
   try {
-    res.status(200).json(getAiHealthStatus());
+    res.status(200).json(await getDetailedAiHealthStatus());
   } catch (error) {
     console.error('[AI Tutor] Health check failed:', error);
     res.status(503).json({
       ok: false,
       aiConfigured: false,
+      aiReachable: false,
       searchSupported: false,
+      fileSearchSupported: false,
       errorCode: 'SERVICE_UNAVAILABLE',
       errorMessage:
         'Backend AI Tutor tidak dapat memuat file materi. Periksa konfigurasi includeFiles pada deployment Vercel.',

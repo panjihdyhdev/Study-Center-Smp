@@ -1,12 +1,30 @@
 import React from 'react';
-import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Circle, MessageSquare } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  BookOpen,
+  CheckCircle2,
+  Circle,
+  Clock,
+  Layers,
+  MessageSquare,
+} from 'lucide-react';
 import { navigateTo } from '../app/router';
 import { useStudy } from '../app/StudyContext';
 import { getSubjectById } from '../content/registry';
 
+function getGroupNoun(noun?: 'bab' | 'topik' | 'chapter', subjectId?: string): {
+  lower: string;
+  title: string;
+} {
+  if (noun === 'bab' || subjectId === 'pai') return { lower: 'bab', title: 'Bab' };
+  if (noun === 'chapter') return { lower: 'chapter', title: 'Chapter' };
+  return { lower: 'topik', title: 'Topik' };
+}
+
 export const SubjectDetailPage: React.FC<{ subjectId: string }> = ({ subjectId }) => {
   const subject = getSubjectById(subjectId);
-  const { isSectionCompleted, getSubjectProgressCount } = useStudy();
+  const { isSectionCompleted, getSubjectProgressCount, history } = useStudy();
 
   if (!subject) {
     return (
@@ -24,6 +42,13 @@ export const SubjectDetailPage: React.FC<{ subjectId: string }> = ({ subjectId }
   }
 
   const completedCount = getSubjectProgressCount(subject.id);
+  const noun = getGroupNoun(subject.groupNoun, subject.id);
+  const uraianCount = subject.supplementaryQuestions?.length ?? 0;
+  const subjectHistoryCount = history.filter((h) => h.subjectId === subject.id).length;
+
+  const summarySection =
+    subject.sections.find((s) => s.id.includes('ringkasan')) ??
+    subject.sections[subject.sections.length - 1];
 
   return (
     <div className="space-y-6 no-copy">
@@ -41,21 +66,63 @@ export const SubjectDetailPage: React.FC<{ subjectId: string }> = ({ subjectId }
           {subject.name}
         </h1>
         <p className="mt-1 text-[14px] text-[var(--muted)] tabular-nums">
-          {subject.sections.length} {subject.id === 'pai' ? 'bab' : 'topik'} ({completedCount} selesai) ·{' '}
-          {subject.questions.length} soal
+          {subject.sections.length} {noun.lower} ({completedCount} selesai) ·{' '}
+          {subject.questions.length} PG
+          {uraianCount > 0 ? ` + ${uraianCount} uraian` : ''} · {subjectHistoryCount} riwayat
         </p>
       </div>
 
-      {/* Aksi utama */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+      {/* Akses Lengkap 6 Fitur */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
         <button
           type="button"
           onClick={() => navigateTo({ name: 'materials', subjectId: subject.id })}
           className="min-h-[52px] flex items-center justify-between rounded-[10px] border border-[var(--line)] bg-[var(--milk)] px-4 py-3 text-left hover:bg-[var(--cream)] transition-colors cursor-pointer"
         >
-          <span className="inline-flex items-center gap-2.5 text-[15px] font-semibold text-[var(--charcoal)]">
+          <span className="inline-flex items-center gap-2.5 text-[14px] font-semibold text-[var(--charcoal)]">
             <BookOpen className="h-5 w-5 text-[var(--pandan-deep)]" aria-hidden="true" />
-            <span>Baca Materi</span>
+            <span>Materi Pembelajaran</span>
+          </span>
+          <ArrowRight className="h-4 w-4 text-[var(--muted)]" aria-hidden="true" />
+        </button>
+
+        {summarySection && (
+          <button
+            type="button"
+            onClick={() =>
+              navigateTo({
+                name: 'materials',
+                subjectId: subject.id,
+                groupId: summarySection.groupId,
+              })
+            }
+            className="min-h-[52px] flex items-center justify-between rounded-[10px] border border-[var(--line)] bg-[var(--milk)] px-4 py-3 text-left hover:bg-[var(--cream)] transition-colors cursor-pointer"
+          >
+            <span className="inline-flex items-center gap-2.5 text-[14px] font-semibold text-[var(--charcoal)]">
+              <Layers className="h-5 w-5 text-[var(--pandan-deep)]" aria-hidden="true" />
+              <span>Ringkasan Materi</span>
+            </span>
+            <ArrowRight className="h-4 w-4 text-[var(--muted)]" aria-hidden="true" />
+          </button>
+        )}
+
+        <button
+          type="button"
+          onClick={() => navigateTo({ name: 'quiz-setup', subjectId: subject.id })}
+          className="min-h-[52px] flex items-center justify-between rounded-[10px] bg-[var(--pandan)] px-4 py-3 text-left text-[var(--btn-text)] hover:bg-[var(--pandan-deep)] transition-colors cursor-pointer"
+        >
+          <span className="text-[14px] font-semibold">Simulasi Ujian & Latihan</span>
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </button>
+
+        <button
+          type="button"
+          onClick={() => navigateTo({ name: 'history' })}
+          className="min-h-[52px] flex items-center justify-between rounded-[10px] border border-[var(--line)] bg-[var(--milk)] px-4 py-3 text-left hover:bg-[var(--cream)] transition-colors cursor-pointer"
+        >
+          <span className="inline-flex items-center gap-2.5 text-[14px] font-semibold text-[var(--charcoal)]">
+            <Clock className="h-5 w-5 text-[var(--pandan-deep)]" aria-hidden="true" />
+            <span>Riwayat Hasil ({subjectHistoryCount})</span>
           </span>
           <ArrowRight className="h-4 w-4 text-[var(--muted)]" aria-hidden="true" />
         </button>
@@ -65,37 +132,31 @@ export const SubjectDetailPage: React.FC<{ subjectId: string }> = ({ subjectId }
           onClick={() => navigateTo({ name: 'tutor', subjectId: subject.id })}
           className="min-h-[52px] flex items-center justify-between rounded-[10px] border border-[var(--line)] bg-[var(--milk)] px-4 py-3 text-left hover:bg-[var(--cream)] transition-colors cursor-pointer"
         >
-          <span className="inline-flex items-center gap-2.5 text-[15px] font-semibold text-[var(--charcoal)]">
+          <span className="inline-flex items-center gap-2.5 text-[14px] font-semibold text-[var(--charcoal)]">
             <MessageSquare className="h-5 w-5 text-[var(--pandan-deep)]" aria-hidden="true" />
-            <span>Tanya Tutor</span>
+            <span>AI Tutor {subject.shortName}</span>
           </span>
           <ArrowRight className="h-4 w-4 text-[var(--muted)]" aria-hidden="true" />
-        </button>
-
-        <button
-          type="button"
-          onClick={() => navigateTo({ name: 'quiz-setup', subjectId: subject.id })}
-          className="min-h-[52px] flex items-center justify-between rounded-[10px] bg-[var(--pandan)] px-4 py-3 text-left text-[var(--btn-text)] hover:bg-[var(--pandan-deep)] transition-colors cursor-pointer"
-        >
-          <span className="text-[15px] font-semibold">Mulai Latihan / Ujian</span>
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </button>
       </div>
 
       {/* Catatan cakupan singkat */}
-      {subject.scopeNotes.length > 0 && (
-        <section className="rounded-[10px] border border-[var(--line)] bg-[var(--sky)]/35 p-4 text-[13px] leading-relaxed text-[var(--charcoal)] space-y-1">
-          <p className="font-semibold text-[var(--sky-deep)]">Catatan cakupan</p>
-          {subject.scopeNotes.map((note, idx) => (
-            <p key={idx}>{note.text}</p>
-          ))}
-        </section>
-      )}
+      <section className="rounded-[10px] border border-[var(--line)] bg-[var(--sky)]/35 p-4 text-[13px] leading-relaxed text-[var(--charcoal)] space-y-1.5">
+        <p className="font-semibold text-[var(--sky-deep)]">Catatan Sumber & Cakupan</p>
+        {subject.scopeNotes.map((note, idx) => (
+          <p key={idx}>
+            <strong>{note.label}:</strong> {note.text}
+          </p>
+        ))}
+        <p className="text-[var(--muted)] pt-0.5">
+          Bahan ini disiapkan untuk latihan dan penguasaan konsep — bukan kisi-kisi resmi atau jaminan soal ujian sekolah.
+        </p>
+      </section>
 
       {/* Daftar topik/bab */}
       <section aria-labelledby="topics-list-heading" className="space-y-2.5">
         <h2 id="topics-list-heading" className="text-[16px] font-semibold text-[var(--charcoal)]">
-          Daftar {subject.id === 'pai' ? 'Bab' : 'Topik'}
+          Daftar {noun.title}
         </h2>
         <div className="rounded-[10px] border border-[var(--line)] bg-[var(--milk)] divide-y divide-[var(--line)]">
           {subject.sections.map((sec) => {

@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { navigateTo } from '../app/router';
 import { useStudy } from '../app/StudyContext';
+import { MarkdownRenderer } from '../components/MarkdownRenderer';
 import { getSubjectById } from '../content/registry';
 import { getDisplayOptions } from '../features/quiz/quizEngine';
 import { formatDateTimeId, formatDuration } from '../utils/formatters';
@@ -150,7 +151,11 @@ export const QuizResultPage: React.FC<{ attemptId: string }> = ({ attemptId }) =
       {reviewGroups.length > 0 && (
         <section className="space-y-2.5 no-copy">
           <h2 className="text-[16px] font-semibold text-[var(--charcoal)]">
-            {subject.id === 'pai' ? 'Bab yang perlu diulang' : 'Topik yang perlu diulang'}
+            {subject.groupNoun === 'bab' || subject.id === 'pai'
+              ? 'Bab yang perlu diulang'
+              : subject.groupNoun === 'chapter'
+              ? 'Chapter yang perlu diulang'
+              : 'Topik yang perlu diulang'}
           </h2>
           <div className="rounded-[10px] border border-[var(--line)] bg-[var(--milk)] divide-y divide-[var(--line)]">
             {reviewGroups.map((item) => (
@@ -280,9 +285,9 @@ export const QuizResultPage: React.FC<{ attemptId: string }> = ({ attemptId }) =
                     )}
                   </div>
 
-                  <p className="text-[15px] sm:text-[16px] font-medium text-[var(--charcoal)] leading-relaxed">
-                    {q.text}
-                  </p>
+                  <div className="text-[15px] sm:text-[16px] font-medium text-[var(--charcoal)] leading-relaxed">
+                    <MarkdownRenderer content={q.text} compact />
+                  </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[14px]">
                     <div
@@ -295,26 +300,36 @@ export const QuizResultPage: React.FC<{ attemptId: string }> = ({ attemptId }) =
                       }`}
                     >
                       <p className="text-[12px] text-[var(--muted)]">Jawabanmu</p>
-                      <p className="font-medium text-[var(--charcoal)]">
-                        {selectedOpt
-                          ? `${selectedOpt.displayLabel}. ${selectedOpt.text}`
-                          : 'Tidak dijawab'}
-                      </p>
+                      <div className="font-medium text-[var(--charcoal)]">
+                        {selectedOpt ? (
+                          <MarkdownRenderer
+                            content={`${selectedOpt.displayLabel}. ${selectedOpt.text}`}
+                            compact
+                          />
+                        ) : (
+                          'Tidak dijawab'
+                        )}
+                      </div>
                     </div>
 
                     <div className="rounded-[8px] border border-[var(--pandan)]/40 bg-[var(--right-bg)]/45 p-2.5">
                       <p className="text-[12px] text-[var(--pandan-deep)]">Kunci</p>
-                      <p className="font-medium text-[var(--charcoal)]">
-                        {correctOpt
-                          ? `${correctOpt.displayLabel}. ${correctOpt.text}`
-                          : `${q.answer}. ${q.options[q.answer]}`}
-                      </p>
+                      <div className="font-medium text-[var(--charcoal)]">
+                        <MarkdownRenderer
+                          content={
+                            correctOpt
+                              ? `${correctOpt.displayLabel}. ${correctOpt.text}`
+                              : `${q.answer}. ${q.options[q.answer]}`
+                          }
+                          compact
+                        />
+                      </div>
                     </div>
                   </div>
 
-                  <div className="rounded-[8px] bg-[var(--cream)]/65 p-3 text-[14px] leading-relaxed text-[var(--charcoal)]">
-                    <span className="font-semibold">Pembahasan: </span>
-                    {q.explanation}
+                  <div className="rounded-[8px] bg-[var(--cream)]/65 p-3 text-[14px] leading-relaxed text-[var(--charcoal)] space-y-1">
+                    <p className="font-semibold">Pembahasan:</p>
+                    <MarkdownRenderer content={q.explanation} compact />
                   </div>
 
                   <div className="flex flex-wrap items-center justify-end gap-2 pt-0.5">

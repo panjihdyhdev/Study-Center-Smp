@@ -25,6 +25,7 @@ import {
 import { getSubjectById, SUBJECT_REGISTRY } from '../content/registry';
 import { getSuggestedQuestions } from '../features/tutor/localRetrieval';
 import {
+  PdfBookStatus,
   TutorChatRequest,
   TutorChatResponse,
   TutorLocalSource,
@@ -41,8 +42,13 @@ interface TutorPageProps {
 interface HealthState {
   checked: boolean;
   aiConfigured: boolean;
+  aiReachable: boolean;
   searchSupported: boolean;
+  fileSearchSupported: boolean;
+  model?: string;
   offlineOrError: boolean;
+  pdfBooks?: Record<string, PdfBookStatus>;
+  errorCode?: string;
   errorMessage?: string;
 }
 
@@ -60,8 +66,14 @@ function isSafeExternalUrl(rawUrl: string): boolean {
 
 function getSourceStatusLabel(msg: TutorMessage): string {
   const hasLocal = Boolean(msg.localSources && msg.localSources.length > 0);
+  const hasPdf = Boolean(
+    msg.pdfSearchUsed || msg.localSources?.some((s) => s.sourceKind === 'pdf-book')
+  );
   if (msg.notFoundInLocal && msg.webSearchUsed) {
-    return 'Informasi tambahan dari web; belum ditemukan di materi Study Center';
+    return 'Informasi tambahan dari web; belum ditemukan di sumber proyek';
+  }
+  if (msg.webSearchUsed && hasPdf) {
+    return 'Berdasarkan Buku Paket PDF, materi Study Center & sumber web';
   }
   if (msg.webSearchUsed && hasLocal) {
     return 'Berdasarkan materi Study Center & sumber web';
@@ -69,11 +81,14 @@ function getSourceStatusLabel(msg: TutorMessage): string {
   if (msg.webSearchUsed) {
     return 'Menggunakan pencarian Google';
   }
+  if (hasPdf && hasLocal) {
+    return 'Berdasarkan Buku Paket PDF & materi Study Center';
+  }
   if (hasLocal) {
     return 'Berdasarkan materi Study Center';
   }
   if (msg.mode === 'local' && msg.notFoundInLocal) {
-    return 'Belum ditemukan di materi Study Center';
+    return 'Belum ditemukan di sumber proyek yang tersedia';
   }
   return 'Tutor Study Center';
 }
@@ -83,7 +98,7 @@ function deduplicateLocalSources(sources: TutorLocalSource[] | undefined): Tutor
   const seen = new Set<string>();
   const out: TutorLocalSource[] = [];
   for (const s of sources) {
-    const key = `${s.subjectId}::${s.groupId}::${s.sectionTitle}`;
+    const key = `${s.subjectId}::${s.groupId}::${s.sectionTitle}::${s.pageNumber ?? ''}`;
     if (seen.has(key)) continue;
     seen.add(key);
     out.push(s);
@@ -129,7 +144,9 @@ export const TutorPage: React.FC<TutorPageProps> = ({
   const [health, setHealth] = useState<HealthState>({
     checked: false,
     aiConfigured: true,
+    aiReachable: true,
     searchSupported: true,
+    fileSearchSupported: false,
     offlineOrError: false,
   });
 
@@ -163,7 +180,12 @@ export const TutorPage: React.FC<TutorPageProps> = ({
         const data = (await res.json().catch(() => ({}))) as {
           ok?: boolean;
           aiConfigured?: boolean;
+          aiReachable?: boolean;
           searchSupported?: boolean;
+          fileSearchSupported?: boolean;
+          model?: string;
+          pdfBooks?: Record<string, PdfBookStatus>;
+          errorCode?: string;
           errorMessage?: string;
         };
         if (!res.ok || !data.ok) {
@@ -171,8 +193,11 @@ export const TutorPage: React.FC<TutorPageProps> = ({
             setHealth({
               checked: true,
               aiConfigured: false,
+              aiReachable: false,
               searchSupported: false,
+              fileSearchSupported: false,
               offlineOrError: true,
+              errorCode: data.errorCode,
               errorMessage:
                 data.errorMessage || `Pemeriksaan server AI gagal (HTTP ${res.status}).`,
             });
@@ -183,8 +208,15 @@ export const TutorPage: React.FC<TutorPageProps> = ({
           setHealth({
             checked: true,
             aiConfigured: Boolean(data.aiConfigured),
-            searchSupported: data.searchSupported !== false,
+            aiReachable: Boolean(data.aiReachable),
+            searchSupported: Boolean(data.searchSupported),
+            fileSearchSupported: Boolean(data.fileSearchSupported),
+            model: data.model,
             offlineOrError: false,
+            pdfBooks:
+              data.pdfBooks && typeof data.pdfBooks === 'object' ? data.pdfBooks : undefined,
+            errorCode: data.errorCode,
+            errorMessage: data.errorMessage,
           });
         }
       } catch {
@@ -192,10 +224,12 @@ export const TutorPage: React.FC<TutorPageProps> = ({
           setHealth({
             checked: true,
             aiConfigured: false,
+            aiReachable: false,
             searchSupported: false,
+            fileSearchSupported: false,
             offlineOrError: true,
             errorMessage:
-              'Tidak dapat menghubungi /api/ai/health. Pastikan aplikasi berjalan di Vercel atau server API aktif.',
+              'Tidak dapat menghubungi /api/ai/health. Pastikan server API aktif.',
           });
         }
       }
@@ -368,6 +402,9 @@ export const TutorPage: React.FC<TutorPageProps> = ({
         webSearchUsed: Boolean(data.webSearchUsed),
         webSearchFailed: Boolean(data.webSearchFailed),
         webSearchError: data.webSearchError,
+        pdfSearchUsed: Boolean(data.pdfSearchUsed),
+        pdfAvailableForSubject: Boolean(data.pdfAvailableForSubject),
+        pdfBookTitle: data.pdfBookTitle,
         verifiedCalculation: data.verifiedCalculation,
         feedback: null,
       };
@@ -495,7 +532,12 @@ export const TutorPage: React.FC<TutorPageProps> = ({
                   className="min-h-[38px] max-w-[210px] sm:max-w-[260px] rounded-[8px] border border-[var(--line)] bg-[var(--milk)] px-2.5 py-1 text-[13px] text-[var(--charcoal)]"
                 >
                   <option value="">
-                    Semua {selectedSubject.id === 'pai' ? 'Bab' : 'Topik'}
+                    Semua{' '}
+                    {selectedSubject.groupNoun === 'bab' || selectedSubject.id === 'pai'
+                      ? 'Bab'
+                      : selectedSubject.groupNoun === 'chapter'
+                      ? 'Chapter'
+                      : 'Topik'}
                   </option>
                   {selectedSubject.groups.map((g) => (
                     <option key={g.id} value={g.id}>
@@ -561,6 +603,54 @@ export const TutorPage: React.FC<TutorPageProps> = ({
             </div>
           </div>
         )}
+
+        {!isExamActive && (
+          <p className="text-[12px] text-[var(--muted)] leading-snug">
+            {(() => {
+              const aiStatusText = !health.checked
+                ? 'Memeriksa status AI…'
+                : health.offlineOrError || !health.aiConfigured || !health.aiReachable
+                ? 'Koneksi AI bermasalah'
+                : 'Siap digunakan';
+
+              if (!selectedSubject) {
+                return `Pilih salah satu mata pelajaran di atas agar sumber PDF dan materi tidak tercampur · Status AI: ${aiStatusText}.`;
+              }
+
+              const pdfStat = health.pdfBooks?.[selectedSubject.id];
+
+              if (pdfStat) {
+                if (pdfStat.available && pdfStat.readable && pdfStat.fileSearchReady) {
+                  return (
+                    <>
+                      Sumber <strong className="text-[var(--charcoal)]">{selectedSubject.shortName}</strong>: Buku Paket PDF ({pdfStat.title ?? selectedSubject.pdfBookTitle}, {pdfStat.pages} hal · {pdfStat.statusLabel}) & Materi Markdown · AI: <strong className="text-[var(--pandan-deep)]">{aiStatusText}</strong>.
+                    </>
+                  );
+                }
+
+                if (pdfStat.statusCode === 'pdf_missing') {
+                  return (
+                    <>
+                      Sumber <strong className="text-[var(--charcoal)]">{selectedSubject.shortName}</strong>: Materi Markdown · Buku PDF ({pdfStat.fileName ?? 'PDF'}): <strong className="text-[var(--charcoal)]">{pdfStat.statusLabel}</strong> · AI: <strong className="text-[var(--charcoal)]">{aiStatusText}</strong>.
+                    </>
+                  );
+                }
+
+                return (
+                  <>
+                    Sumber <strong className="text-[var(--charcoal)]">{selectedSubject.shortName}</strong>: Materi Markdown · Buku Paket PDF ({pdfStat.title ?? selectedSubject.pdfBookTitle}): <strong className="text-[var(--charcoal)]">{pdfStat.statusLabel}</strong> · AI: <strong className="text-[var(--charcoal)]">{aiStatusText}</strong>.
+                  </>
+                );
+              }
+
+              return (
+                <>
+                  Sumber <strong className="text-[var(--charcoal)]">{selectedSubject.shortName}</strong>: Materi Markdown khusus mapel ini · Status AI: <strong className="text-[var(--charcoal)]">{aiStatusText}</strong>.
+                </>
+              );
+            })()}
+          </p>
+        )}
       </header>
 
       {/* One-time Quota / Usage Notice for Materi + Google */}
@@ -593,7 +683,7 @@ export const TutorPage: React.FC<TutorPageProps> = ({
       )}
 
       {/* Server/Key Availability Notice */}
-      {health.checked && (!health.aiConfigured || health.offlineOrError) && (
+      {health.checked && (!health.aiConfigured || health.offlineOrError || !health.aiReachable) && (
         <div
           role="status"
           className="mt-3 rounded-[8px] border border-[var(--line)] bg-[var(--milk)] p-3.5 flex items-start gap-2.5 text-[13px] text-[var(--charcoal)] no-copy"
@@ -606,7 +696,9 @@ export const TutorPage: React.FC<TutorPageProps> = ({
             <p className="font-semibold">
               {health.offlineOrError
                 ? health.errorMessage || 'Layanan server AI Tutor tidak terjangkau saat ini.'
-                : 'AI Tutor belum diaktifkan: environment variable GEMINI_API_KEY belum tersedia di server Vercel.'}
+                : !health.aiConfigured
+                ? 'AI Tutor belum diaktifkan: environment variable GEMINI_API_KEY belum tersedia di server.'
+                : health.errorMessage || 'Koneksi AI bermasalah saat menghubungi Gemini API.'}
             </p>
             <p className="text-[12px] text-[var(--muted)]">
               Halaman materi dan latihan soal tetap dapat digunakan seperti biasa.
@@ -672,7 +764,11 @@ export const TutorPage: React.FC<TutorPageProps> = ({
                   const isUser = msg.role === 'user';
                   const prevQuestion = !isUser ? getPreviousUserQuestion(idx) : null;
                   const uniqueLocalSources = deduplicateLocalSources(msg.localSources);
-                  const primaryLocalSource = uniqueLocalSources[0];
+                  const pdfSources = uniqueLocalSources.filter((s) => s.sourceKind === 'pdf-book');
+                  const markdownSources = uniqueLocalSources.filter(
+                    (s) => s.sourceKind !== 'pdf-book'
+                  );
+                  const primaryLocalSource = markdownSources[0];
 
                   if (isUser) {
                     return (
@@ -743,15 +839,35 @@ export const TutorPage: React.FC<TutorPageProps> = ({
                       )}
 
                       {/* Compact Source Footer */}
-                      {(uniqueLocalSources.length > 0 ||
+                      {(pdfSources.length > 0 ||
+                        markdownSources.length > 0 ||
                         (msg.webSources && msg.webSources.length > 0)) && (
                         <div className="pt-1.5 space-y-1.5 text-[12px] text-[var(--muted)] no-copy">
-                          {uniqueLocalSources.length > 0 && (
+                          {pdfSources.length > 0 && (
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span className="font-semibold text-[var(--charcoal)]">
+                                Buku Paket PDF:
+                              </span>
+                              {pdfSources.map((src) => (
+                                <span
+                                  key={src.chunkId}
+                                  className="inline-flex items-center gap-1 rounded-[6px] border border-[var(--pandan)]/35 bg-[var(--right-bg)]/55 px-2 py-0.5 text-[12px] font-medium text-[var(--pandan-deep)]"
+                                >
+                                  <span>
+                                    {src.bookTitle ?? src.sectionTitle}
+                                    {src.pageNumber ? ` · Hal. ${src.pageNumber}` : ''}
+                                  </span>
+                                </span>
+                              ))}
+                            </div>
+                          )}
+
+                          {markdownSources.length > 0 && (
                             <div className="flex flex-wrap items-center gap-1.5">
                               <span className="font-semibold text-[var(--charcoal)]">
                                 Materi Study Center:
                               </span>
-                              {uniqueLocalSources.map((src) => (
+                              {markdownSources.map((src) => (
                                 <button
                                   key={src.chunkId}
                                   type="button"

@@ -7,6 +7,8 @@ interface ConfirmDialogProps {
   confirmLabel: string;
   cancelLabel?: string;
   danger?: boolean;
+  hideConfirm?: boolean;
+  confirmDisabled?: boolean;
   onConfirm: () => void;
   onCancel: () => void;
   children?: React.ReactNode;
@@ -19,6 +21,8 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
   confirmLabel,
   cancelLabel = 'Batal',
   danger = false,
+  hideConfirm = false,
+  confirmDisabled = false,
   onConfirm,
   onCancel,
   children,
@@ -60,17 +64,22 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
           >
             {cancelLabel}
           </button>
-          <button
-            type="button"
-            onClick={onConfirm}
-            className={`min-h-[44px] rounded-[8px] px-4 py-2 text-[14px] font-semibold transition-colors cursor-pointer ${
-              danger
-                ? 'bg-[var(--wrong)] text-white hover:opacity-90'
-                : 'bg-[var(--pandan)] text-[var(--btn-text)] hover:bg-[var(--pandan-deep)]'
-            }`}
-          >
-            {confirmLabel}
-          </button>
+          {!hideConfirm && (
+            <button
+              type="button"
+              disabled={confirmDisabled}
+              onClick={onConfirm}
+              className={`min-h-[44px] rounded-[8px] px-4 py-2 text-[14px] font-semibold transition-colors ${
+                confirmDisabled
+                  ? 'opacity-50 cursor-not-allowed bg-[var(--muted)] text-white'
+                  : danger
+                  ? 'bg-[var(--wrong)] text-white hover:opacity-90 cursor-pointer'
+                  : 'bg-[var(--pandan)] text-[var(--btn-text)] hover:bg-[var(--pandan-deep)] cursor-pointer'
+              }`}
+            >
+              {confirmLabel}
+            </button>
+          )}
         </div>
       </div>
     </div>

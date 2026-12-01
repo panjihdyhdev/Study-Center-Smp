@@ -69,6 +69,29 @@ const QUERY_SYNONYMS: Record<string, string[]> = {
   translasi: ['geser', 'pergeseran', 'bayangan', 'vektor'],
   waqaf: ['tajwid', 'berhenti', 'bacaan'],
   saktah: ['waqaf', 'napas'],
+  recount: ['past', 'tense', 'lampau', 'pengalaman'],
+  descriptive: ['report', 'fauna', 'specific', 'description'],
+  report: ['descriptive', 'general', 'classification', 'factual'],
+  past: ['recount', 'verb2', 'lampau', 'did'],
+  narrative: ['story', 'orientation', 'complication', 'resolution', 'fable', 'folktale'],
+  passive: ['past', 'participle', 'v3', 'voice'],
+  noun: ['phrase', 'modifiers', 'headword', 'benda'],
+  pasal: ['uud', 'undang', 'konstitusi', 'aturan'],
+  hak: ['kewajiban', 'warga', 'negara'],
+  kewajiban: ['hak', 'tanggung', 'jawab'],
+  kemerdekaan: ['berpendapat', 'ekspresi', 'pers', 'informasi'],
+  bhinneka: ['keberagaman', 'toleransi', 'tradisi', 'budaya'],
+  masyarakat: ['sosial', 'perubahan', 'kehidupan'],
+  berubah: ['perubahan', 'sosial'],
+  perubahan: ['sosial', 'evolusi', 'revolusi', 'modernisasi'],
+  evolusi: ['perubahan', 'lambat', 'sosial'],
+  revolusi: ['perubahan', 'cepat', 'sosial'],
+  modernisasi: ['teknologi', 'tradisional', 'perubahan'],
+  globalisasi: ['dunia', 'westernisasi', 'internasional'],
+  kearifan: ['lokal', 'tradisi', 'budaya'],
+  finansial: ['keuangan', 'literasi', 'uang', 'bank', 'fintech'],
+  uang: ['barter', 'giral', 'kartal', 'pembayaran'],
+  fintech: ['digital', 'qris', 'ecommerce', 'keuangan'],
 };
 
 const GREETING_PATTERNS = [
@@ -283,9 +306,9 @@ function hasTokenMatch(haystack: string, token: string): boolean {
 }
 
 /**
- * Retrieves relevant passages across ALL registered subjects.
- * Active subjectId/groupId are treated as gentle ranking boosts (never exclusion filters)
- * so cross-subject questions find the right material even if the user starts from another subject.
+ * Retrieves relevant passages from registered Study Center subjects.
+ * When `subjectId` is specified and `strictSubjectFilter` is not explicitly false,
+ * strictly restricts results to that subject so materials never leak across subjects.
  */
 export function retrieveRelevantChunks(
   chunks: readonly ContentChunk[],
@@ -294,11 +317,14 @@ export function retrieveRelevantChunks(
     subjectId?: string;
     groupId?: string;
     limit?: number;
+    strictSubjectFilter?: boolean;
   } = {}
 ): TutorLocalSource[] {
   const tokens = tokenizeQuery(query);
   const normQuery = normalizeSearchText(query);
   const limit = options.limit ?? 5;
+  const shouldIsolateSubject =
+    Boolean(options.subjectId) && options.strictSubjectFilter !== false;
 
   if (tokens.length === 0 && !options.groupId) {
     return [];
@@ -307,6 +333,10 @@ export function retrieveRelevantChunks(
   const scored: { chunk: ContentChunk; score: number }[] = [];
 
   for (const chunk of chunks) {
+    if (shouldIsolateSubject && chunk.subjectId !== options.subjectId) {
+      continue;
+    }
+
     const normTopicTitle = normalizeSearchText(
       `${chunk.groupTitle} ${chunk.sectionTitle}`
     );
@@ -502,11 +532,96 @@ export function getSuggestedQuestions(subjectId?: string, groupId?: string): str
     }
   }
 
+  if (subjectId === 'bahasa-inggris') {
+    switch (groupId) {
+      case 'chapter-1':
+        return [
+          'Apa perbedaan noun group/noun phrase dengan kata benda tunggal dan bagaimana urutannya?',
+          'Jelaskan perbedaan possessive adjective dan possessive pronoun beserta contoh kalimat.',
+        ];
+      case 'chapter-2':
+        return [
+          'Apa tujuan dan struktur teks recount (orientation, series of events, reorientation)?',
+          'Kapan memakai Simple Past Tense vs Past Continuous Tense dalam recount text?',
+        ];
+      case 'chapter-3':
+        return [
+          'Bagaimana struktur narrative text dan perbedaan direct vs indirect speech?',
+          'Bagaimana cara mengubah kalimat aktif Simple Past menjadi Passive Voice?',
+        ];
+      case 'chapter-0':
+        return [
+          'Apa bedanya ungkapan hope, wish, dan congratulation dalam Bahasa Inggris?',
+          'Bagaimana penggunaan kata hubung tujuan in order to dan so that?',
+        ];
+      default:
+        return [
+          'Apa perbedaan Past Tense dan Past Continuous dalam recount text?',
+          'Bagaimana cara membentuk Passive Voice pada narrative text?',
+          'Apa fungsi noun phrase dan adjective order dalam Bahasa Inggris?',
+        ];
+    }
+  }
+
+  if (subjectId === 'pendidikan-pancasila') {
+    switch (groupId) {
+      case 'bab-1':
+        return [
+          'Apa hubungan Pancasila sebagai dasar negara dengan UUD NRI Tahun 1945 dan Bhinneka Tunggal Ika?',
+          'Bagaimana penerapan nilai sila ke-2 dan ke-5 Pancasila dalam kehidupan di sekolah?',
+        ];
+      case 'bab-2':
+        return [
+          'Apa perbedaan hak dan kewajiban warga negara menurut UUD NRI Tahun 1945?',
+          'Sebutkan pasal-pasal penting tentang hak dan kewajiban warga negara di UUD 1945.',
+        ];
+      case 'bab-3':
+        return [
+          'Apa dasar hukum kemerdekaan berpendapat warga negara menurut Pasal 28E ayat (3) dan UU No. 9 Tahun 1998?',
+          'Apa perbedaan hak warga negara berdasarkan Pasal 28F UUD 1945 dan UU Keterbukaan Informasi Publik?',
+        ];
+      default:
+        return [
+          'Apa perbedaan hak dan kewajiban warga negara beserta contohnya di sekolah?',
+          'Bagaimana keterkaitan Pancasila, UUD 1945, NKRI, dan Bhinneka Tunggal Ika?',
+          'Apa aturan penyampaian pendapat di muka umum menurut UU No. 9 Tahun 1998?',
+        ];
+    }
+  }
+
+  if (subjectId === 'ips') {
+    switch (groupId) {
+      case 'tema-01-a':
+      case 'tema-01-b':
+      case 'tema-01-c':
+      case 'tema-01-d':
+        return [
+          'Apa perbedaan perubahan sosial evolusi dan revolusi menurut materi IPS?',
+          'Apa perbedaan modernisasi, globalisasi, dan westernisasi serta dampaknya?',
+          'Mengapa kearifan lokal penting untuk menghadapi tantangan globalisasi?',
+        ];
+      case 'tema-02-b':
+      case 'tema-02-c':
+      case 'tema-02-d':
+        return [
+          'Apa perbedaan uang kartal dan uang giral serta fungsi asli uang?',
+          'Apa perbedaan antara e-commerce dan fintech beserta contoh layanannya?',
+          'Apa 4 aspek utama dalam literasi finansial?',
+        ];
+      default:
+        return [
+          'Apa perbedaan modernisasi, globalisasi, dan westernisasi?',
+          'Bagaimana peran kearifan lokal menghadapi dampak negatif globalisasi?',
+          'Apa perbedaan uang kartal, uang giral, dan sistem pembayaran digital?',
+        ];
+    }
+  }
+
   return [
     'Jelaskan cara mencari garis pelukis ℓ pada kerucut.',
-    'Apa perbedaan luas permukaan dan volume bola pejal?',
-    'Apa kandungan Q.S. al-Hujurat ayat 13 menurut materi PAI di website?',
-    'Jelaskan tabayyun dengan contoh sederhana.',
+    'Apa perbedaan hak dan kewajiban warga negara menurut UUD NRI Tahun 1945?',
+    'Apa perbedaan modernisasi, globalisasi, dan westernisasi menurut IPS?',
+    'Apa struktur narrative text dan contoh Passive Voice dalam Bahasa Inggris?',
   ];
 }
 

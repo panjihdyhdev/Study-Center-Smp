@@ -51,6 +51,20 @@ export interface Question {
   options: Record<OptionId, string>;
   answer: OptionId;
   explanation: string;
+  sourcePages?: string;
+}
+
+export interface SupplementaryQuestion {
+  id: string;
+  subjectId: string;
+  groupId: string;
+  type: 'short_answer' | 'essay';
+  rawTopic: string;
+  text: string;
+  expectedAnswer: string;
+  gradingNotes?: string;
+  points?: number;
+  sourcePages?: string;
 }
 
 export interface SubjectScopeNote {
@@ -74,9 +88,13 @@ export interface Subject {
   scopeNotes: SubjectScopeNote[];
   references: SubjectReference[];
   selectionStrategy: 'round-robin' | 'balanced-chapter';
+  groupNoun?: 'bab' | 'topik' | 'chapter';
+  hasPdfBook?: boolean;
+  pdfBookTitle?: string;
   groups: Group[];
   sections: Section[];
   questions: Question[];
+  supplementaryQuestions?: SupplementaryQuestion[];
   allowedQuizSizes: number[];
 }
 
@@ -139,6 +157,47 @@ export interface ProgressRecord {
   completedAt: string;
 }
 
+export interface StudentProfile {
+  name: string;
+  updatedAt: string;
+}
+
+export type PdfBookStatusCode =
+  | 'ready'
+  | 'pdf_missing'
+  | 'preparing'
+  | 'indexing'
+  | 'indexed'
+  | 'pdf_read_error'
+  | 'ai_error';
+
+export interface PdfBookStatus {
+  available: boolean;
+  readable?: boolean;
+  title?: string;
+  fileName?: string;
+  fileHash?: string;
+  pages: number;
+  nonEmptyPages: number;
+  fileSearchReady: boolean;
+  storeName?: string;
+  documentState?: 'STATE_ACTIVE' | 'STATE_PENDING' | 'STATE_FAILED' | 'STATE_UNSPECIFIED' | 'NOT_UPLOADED';
+  hashMatches?: boolean;
+  activeDocumentsCount?: number;
+  pendingDocumentsCount?: number;
+  failedDocumentsCount?: number;
+  statusCode: PdfBookStatusCode;
+  statusLabel: string;
+  error?: string;
+}
+
+export interface ContentVersionInfo {
+  version: string;
+  checkedAt: string;
+  subjectsCount: number;
+  pdfBooks: Record<string, PdfBookStatus>;
+}
+
 export type LastActivity =
   | {
       type: 'material';
@@ -175,6 +234,7 @@ export interface SubjectValidationSummary {
   subjectId: string;
   subjectName: string;
   questionCount: number;
+  supplementaryCount: number;
   groupCount: number;
   sectionCount: number;
 }
@@ -188,7 +248,7 @@ export interface ValidationReport {
 
 export type TutorMode = 'hybrid' | 'local';
 
-export type ContentSourceKind = 'core-material' | 'supplementary' | 'teacher-scope';
+export type ContentSourceKind = 'core-material' | 'supplementary' | 'teacher-scope' | 'pdf-book';
 
 export interface TutorLocalSource {
   chunkId: string;
@@ -198,6 +258,8 @@ export interface TutorLocalSource {
   groupTitle: string;
   sectionTitle: string;
   sourceKind?: ContentSourceKind;
+  bookTitle?: string;
+  pageNumber?: number;
   snippet: string;
 }
 
@@ -219,6 +281,9 @@ export interface TutorMessage {
   localSources?: TutorLocalSource[];
   webSources?: TutorWebSource[];
   notFoundInLocal?: boolean;
+  pdfSearchUsed?: boolean;
+  pdfAvailableForSubject?: boolean;
+  pdfBookTitle?: string;
   webSearchAttempted?: boolean;
   webSearchUsed?: boolean;
   webSearchFailed?: boolean;
@@ -245,6 +310,9 @@ export interface TutorChatResponse {
   localSources: TutorLocalSource[];
   webSources: TutorWebSource[];
   notFoundInLocal?: boolean;
+  pdfSearchUsed?: boolean;
+  pdfAvailableForSubject?: boolean;
+  pdfBookTitle?: string;
   webSearchAttempted?: boolean;
   webSearchUsed?: boolean;
   webSearchFailed?: boolean;

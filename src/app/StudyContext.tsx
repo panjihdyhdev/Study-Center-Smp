@@ -15,6 +15,7 @@ import {
   QuizAttempt,
   QuizMode,
   QuizSession,
+  StudentProfile,
   TutorMessage,
 } from '../types/study';
 
@@ -25,6 +26,9 @@ interface BootstrapState {
   settings: AppSettings;
   lastActivity: LastActivity | null;
   tutorHistory: TutorMessage[];
+  studentProfile: StudentProfile | null;
+  contentVersion: string | null;
+  initialUpdateNotice: string | null;
   storageNotice: string | null;
   corruptedKeys: string[];
 }
@@ -38,6 +42,9 @@ function loadInitialStudyState(): BootstrapState {
       settings: DEFAULT_SETTINGS,
       lastActivity: null,
       tutorHistory: [],
+      studentProfile: null,
+      contentVersion: null,
+      initialUpdateNotice: null,
       storageNotice: 'Penyimpanan browser tidak aktif. Progres tidak tersimpan setelah tab ditutup.',
       corruptedKeys: [],
     };
@@ -48,14 +55,34 @@ function loadInitialStudyState(): BootstrapState {
   const progressRes = storageService.loadProgress();
   const settingsRes = storageService.loadSettings();
   const activityRes = storageService.loadLastActivity();
+  const profileRes = storageService.loadStudentProfile();
+  const cachedVersion = storageService.loadContentVersion();
   const tutorRes = settingsRes.data.saveTutorHistory === false
     ? { data: [] as TutorMessage[] }
     : storageService.loadTutorHistory();
 
+  let initialUpdateNotice: string | null = null;
+  try {
+    if (window.sessionStorage.getItem('study-center:just-updated-notice') === '1') {
+      window.sessionStorage.removeItem('study-center:just-updated-notice');
+      initialUpdateNotice = 'Materi sudah diperbarui.';
+    }
+  } catch {
+    // ignore sessionStorage failure
+  }
+
   const errors: string[] = [];
   const corruptedKeys: string[] = [];
 
-  for (const res of [sessionRes, historyRes, progressRes, settingsRes, activityRes, tutorRes]) {
+  for (const res of [
+    sessionRes,
+    historyRes,
+    progressRes,
+    settingsRes,
+    activityRes,
+    profileRes,
+    tutorRes,
+  ]) {
     if (res.error) errors.push(res.error);
     if (res.corrupted && res.corruptedKey) corruptedKeys.push(res.corruptedKey);
   }
@@ -88,6 +115,9 @@ function loadInitialStudyState(): BootstrapState {
     settings: settingsRes.data,
     lastActivity: activityRes.data,
     tutorHistory: tutorRes.data,
+    studentProfile: profileRes.data,
+    contentVersion: cachedVersion,
+    initialUpdateNotice,
     storageNotice: errors.length > 0 ? errors[0] : null,
     corruptedKeys,
   };
@@ -100,9 +130,17 @@ interface StudyContextValue {
   settings: AppSettings;
   lastActivity: LastActivity | null;
   tutorHistory: TutorMessage[];
+  studentProfile: StudentProfile | null;
+  contentVersion: string | null;
+  updateNotice: string | null;
+  pendingContentRefresh: boolean;
   storageNotice: string | null;
   corruptedKeys: string[];
   dismissStorageNotice: () => void;
+  dismissUpdateNotice: () => void;
+  applyPendingContentRefresh: () => void;
+  setStudentName: (rawName: string) => { ok: boolean; error?: string };
+  clearStudentName: () => void;
   clearCorruptedStorage: () => void;
   isSectionCompleted: (subjectId: string, sectionId: string) => boolean;
   getSubjectProgressCount: (subjectId: string) => number;
@@ -144,8 +182,18 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [settings, setSettings] = useState<AppSettings>(bootstrap.settings);
   const [lastActivity, setLastActivity] = useState<LastActivity | null>(bootstrap.lastActivity);
   const [tutorHistory, setTutorHistory] = useState<TutorMessage[]>(bootstrap.tutorHistory);
+  const [studentProfile, setStudentProfile] = useState<StudentProfile | null>(
+    bootstrap.studentProfile
+  );
+  const [contentVersion, setContentVersion] = useState<string | null>(bootstrap.contentVersion);
+  const [updateNotice, setUpdateNotice] = useState<string | null>(bootstrap.initialUpdateNotice);
+  const [pendingContentRefresh, setPendingContentRefresh] = useState(false);
 
   const finishingRef = useRef(false);
+  const activeSessionRef = useRef<QuizSession | null>(activeSession);
+  activeSessionRef.current = activeSession;
+  const contentVersionRef = useRef<string | null>(contentVersion);
+  contentVersionRef.current = contentVersion;
 
   // Sync theme attribute and .dark class on <html>
   useEffect(() => {
@@ -158,6 +206,105 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   }, [settings.theme]);
 
+  const triggerSafeReloadForVersion = useCallback((nextVersion: string) => {
+    try {
+      const alreadyReloadedFor = window.sessionStorage.getItem(
+        'study-center:last-reloaded-version'
+      );
+      if (alreadyReloadedFor === nextVersion) {
+        setPendingContentRefresh(false);
+        setUpdateNotice('Materi sudah diperbarui.');
+        return;
+      }
+      window.sessionStorage.setItem('study-center:last-reloaded-version', nextVersion);
+      window.sessionStorage.setItem('study-center:just-updated-notice', '1');
+      window.location.reload();
+    } catch {
+      setPendingContentRefresh(false);
+      setUpdateNotice('Materi sudah diperbarui.');
+    }
+  }, []);
+
+  const checkContentVersion = useCallback(async () => {
+    try {
+      const res = await fetch('/api/content/version', { cache: 'no-store' });
+      if (!res.ok) {
+        setUpdateNotice((prev) =>
+          prev === 'Materi sudah diperbarui.'
+            ? prev
+            : 'Gagal memeriksa pembaruan materi; data tersimpan tetap dipertahankan.'
+        );
+        return;
+      }
+      const data = (await res.json()) as { ok?: boolean; version?: string };
+      if (!data?.ok || typeof data.version !== 'string' || !data.version.trim()) {
+        setUpdateNotice((prev) =>
+          prev === 'Materi sudah diperbarui.'
+            ? prev
+            : 'Gagal memeriksa pembaruan materi; data tersimpan tetap dipertahankan.'
+        );
+        return;
+      }
+
+      const latestVersion = data.version.trim();
+      const previousVersion = contentVersionRef.current;
+
+      setUpdateNotice((prev) =>
+        prev === 'Gagal memeriksa pembaruan materi; data tersimpan tetap dipertahankan.'
+          ? null
+          : prev
+      );
+
+      if (!previousVersion) {
+        contentVersionRef.current = latestVersion;
+        setContentVersion(latestVersion);
+        storageService.saveContentVersion(latestVersion);
+        return;
+      }
+
+      if (latestVersion !== previousVersion) {
+        contentVersionRef.current = latestVersion;
+        setContentVersion(latestVersion);
+        storageService.saveContentVersion(latestVersion);
+
+        if (activeSessionRef.current) {
+          setPendingContentRefresh(true);
+          setUpdateNotice(
+            'Pembaruan materi terdeteksi. Perubahan akan diterapkan setelah simulasi atau latihan ini selesai agar jawabanmu tetap aman.'
+          );
+        } else {
+          triggerSafeReloadForVersion(latestVersion);
+        }
+      }
+    } catch {
+      // Offline or unreachable server: keep existing local data intact silently
+    }
+  }, [triggerSafeReloadForVersion]);
+
+  useEffect(() => {
+    void checkContentVersion();
+    const onVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
+        void checkContentVersion();
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    const intervalId = window.setInterval(() => {
+      void checkContentVersion();
+    }, 60_000);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      window.clearInterval(intervalId);
+    };
+  }, [checkContentVersion]);
+
+  // Apply deferred update cleanly once an active quiz session completes/ends
+  useEffect(() => {
+    if (!activeSession && pendingContentRefresh && contentVersion) {
+      triggerSafeReloadForVersion(contentVersion);
+    }
+  }, [activeSession, pendingContentRefresh, contentVersion, triggerSafeReloadForVersion]);
+
   const notifyStorageError = useCallback((err?: string) => {
     if (!err) return;
     queueMicrotask(() => setStorageNotice(err));
@@ -165,6 +312,50 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const dismissStorageNotice = useCallback(() => {
     setStorageNotice(null);
+  }, []);
+
+  const dismissUpdateNotice = useCallback(() => {
+    setUpdateNotice(null);
+  }, []);
+
+  const applyPendingContentRefresh = useCallback(() => {
+    if (activeSessionRef.current) {
+      setUpdateNotice(
+        'Selesaikan atau batalkan sesi latihan terlebih dahulu agar jawabanmu tidak hilang.'
+      );
+      return;
+    }
+    if (contentVersionRef.current) {
+      triggerSafeReloadForVersion(contentVersionRef.current);
+    } else {
+      window.location.reload();
+    }
+  }, [triggerSafeReloadForVersion]);
+
+  const setStudentName = useCallback(
+    (rawName: string): { ok: boolean; error?: string } => {
+      const cleaned = rawName.trim().replace(/\s+/g, ' ');
+      if (!cleaned) {
+        return { ok: false, error: 'Nama tidak boleh kosong.' };
+      }
+      if (cleaned.length > 50) {
+        return { ok: false, error: 'Nama maksimal 50 karakter.' };
+      }
+      const nextProfile: StudentProfile = {
+        name: cleaned,
+        updatedAt: new Date().toISOString(),
+      };
+      setStudentProfile(nextProfile);
+      const res = storageService.saveStudentProfile(nextProfile);
+      if (!res.ok) notifyStorageError(res.error);
+      return { ok: true };
+    },
+    [notifyStorageError]
+  );
+
+  const clearStudentName = useCallback(() => {
+    setStudentProfile(null);
+    storageService.clearStudentProfile();
   }, []);
 
   const clearCorruptedStorage = useCallback(() => {
@@ -457,6 +648,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setTutorHistory([]);
     setSettings(DEFAULT_SETTINGS);
     setLastActivity(null);
+    setStudentProfile(null);
     setCorruptedKeys([]);
     setStorageNotice(null);
     return { ok: true };
@@ -471,9 +663,17 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         settings,
         lastActivity,
         tutorHistory,
+        studentProfile,
+        contentVersion,
+        updateNotice,
+        pendingContentRefresh,
         storageNotice,
         corruptedKeys,
         dismissStorageNotice,
+        dismissUpdateNotice,
+        applyPendingContentRefresh,
+        setStudentName,
+        clearStudentName,
         clearCorruptedStorage,
         isSectionCompleted,
         getSubjectProgressCount,

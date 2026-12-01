@@ -11,6 +11,11 @@ interface AppShellProps {
 export const AppShell: React.FC<AppShellProps> = ({ route, children }) => {
   const {
     activeSession,
+    studentProfile,
+    updateNotice,
+    pendingContentRefresh,
+    dismissUpdateNotice,
+    applyPendingContentRefresh,
     storageNotice,
     corruptedKeys,
     dismissStorageNotice,
@@ -110,7 +115,17 @@ export const AppShell: React.FC<AppShellProps> = ({ route, children }) => {
               </button>
             </nav>
 
-            <div className="flex items-center shrink-0">
+            <div className="flex items-center gap-2.5 shrink-0">
+              {studentProfile && (
+                <button
+                  type="button"
+                  onClick={() => navigateTo({ name: 'settings' })}
+                  title="Ganti nama atau pengaturan belajar"
+                  className="hidden sm:inline-flex max-w-[140px] items-center rounded-[8px] border border-[var(--line)] bg-[var(--cream)] px-2.5 py-1 text-[12px] font-medium text-[var(--charcoal)] hover:border-[var(--pandan)] truncate cursor-pointer"
+                >
+                  <span className="truncate">{studentProfile.name}</span>
+                </button>
+              )}
               {activeSession ? (
                 <button
                   type="button"
@@ -131,6 +146,35 @@ export const AppShell: React.FC<AppShellProps> = ({ route, children }) => {
             </div>
           </div>
         </header>
+      )}
+
+      {updateNotice && (
+        <div
+          role="status"
+          className="border-b border-[var(--line)] bg-[var(--correct-bg)] px-4 py-2 text-[13px] text-[var(--correct)] no-copy"
+        >
+          <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-2.5">
+            <span>{updateNotice}</span>
+            <div className="flex items-center gap-2 shrink-0">
+              {pendingContentRefresh && !activeSession && (
+                <button
+                  type="button"
+                  onClick={applyPendingContentRefresh}
+                  className="min-h-[32px] rounded-[6px] bg-[var(--pandan)] px-2.5 py-1 text-[12px] font-semibold text-[var(--btn-text)] cursor-pointer"
+                >
+                  Segarkan Sekarang
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={dismissUpdateNotice}
+                className="min-h-[32px] rounded-[6px] border border-[var(--correct)]/30 px-2.5 py-1 text-[12px] font-medium cursor-pointer"
+              >
+                Tutup
+              </button>
+            </div>
+          </div>
+        </div>
       )}
 
       {storageNotice && (
