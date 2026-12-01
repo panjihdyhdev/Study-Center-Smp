@@ -35,7 +35,7 @@ export const NameEntryScreen: React.FC = () => {
         </div>
 
         <p className="mt-4 text-[15px] leading-relaxed text-[var(--charcoal)]">
-          Masukkan namamu untuk menyapa dan menemani belajar Matematika, PAI, Bahasa Inggris,
+          Masukkan namamu untuk berlatih soal dan membaca materi Matematika, PAI, Bahasa Inggris,
           Pendidikan Pancasila, serta IPS.
         </p>
 
@@ -45,7 +45,7 @@ export const NameEntryScreen: React.FC = () => {
               htmlFor="student-name-input"
               className="block text-[14px] font-semibold text-[var(--charcoal)]"
             >
-              Nama Panggilan atau Nama Lengkap
+              Nama panggilan atau nama lengkap
             </label>
             <input
               id="student-name-input"
@@ -72,7 +72,7 @@ export const NameEntryScreen: React.FC = () => {
             type="submit"
             className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 rounded-[10px] bg-[var(--pandan)] px-4 py-2.5 text-[15px] font-semibold text-[var(--btn-text)] hover:bg-[var(--pandan-deep)] transition-colors cursor-pointer"
           >
-            <span>Masuk ke Study Center</span>
+            <span>Masuk</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
         </form>
@@ -81,10 +81,9 @@ export const NameEntryScreen: React.FC = () => {
           <div className="flex items-start gap-2">
             <ShieldAlert className="h-4 w-4 shrink-0 text-[var(--pandan-deep)] mt-0.5" aria-hidden="true" />
             <p>
-              <strong>Catatan Jujur:</strong> Halaman ini tidak meminta email, nomor telepon,
-              kata sandi, atau pendaftaran akun. Namamu hanya disimpan secara lokal di browser
-              perangkat ini untuk sapaan dan personalisasi pengalaman belajar — bukan sistem
-              keamanan atau autentikasi akun. Kamu bisa mengganti nama kapan saja di halaman
+              <strong>Catatan:</strong> Halaman ini tidak meminta email, nomor telepon, atau kata
+              sandi. Namamu hanya disimpan secara lokal di browser perangkat ini untuk sapaan
+              belajar, bukan sistem akun atau keamanan. Kamu bisa menggantinya kapan saja di
               Beranda atau Pengaturan.
             </p>
           </div>

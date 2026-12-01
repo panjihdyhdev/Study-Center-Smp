@@ -3,6 +3,8 @@ import { ArrowLeft, ArrowRight, Clock, PlayCircle } from 'lucide-react';
 import { navigateTo } from '../app/router';
 import { useStudy } from '../app/StudyContext';
 import { ConfirmDialog } from '../components/ConfirmDialog';
+import { Notice } from '../components/Notice';
+import { NOTICES } from '../content/notices';
 import { getSubjectById, SUBJECT_REGISTRY } from '../content/registry';
 import { QuizMode } from '../types/study';
 import { formatDuration } from '../utils/formatters';
@@ -107,7 +109,7 @@ export const QuizSetupPage: React.FC<{ initialSubjectId?: string }> = ({
         </button>
 
         <h1 className="mt-1 text-[22px] sm:text-[26px] font-bold text-[var(--charcoal)]">
-          Mulai Latihan
+          Mulai latihan
         </h1>
       </div>
 
@@ -193,7 +195,7 @@ export const QuizSetupPage: React.FC<{ initialSubjectId?: string }> = ({
                   : 'border-[var(--line)] bg-[var(--cream)]/40 hover:bg-[var(--cream)]'
               }`}
             >
-              <p className="text-[15px] font-semibold text-[var(--charcoal)]">Simulasi Ujian</p>
+                <p className="text-[15px] font-semibold text-[var(--charcoal)]">Simulasi ujian</p>
               <p className="text-[12px] text-[var(--muted)]">Suasana ujian</p>
             </button>
           </div>
@@ -203,7 +205,7 @@ export const QuizSetupPage: React.FC<{ initialSubjectId?: string }> = ({
         <section className="p-4 sm:p-5 space-y-2.5" aria-labelledby="setup-count-label">
           <div className="flex items-center justify-between">
             <h2 id="setup-count-label" className="text-[14px] font-semibold text-[var(--muted)]">
-              Jumlah Soal
+              Jumlah soal
             </h2>
             <span className="text-[12px] text-[var(--muted)] tabular-nums">
               Tersedia {selectedSubject.questions.length}
@@ -314,26 +316,24 @@ export const QuizSetupPage: React.FC<{ initialSubjectId?: string }> = ({
         </div>
       )}
 
+      <Notice title={NOTICES.quizSetup.title}>{NOTICES.quizSetup.text}</Notice>
+
       <button
         type="button"
         onClick={handleStartClick}
         className="min-h-[48px] w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-[8px] bg-[var(--pandan)] px-6 py-2.5 text-[15px] font-semibold text-[var(--btn-text)] hover:bg-[var(--pandan-deep)] transition-colors cursor-pointer"
       >
         <span>
-          Mulai {mode === 'exam' ? 'Ujian' : 'Latihan'} ({questionCount} Soal)
+          Mulai {mode === 'exam' ? 'ujian' : 'latihan'} ({questionCount} soal)
         </span>
         <ArrowRight className="h-4 w-4" aria-hidden="true" />
       </button>
-
-      <p className="text-[12px] leading-relaxed text-[var(--muted)]">
-        Soal simulasi berasal dari bank soal JSON proyek sebagai latihan persiapan mandiri — bukan kisi-kisi resmi atau prediksi pasti ujian sekolah.
-      </p>
 
       <ConfirmDialog
         open={confirmReplaceOpen}
         title="Ganti sesi sebelumnya?"
         description="Sesi yang belum selesai akan diganti dengan sesi baru."
-        confirmLabel="Mulai Baru"
+        confirmLabel="Mulai baru"
         cancelLabel="Batal"
         onCancel={() => setConfirmReplaceOpen(false)}
         onConfirm={() => {

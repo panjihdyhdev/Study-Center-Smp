@@ -192,10 +192,11 @@ export interface PdfBookStatus {
 }
 
 export interface ContentVersionInfo {
+  ok?: boolean;
   version: string;
   checkedAt: string;
   subjectsCount: number;
-  pdfBooks: Record<string, PdfBookStatus>;
+  pdfBooks?: Record<string, PdfBookStatus>;
 }
 
 export type LastActivity =
@@ -260,6 +261,7 @@ export interface TutorLocalSource {
   sourceKind?: ContentSourceKind;
   bookTitle?: string;
   pageNumber?: number;
+  pageLabel?: string;
   snippet: string;
 }
 
@@ -325,6 +327,7 @@ export interface TutorChatResponse {
     | 'INVALID_INPUT'
     | 'TIMEOUT'
     | 'MODEL_ERROR'
-    | 'EXAM_RESTRICTED';
+    | 'EXAM_RESTRICTED'
+    | 'FORBIDDEN_ORIGIN';
   errorMessage?: string;
 }

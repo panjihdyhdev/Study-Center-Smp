@@ -28,7 +28,7 @@ export const HistoryPage: React.FC = () => {
       <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-1">
         <div>
           <h1 className="text-[22px] sm:text-[26px] font-bold text-[var(--charcoal)]">
-            Riwayat Latihan
+            Riwayat latihan
           </h1>
           <p className="mt-0.5 text-[14px] text-[var(--muted)] tabular-nums">
             {filteredHistory.length} sesi selesai
@@ -43,7 +43,7 @@ export const HistoryPage: React.FC = () => {
             className="min-h-[40px] inline-flex items-center gap-1.5 rounded-[8px] border border-[var(--wrong)]/35 bg-[var(--milk)] px-3.5 py-1.5 text-[13px] font-medium text-[var(--wrong)] hover:bg-[var(--wrong-bg)]/50 transition-colors cursor-pointer self-start sm:self-auto"
           >
             <Trash2 className="h-4 w-4" aria-hidden="true" />
-            <span>Hapus Semua</span>
+            <span>Hapus semua</span>
           </button>
         )}
       </header>
@@ -101,7 +101,7 @@ export const HistoryPage: React.FC = () => {
             }
             className="min-h-[44px] inline-flex items-center gap-1.5 rounded-[8px] bg-[var(--pandan)] px-4 py-2 text-[14px] font-semibold text-[var(--btn-text)] hover:bg-[var(--pandan-deep)] cursor-pointer"
           >
-            <span>Mulai Latihan</span>
+            <span>Mulai latihan</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
@@ -121,7 +121,7 @@ export const HistoryPage: React.FC = () => {
                 >
                   <p className="text-[15px] font-semibold text-[var(--charcoal)] group-hover:text-[var(--pandan-deep)]">
                     {subj?.shortName ?? attempt.subjectId} ·{' '}
-                    {attempt.mode === 'exam' ? 'Simulasi Ujian' : 'Latihan'} ({attempt.total} soal)
+                    {attempt.mode === 'exam' ? 'Simulasi ujian' : 'Latihan'} ({attempt.total} soal)
                   </p>
                   <p className="text-[13px] text-[var(--muted)] tabular-nums">
                     {formatDateTimeId(attempt.finishedAt)} · {formatDuration(attempt.durationSeconds)} · Benar{' '}
@@ -176,7 +176,7 @@ export const HistoryPage: React.FC = () => {
         open={confirmClearAllOpen}
         title="Hapus semua riwayat?"
         description={`Semua ${history.length} catatan riwayat latihan akan dihapus.`}
-        confirmLabel="Hapus Semua"
+        confirmLabel="Hapus semua"
         danger
         onCancel={() => setConfirmClearAllOpen(false)}
         onConfirm={() => {

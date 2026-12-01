@@ -3,10 +3,14 @@ import express from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
+  checkAllowedChatOrigin,
+  extractClientIp,
   getContentVersionManifest,
   getDetailedAiHealthStatus,
+  getPublicAiHealthStatus,
   handleProtectedPdfSync,
   handleTutorChat,
+  isAuthorizedHealthRequest,
   warmUpServerResources,
 } from './server/aiTutorService.ts';
 
@@ -18,20 +22,20 @@ async function startServer() {
   app.set('trust proxy', 1);
   app.use(express.json({ limit: '32kb' }));
 
-  app.get('/api/ai/health', async (_req, res) => {
+  app.get('/api/ai/health', async (req, res) => {
     res.setHeader('Cache-Control', 'no-store');
     try {
-      res.json(await getDetailedAiHealthStatus());
+      const headers = req.headers as Record<string, string | string[] | undefined>;
+      if (isAuthorizedHealthRequest(headers)) {
+        res.json(await getDetailedAiHealthStatus());
+        return;
+      }
+      res.json(getPublicAiHealthStatus());
     } catch (error) {
       console.error('[AI Tutor] Health check failed:', error);
       res.status(503).json({
         ok: false,
         aiConfigured: false,
-        aiReachable: false,
-        searchSupported: false,
-        fileSearchSupported: false,
-        errorCode: 'SERVICE_UNAVAILABLE',
-        errorMessage: 'Gagal memeriksa status layanan AI Tutor.',
       });
     }
   });
@@ -57,7 +61,7 @@ async function startServer() {
   app.get('/api/content/version', (_req, res) => {
     res.setHeader('Cache-Control', 'no-store');
     try {
-      res.json({ ok: true, ...getContentVersionManifest() });
+      res.json(getContentVersionManifest());
     } catch (error) {
       console.error('[Study Center] Content version check failed:', error);
       res.status(503).json({
@@ -69,7 +73,21 @@ async function startServer() {
   });
 
   app.post('/api/ai/chat', async (req, res) => {
-    const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
+    res.setHeader('Cache-Control', 'no-store');
+    const headers = req.headers as Record<string, string | string[] | undefined>;
+    if (!checkAllowedChatOrigin(headers)) {
+      res.status(403).json({
+        ok: false,
+        mode: 'hybrid',
+        localSources: [],
+        webSources: [],
+        errorCode: 'FORBIDDEN_ORIGIN',
+        errorMessage: 'Origin permintaan tidak diizinkan.',
+      });
+      return;
+    }
+
+    const clientIp = extractClientIp(headers, req.ip || req.socket.remoteAddress);
     const result = await handleTutorChat(req.body, clientIp);
     res.status(result.status).json(result.body);
   });

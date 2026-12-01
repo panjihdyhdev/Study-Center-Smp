@@ -22,6 +22,8 @@ import {
   formatMathToReadableUnicode,
   MarkdownRenderer,
 } from '../components/MarkdownRenderer';
+import { Notice } from '../components/Notice';
+import { NOTICES } from '../content/notices';
 import { getSubjectById, SUBJECT_REGISTRY } from '../content/registry';
 import { getSuggestedQuestions } from '../features/tutor/localRetrieval';
 import {
@@ -39,14 +41,20 @@ interface TutorPageProps {
   reviewQuestionId?: string;
 }
 
+interface MinimalPdfHealth {
+  available: boolean;
+  readable: boolean;
+}
+
 interface HealthState {
   checked: boolean;
   aiConfigured: boolean;
   aiReachable: boolean;
   searchSupported: boolean;
-  fileSearchSupported: boolean;
+  fileSearchSupported?: boolean;
   model?: string;
   offlineOrError: boolean;
+  pdf?: Record<string, MinimalPdfHealth>;
   pdfBooks?: Record<string, PdfBookStatus>;
   errorCode?: string;
   errorMessage?: string;
@@ -146,7 +154,6 @@ export const TutorPage: React.FC<TutorPageProps> = ({
     aiConfigured: true,
     aiReachable: true,
     searchSupported: true,
-    fileSearchSupported: false,
     offlineOrError: false,
   });
 
@@ -174,6 +181,7 @@ export const TutorPage: React.FC<TutorPageProps> = ({
 
   useEffect(() => {
     let cancelled = false;
+
     const checkHealth = async () => {
       try {
         const res = await fetch('/api/ai/health', { method: 'GET' });
@@ -184,6 +192,7 @@ export const TutorPage: React.FC<TutorPageProps> = ({
           searchSupported?: boolean;
           fileSearchSupported?: boolean;
           model?: string;
+          pdf?: Record<string, MinimalPdfHealth>;
           pdfBooks?: Record<string, PdfBookStatus>;
           errorCode?: string;
           errorMessage?: string;
@@ -195,7 +204,6 @@ export const TutorPage: React.FC<TutorPageProps> = ({
               aiConfigured: false,
               aiReachable: false,
               searchSupported: false,
-              fileSearchSupported: false,
               offlineOrError: true,
               errorCode: data.errorCode,
               errorMessage:
@@ -205,16 +213,21 @@ export const TutorPage: React.FC<TutorPageProps> = ({
           return;
         }
         if (!cancelled) {
+          const pdf = data.pdf && typeof data.pdf === 'object' ? data.pdf : undefined;
+          const pdfBooks =
+            data.pdfBooks && typeof data.pdfBooks === 'object' ? data.pdfBooks : undefined;
+          const configured = Boolean(data.aiConfigured);
           setHealth({
             checked: true,
-            aiConfigured: Boolean(data.aiConfigured),
-            aiReachable: Boolean(data.aiReachable),
-            searchSupported: Boolean(data.searchSupported),
-            fileSearchSupported: Boolean(data.fileSearchSupported),
+            aiConfigured: configured,
+            aiReachable: data.aiReachable !== undefined ? Boolean(data.aiReachable) : configured,
+            searchSupported:
+              data.searchSupported !== undefined ? Boolean(data.searchSupported) : configured,
+            fileSearchSupported: data.fileSearchSupported,
             model: data.model,
             offlineOrError: false,
-            pdfBooks:
-              data.pdfBooks && typeof data.pdfBooks === 'object' ? data.pdfBooks : undefined,
+            pdf,
+            pdfBooks,
             errorCode: data.errorCode,
             errorMessage: data.errorMessage,
           });
@@ -226,15 +239,13 @@ export const TutorPage: React.FC<TutorPageProps> = ({
             aiConfigured: false,
             aiReachable: false,
             searchSupported: false,
-            fileSearchSupported: false,
             offlineOrError: true,
-            errorMessage:
-              'Tidak dapat menghubungi /api/ai/health. Pastikan server API aktif.',
+            errorMessage: 'Tidak dapat menghubungi /api/ai/health. Coba lagi sebentar lagi.',
           });
         }
       }
     };
-    checkHealth();
+    void checkHealth();
     return () => {
       cancelled = true;
     };
@@ -372,8 +383,7 @@ export const TutorPage: React.FC<TutorPageProps> = ({
         // Roll back pending user bubble so "Coba lagi" never leaves duplicate bubbles
         setTutorMessages((prev) => prev.filter((m) => m.id !== userMsg.id));
         const msg =
-          data.errorMessage ||
-          `Gagal mendapatkan jawaban dari Tutor (HTTP ${response.status}). Silakan coba lagi.`;
+          data.errorMessage || `Gagal memuat jawaban (HTTP ${response.status}). Coba lagi sebentar lagi.`;
         setErrorBanner({
           message: msg,
           lastQuestion: trimmed,
@@ -477,7 +487,7 @@ export const TutorPage: React.FC<TutorPageProps> = ({
         <div className="flex items-center justify-between gap-2">
           <div className="min-w-0">
             <h1 className="text-[19px] sm:text-[21px] font-bold text-[var(--charcoal)] truncate">
-              Tutor Study Center
+              Tutor
             </h1>
             <p className="text-[12px] text-[var(--muted)] truncate">
               {selectedSubject
@@ -608,50 +618,48 @@ export const TutorPage: React.FC<TutorPageProps> = ({
           <p className="text-[12px] text-[var(--muted)] leading-snug">
             {(() => {
               const aiStatusText = !health.checked
-                ? 'Memeriksa status AI…'
+                ? 'Memeriksa server…'
                 : health.offlineOrError || !health.aiConfigured || !health.aiReachable
-                ? 'Koneksi AI bermasalah'
-                : 'Siap digunakan';
+                ? 'Belum aktif'
+                : 'Siap';
 
               if (!selectedSubject) {
-                return `Pilih salah satu mata pelajaran di atas agar sumber PDF dan materi tidak tercampur · Status AI: ${aiStatusText}.`;
+                return `Pilih mata pelajaran di atas agar buku paket dan materi tidak tercampur · Status Tutor: ${aiStatusText}.`;
               }
 
-              const pdfStat = health.pdfBooks?.[selectedSubject.id];
+              const pdfMinimal = health.pdf?.[selectedSubject.id];
+              const pdfLegacy = health.pdfBooks?.[selectedSubject.id];
+              const pdfAvail = pdfMinimal?.available ?? pdfLegacy?.available ?? Boolean(selectedSubject.hasPdfBook);
+              const pdfRead = pdfMinimal?.readable ?? pdfLegacy?.readable ?? Boolean(selectedSubject.hasPdfBook);
 
-              if (pdfStat) {
-                if (pdfStat.available && pdfStat.readable && pdfStat.fileSearchReady) {
+              if (selectedSubject.hasPdfBook || pdfAvail) {
+                if (pdfAvail && pdfRead) {
                   return (
                     <>
-                      Sumber <strong className="text-[var(--charcoal)]">{selectedSubject.shortName}</strong>: Buku Paket PDF ({pdfStat.title ?? selectedSubject.pdfBookTitle}, {pdfStat.pages} hal · {pdfStat.statusLabel}) & Materi Markdown · AI: <strong className="text-[var(--pandan-deep)]">{aiStatusText}</strong>.
+                      Sumber <strong className="text-[var(--charcoal)]">{selectedSubject.shortName}</strong>: Buku Paket PDF ({pdfLegacy?.title ?? selectedSubject.pdfBookTitle ?? 'tersedia'}) dan ringkasan materi · Tutor: <strong className="text-[var(--pandan-deep)]">{aiStatusText}</strong>.
                     </>
                   );
                 }
-
-                if (pdfStat.statusCode === 'pdf_missing') {
-                  return (
-                    <>
-                      Sumber <strong className="text-[var(--charcoal)]">{selectedSubject.shortName}</strong>: Materi Markdown · Buku PDF ({pdfStat.fileName ?? 'PDF'}): <strong className="text-[var(--charcoal)]">{pdfStat.statusLabel}</strong> · AI: <strong className="text-[var(--charcoal)]">{aiStatusText}</strong>.
-                    </>
-                  );
-                }
-
                 return (
                   <>
-                    Sumber <strong className="text-[var(--charcoal)]">{selectedSubject.shortName}</strong>: Materi Markdown · Buku Paket PDF ({pdfStat.title ?? selectedSubject.pdfBookTitle}): <strong className="text-[var(--charcoal)]">{pdfStat.statusLabel}</strong> · AI: <strong className="text-[var(--charcoal)]">{aiStatusText}</strong>.
+                    Sumber <strong className="text-[var(--charcoal)]">{selectedSubject.shortName}</strong>: ringkasan materi (PDF belum terbaca di server) · Tutor: <strong className="text-[var(--charcoal)]">{aiStatusText}</strong>.
                   </>
                 );
               }
 
               return (
                 <>
-                  Sumber <strong className="text-[var(--charcoal)]">{selectedSubject.shortName}</strong>: Materi Markdown khusus mapel ini · Status AI: <strong className="text-[var(--charcoal)]">{aiStatusText}</strong>.
+                  Sumber <strong className="text-[var(--charcoal)]">{selectedSubject.shortName}</strong>: ringkasan materi · Tutor: <strong className="text-[var(--charcoal)]">{aiStatusText}</strong>.
                 </>
               );
             })()}
           </p>
         )}
       </header>
+
+      {!isExamActive && selectedSubject && !selectedSubject.hasPdfBook && (
+        <Notice className="mt-3">{NOTICES.noPdfSubject.text}</Notice>
+      )}
 
       {/* One-time Quota / Usage Notice for Materi + Google */}
       {!isExamActive && showQuotaNoticeBanner && (
@@ -661,7 +669,7 @@ export const TutorPage: React.FC<TutorPageProps> = ({
           className="mt-3 rounded-[8px] border border-[var(--line)] bg-[var(--milk)] px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-[12px] sm:text-[13px] text-[var(--charcoal)]"
         >
           <p className="text-[var(--muted)] leading-snug">
-            Mode default <strong className="text-[var(--charcoal)]">Materi + Google</strong> mencari materi Study Center terlebih dahulu lalu memakai Google Search (menggunakan kuota API tambahan).
+            Mode <strong className="text-[var(--charcoal)]">Materi + Google</strong> memeriksa materi Study Center lebih dulu lalu memakai Google Search bila perlu.
           </p>
           <div className="flex items-center gap-2 shrink-0">
             <button
@@ -676,7 +684,7 @@ export const TutorPage: React.FC<TutorPageProps> = ({
               onClick={() => handleAcknowledgeQuotaNotice(true)}
               className="min-h-[34px] rounded-[6px] border border-[var(--line)] bg-[var(--cream)] px-2.5 py-1 text-[12px] font-medium text-[var(--charcoal)] cursor-pointer"
             >
-              Pakai Materi saja
+              Pakai materi saja
             </button>
           </div>
         </div>
@@ -695,13 +703,13 @@ export const TutorPage: React.FC<TutorPageProps> = ({
           <div className="space-y-0.5">
             <p className="font-semibold">
               {health.offlineOrError
-                ? health.errorMessage || 'Layanan server AI Tutor tidak terjangkau saat ini.'
+                ? health.errorMessage || 'Layanan server Tutor belum dapat dihubungi.'
                 : !health.aiConfigured
-                ? 'AI Tutor belum diaktifkan: environment variable GEMINI_API_KEY belum tersedia di server.'
-                : health.errorMessage || 'Koneksi AI bermasalah saat menghubungi Gemini API.'}
+                ? 'Tutor belum aktif: GEMINI_API_KEY belum diatur di server.'
+                : health.errorMessage || 'Koneksi server Tutor bermasalah.'}
             </p>
             <p className="text-[12px] text-[var(--muted)]">
-              Halaman materi dan latihan soal tetap dapat digunakan seperti biasa.
+              Halaman materi dan latihan soal tetap bisa digunakan seperti biasa.
             </p>
           </div>
         </div>
@@ -714,14 +722,14 @@ export const TutorPage: React.FC<TutorPageProps> = ({
             Simulasi ujian sedang berlangsung
           </h2>
           <p className="text-[14px] leading-relaxed text-[var(--muted)]">
-            Untuk menjaga kejujuran latihan ujian, AI Tutor dinonaktifkan sementara selama Simulasi Ujian aktif. Selesaikan ujian terlebih dahulu untuk bertanya atau melihat pembahasan.
+            Tutor dimatikan selama simulasi supaya latihanmu jujur. Selesaikan dulu, lalu pembahasannya bisa kamu tanyakan.
           </p>
           <button
             type="button"
             onClick={() => navigateTo({ name: 'quiz-session' })}
             className="min-h-[44px] inline-flex items-center justify-center rounded-[8px] bg-[var(--pandan)] px-4 py-2 text-[14px] font-semibold text-[var(--btn-text)] hover:bg-[var(--pandan-deep)] cursor-pointer"
           >
-            Kembali ke Sesi Ujian
+            Kembali ke ujian
           </button>
         </section>
       ) : (
@@ -809,9 +817,15 @@ export const TutorPage: React.FC<TutorPageProps> = ({
                       {msg.verifiedCalculation && (
                         <div className="border-l-2 border-[var(--pandan)] pl-3 py-0.5 text-[13px] text-[var(--charcoal)] select-text">
                           <span className="font-semibold text-[var(--pandan-deep)]">
-                            Hitungan terverifikasi:{' '}
+                            Hitungan dicek otomatis:{' '}
                           </span>
                           <span className="tabular-nums">{msg.verifiedCalculation}</span>
+                          {!msg.verifiedCalculation.includes('pembulatan π') && (
+                            <span className="text-[12px] text-[var(--muted)]">
+                              {' '}
+                              (bisa berbeda tipis karena pembulatan π)
+                            </span>
+                          )}
                         </div>
                       )}
 
@@ -855,7 +869,11 @@ export const TutorPage: React.FC<TutorPageProps> = ({
                                 >
                                   <span>
                                     {src.bookTitle ?? src.sectionTitle}
-                                    {src.pageNumber ? ` · Hal. ${src.pageNumber}` : ''}
+                                    {src.pageLabel
+                                      ? ` · ${src.pageLabel}`
+                                      : src.pageNumber
+                                      ? ` · Hal. PDF ${src.pageNumber}`
+                                      : ''}
                                   </span>
                                 </span>
                               ))}
@@ -1039,7 +1057,7 @@ export const TutorPage: React.FC<TutorPageProps> = ({
                       className="min-h-[36px] inline-flex items-center gap-1.5 rounded-[6px] border border-[var(--wrong)]/40 bg-[var(--milk)] px-3 py-1 text-[12px] font-semibold text-[var(--charcoal)] cursor-pointer"
                     >
                       <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Pakai Materi saja</span>
+                      <span>Pakai materi saja</span>
                     </button>
                   )}
                   {errorBanner.lastQuestion && !isLoading && (
@@ -1134,6 +1152,9 @@ export const TutorPage: React.FC<TutorPageProps> = ({
                 </span>
               </div>
             </form>
+            <p className="mt-1.5 text-[11px] leading-snug text-[var(--muted)] no-copy">
+              {NOTICES.tutor.text}
+            </p>
           </div>
         </>
       )}
@@ -1143,7 +1164,7 @@ export const TutorPage: React.FC<TutorPageProps> = ({
         open={confirmClearOpen}
         title="Mulai obrolan baru?"
         description="Percakapan saat ini akan dihapus dari browser dan tidak dapat dikembalikan."
-        confirmLabel="Ya, Hapus & Mulai Baru"
+        confirmLabel="Ya, hapus"
         danger
         onCancel={() => setConfirmClearOpen(false)}
         onConfirm={() => {

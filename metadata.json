@@ -1,6 +1,6 @@
 {
   "name": "Study Center",
-  "description": "Study Center V3: website belajar pribadi kelas 9 SMP (Matematika & PAI) dengan latihan ujian, render rumus KaTeX, dan AI Tutor hybrid Materi + Google Search.",
+  "description": "Study Center: latihan belajar kelas 9 SMP (Matematika, PAI, Bahasa Inggris, Pendidikan Pancasila, IPS) dengan ringkasan materi, latihan kuis, render rumus KaTeX, dan Tutor.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

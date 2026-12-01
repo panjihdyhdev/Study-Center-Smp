@@ -11,6 +11,8 @@ import {
 import { navigateTo } from '../app/router';
 import { useStudy } from '../app/StudyContext';
 import { MarkdownRenderer } from '../components/MarkdownRenderer';
+import { Notice } from '../components/Notice';
+import { NOTICES } from '../content/notices';
 import { getSubjectById } from '../content/registry';
 import { StructuredPaiContent } from '../types/study';
 
@@ -309,6 +311,8 @@ export const MaterialsPage: React.FC<{ subjectId: string; groupId?: string }> = 
             </h1>
           </header>
 
+          <Notice className="mb-5">{NOTICES.materials.text}</Notice>
+
           {activeSection.contentType === 'markdown' ? (
             <MarkdownRenderer
               content={activeSection.content as string}
@@ -362,10 +366,6 @@ export const MaterialsPage: React.FC<{ subjectId: string; groupId?: string }> = 
                 </button>
               </div>
             </div>
-
-            <p className="text-[12px] text-[var(--muted)]">
-              Catatan: Materi ini adalah bahan persiapan belajar dari sumber buku paket proyek, bukan kisi-kisi resmi atau prediksi pasti soal ujian sekolah.
-            </p>
 
             <div className="flex items-center justify-between gap-3 pt-1">
               {prevSection ? (

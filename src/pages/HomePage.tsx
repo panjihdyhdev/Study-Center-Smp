@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { ArrowRight, BookOpen, Edit3, MessageSquare, PlayCircle } from 'lucide-react';
 import { navigateTo } from '../app/router';
 import { useStudy } from '../app/StudyContext';
+import { Notice } from '../components/Notice';
+import { NOTICES } from '../content/notices';
 import { getSubjectById, SUBJECT_REGISTRY } from '../content/registry';
 import { formatDateTimeId } from '../utils/formatters';
 
@@ -63,7 +65,7 @@ export const HomePage: React.FC = () => {
               className="min-h-[36px] inline-flex items-center gap-1.5 rounded-[8px] border border-[var(--line)] bg-[var(--milk)] px-3 py-1 text-[13px] font-medium text-[var(--charcoal)] hover:border-[var(--pandan)] cursor-pointer"
             >
               <Edit3 className="h-3.5 w-3.5 text-[var(--pandan-deep)]" aria-hidden="true" />
-              <span>Ganti Nama</span>
+              <span>Ganti nama</span>
             </button>
           )}
         </div>
@@ -116,7 +118,7 @@ export const HomePage: React.FC = () => {
               </p>
             )}
             <p className="text-[12px] text-[var(--muted)]">
-              Identitas lokal browser untuk sapaan belajar saja — bukan akun atau sistem keamanan.
+              Identitas lokal browser untuk sapaan belajar saja, bukan akun atau sistem keamanan.
             </p>
           </form>
         )}
@@ -152,7 +154,7 @@ export const HomePage: React.FC = () => {
             <div className="min-w-0">
               <p className="text-[12px] font-medium text-[var(--muted)]">Terakhir dibaca</p>
               <p className="text-[15px] font-semibold text-[var(--charcoal)] truncate">
-                {lastMaterialSubject.shortName} — {lastActivity.label}
+                {lastMaterialSubject.shortName} · {lastActivity.label}
               </p>
             </div>
             <button
@@ -180,7 +182,7 @@ export const HomePage: React.FC = () => {
       <section aria-labelledby="subjects-heading" className="space-y-2.5">
         <div className="flex items-center justify-between">
           <h2 id="subjects-heading" className="text-[16px] font-semibold text-[var(--charcoal)]">
-            Pilih Pelajaran ({SUBJECT_REGISTRY.length} Mapel)
+            Pilih pelajaran ({SUBJECT_REGISTRY.length} mapel)
           </h2>
           <button
             type="button"
@@ -188,7 +190,7 @@ export const HomePage: React.FC = () => {
             className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--pandan-deep)] hover:underline cursor-pointer"
           >
             <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Tanya AI Tutor</span>
+            <span>Tanya Tutor</span>
           </button>
         </div>
 
@@ -242,9 +244,7 @@ export const HomePage: React.FC = () => {
           })}
         </div>
 
-        <p className="text-[12px] leading-relaxed text-[var(--muted)]">
-          Materi dan bank soal di atas adalah bahan belajar dan persiapan latihan kelas 9 SMP — bukan kisi-kisi resmi atau jaminan soal yang pasti muncul pada ujian sekolah.
-        </p>
+        <Notice title={NOTICES.home.title}>{NOTICES.home.text}</Notice>
       </section>
 
       {/* Riwayat Singkat (maks 3) */}
@@ -252,7 +252,7 @@ export const HomePage: React.FC = () => {
         <section aria-labelledby="recent-heading" className="space-y-2.5">
           <div className="flex items-center justify-between">
             <h2 id="recent-heading" className="text-[16px] font-semibold text-[var(--charcoal)]">
-              Latihan Terakhir
+              Latihan terakhir
             </h2>
             <button
               type="button"

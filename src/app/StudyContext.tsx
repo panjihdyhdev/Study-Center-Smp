@@ -194,6 +194,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   activeSessionRef.current = activeSession;
   const contentVersionRef = useRef<string | null>(contentVersion);
   contentVersionRef.current = contentVersion;
+  const lastVersionCheckAtRef = useRef<number>(0);
 
   // Sync theme attribute and .dark class on <html>
   useEffect(() => {
@@ -225,76 +226,81 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }
   }, []);
 
-  const checkContentVersion = useCallback(async () => {
-    try {
-      const res = await fetch('/api/content/version', { cache: 'no-store' });
-      if (!res.ok) {
-        setUpdateNotice((prev) =>
-          prev === 'Materi sudah diperbarui.'
-            ? prev
-            : 'Gagal memeriksa pembaruan materi; data tersimpan tetap dipertahankan.'
-        );
+  const checkContentVersion = useCallback(
+    async (force = false) => {
+      const now = Date.now();
+      if (!force && now - lastVersionCheckAtRef.current < 5 * 60 * 1000) {
         return;
       }
-      const data = (await res.json()) as { ok?: boolean; version?: string };
-      if (!data?.ok || typeof data.version !== 'string' || !data.version.trim()) {
-        setUpdateNotice((prev) =>
-          prev === 'Materi sudah diperbarui.'
-            ? prev
-            : 'Gagal memeriksa pembaruan materi; data tersimpan tetap dipertahankan.'
-        );
-        return;
-      }
+      lastVersionCheckAtRef.current = now;
 
-      const latestVersion = data.version.trim();
-      const previousVersion = contentVersionRef.current;
-
-      setUpdateNotice((prev) =>
-        prev === 'Gagal memeriksa pembaruan materi; data tersimpan tetap dipertahankan.'
-          ? null
-          : prev
-      );
-
-      if (!previousVersion) {
-        contentVersionRef.current = latestVersion;
-        setContentVersion(latestVersion);
-        storageService.saveContentVersion(latestVersion);
-        return;
-      }
-
-      if (latestVersion !== previousVersion) {
-        contentVersionRef.current = latestVersion;
-        setContentVersion(latestVersion);
-        storageService.saveContentVersion(latestVersion);
-
-        if (activeSessionRef.current) {
-          setPendingContentRefresh(true);
-          setUpdateNotice(
-            'Pembaruan materi terdeteksi. Perubahan akan diterapkan setelah simulasi atau latihan ini selesai agar jawabanmu tetap aman.'
+      try {
+        const res = await fetch('/api/content/version', { cache: 'no-store' });
+        if (!res.ok) {
+          setUpdateNotice((prev) =>
+            prev === 'Materi sudah diperbarui.'
+              ? prev
+              : 'Gagal memeriksa pembaruan materi; data tersimpan tetap dipertahankan.'
           );
-        } else {
-          triggerSafeReloadForVersion(latestVersion);
+          return;
         }
+        const data = (await res.json()) as { ok?: boolean; version?: string };
+        if (!data?.ok || typeof data.version !== 'string' || !data.version.trim()) {
+          setUpdateNotice((prev) =>
+            prev === 'Materi sudah diperbarui.'
+              ? prev
+              : 'Gagal memeriksa pembaruan materi; data tersimpan tetap dipertahankan.'
+          );
+          return;
+        }
+
+        const latestVersion = data.version.trim();
+        const previousVersion = contentVersionRef.current;
+
+        setUpdateNotice((prev) =>
+          prev === 'Gagal memeriksa pembaruan materi; data tersimpan tetap dipertahankan.'
+            ? null
+            : prev
+        );
+
+        if (!previousVersion) {
+          contentVersionRef.current = latestVersion;
+          setContentVersion(latestVersion);
+          storageService.saveContentVersion(latestVersion);
+          return;
+        }
+
+        if (latestVersion !== previousVersion) {
+          contentVersionRef.current = latestVersion;
+          setContentVersion(latestVersion);
+          storageService.saveContentVersion(latestVersion);
+
+          if (activeSessionRef.current) {
+            setPendingContentRefresh(true);
+            setUpdateNotice(
+              'Pembaruan materi terdeteksi. Perubahan akan diterapkan setelah simulasi atau latihan ini selesai agar jawabanmu tetap aman.'
+            );
+          } else {
+            triggerSafeReloadForVersion(latestVersion);
+          }
+        }
+      } catch {
+        // Offline or unreachable server: keep existing local data intact silently
       }
-    } catch {
-      // Offline or unreachable server: keep existing local data intact silently
-    }
-  }, [triggerSafeReloadForVersion]);
+    },
+    [triggerSafeReloadForVersion]
+  );
 
   useEffect(() => {
-    void checkContentVersion();
+    void checkContentVersion(true);
     const onVisibilityChange = () => {
       if (document.visibilityState === 'visible') {
-        void checkContentVersion();
+        void checkContentVersion(false);
       }
     };
     document.addEventListener('visibilitychange', onVisibilityChange);
-    const intervalId = window.setInterval(() => {
-      void checkContentVersion();
-    }, 60_000);
     return () => {
       document.removeEventListener('visibilitychange', onVisibilityChange);
-      window.clearInterval(intervalId);
     };
   }, [checkContentVersion]);
 

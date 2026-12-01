@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { Check, Trash2 } from 'lucide-react';
 import { useStudy } from '../app/StudyContext';
 import { ConfirmDialog } from '../components/ConfirmDialog';
+import { Notice } from '../components/Notice';
+import { NOTICES } from '../content/notices';
 import { ThemeMode } from '../types/study';
 
 interface ThemeOption {
@@ -88,7 +90,7 @@ export const SettingsPage: React.FC = () => {
       setNotice('Progres materi sudah dihapus.');
     } else if (confirmAction === 'tutor') {
       clearTutorHistory();
-      setNotice('Riwayat percakapan AI Tutor sudah dihapus.');
+      setNotice('Riwayat percakapan Tutor sudah dihapus.');
     } else if (confirmAction === 'all') {
       const res = resetAllData();
       setNotice(res.ok ? 'Semua data sudah dihapus.' : res.error ?? 'Gagal menghapus data.');
@@ -117,10 +119,10 @@ export const SettingsPage: React.FC = () => {
       <section aria-labelledby="name-heading" className="rounded-[10px] border border-[var(--line)] bg-[var(--milk)] p-4 sm:p-5 space-y-3">
         <div>
           <h2 id="name-heading" className="text-[15px] font-semibold text-[var(--charcoal)]">
-            Nama Pengguna
+            Nama pengguna
           </h2>
           <p className="mt-0.5 text-[12px] text-[var(--muted)] leading-relaxed">
-            Hanya identitas lokal di browser perangkat ini untuk menyapa kamu saat belajar — bukan sistem login, password, atau keamanan akun.
+            Hanya identitas lokal di browser perangkat ini untuk sapaan belajar, bukan sistem login atau keamanan akun.
           </p>
         </div>
 
@@ -144,7 +146,7 @@ export const SettingsPage: React.FC = () => {
             type="submit"
             className="min-h-[42px] rounded-[8px] bg-[var(--pandan)] px-4 py-1.5 text-[13px] font-semibold text-[var(--btn-text)] hover:bg-[var(--pandan-deep)] cursor-pointer shrink-0"
           >
-            Simpan Nama
+            Simpan nama
           </button>
         </form>
         {nameError && (
@@ -157,7 +159,7 @@ export const SettingsPage: React.FC = () => {
       {/* 3 Tema Warna */}
       <section aria-labelledby="theme-heading" className="rounded-[10px] border border-[var(--line)] bg-[var(--milk)] p-4 sm:p-5 space-y-3">
         <h2 id="theme-heading" className="text-[15px] font-semibold text-[var(--charcoal)]">
-          Tema Warna
+          Tema warna
         </h2>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -264,9 +266,9 @@ export const SettingsPage: React.FC = () => {
 
         <div className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <p className="text-[15px] font-medium text-[var(--charcoal)]">Simpan riwayat AI Tutor</p>
+            <p className="text-[15px] font-medium text-[var(--charcoal)]">Simpan riwayat Tutor</p>
             <p className="text-[12px] text-[var(--muted)]">
-              Disimpan lokal di browser ini saja, tidak dikirim ke database luar.
+              Disimpan lokal di browser ini saja, tidak dikirim ke server.
             </p>
           </div>
           <div className="inline-flex rounded-[8px] border border-[var(--line)] bg-[var(--cream)] p-0.5 self-start">
@@ -293,7 +295,7 @@ export const SettingsPage: React.FC = () => {
                   : 'text-[var(--charcoal)]'
               }`}
             >
-              Jangan Simpan
+              Jangan simpan
             </button>
           </div>
         </div>
@@ -303,7 +305,7 @@ export const SettingsPage: React.FC = () => {
       <section aria-labelledby="delete-heading" className="rounded-[10px] border border-[var(--line)] bg-[var(--milk)] divide-y divide-[var(--line)]">
         <div className="p-4 sm:p-5">
           <h2 id="delete-heading" className="text-[15px] font-semibold text-[var(--charcoal)]">
-            Hapus Data
+            Hapus data
           </h2>
           <p className="mt-0.5 text-[13px] text-[var(--muted)]">
             Data tersimpan di browser perangkat ini dan akan hilang jika data situs dibersihkan.
@@ -321,7 +323,7 @@ export const SettingsPage: React.FC = () => {
                 : 'border-[var(--line)] bg-[var(--cream)] text-[var(--charcoal)] hover:bg-[var(--khaki)]/45 cursor-pointer'
             }`}
           >
-            <span>Hapus Riwayat ({history.length})</span>
+            <span>Hapus riwayat ({history.length})</span>
           </button>
 
           <button
@@ -334,7 +336,7 @@ export const SettingsPage: React.FC = () => {
                 : 'border-[var(--line)] bg-[var(--cream)] text-[var(--charcoal)] hover:bg-[var(--khaki)]/45 cursor-pointer'
             }`}
           >
-            <span>Hapus Progres Materi ({progress.length})</span>
+            <span>Hapus progres ({progress.length})</span>
           </button>
 
           <button
@@ -347,7 +349,7 @@ export const SettingsPage: React.FC = () => {
                 : 'border-[var(--line)] bg-[var(--cream)] text-[var(--charcoal)] hover:bg-[var(--khaki)]/45 cursor-pointer'
             }`}
           >
-            <span>Hapus Riwayat Tutor ({tutorHistory.length})</span>
+            <span>Hapus riwayat Tutor ({tutorHistory.length})</span>
           </button>
 
           {corruptedKeys.length > 0 && (
@@ -359,7 +361,7 @@ export const SettingsPage: React.FC = () => {
               }}
               className="min-h-[42px] inline-flex items-center gap-1.5 rounded-[8px] border border-[var(--wrong)]/40 bg-[var(--wrong-bg)]/50 px-3.5 py-2 text-[13px] font-medium text-[var(--wrong)] cursor-pointer"
             >
-              <span>Bersihkan Data Rusak ({corruptedKeys.length})</span>
+              <span>Bersihkan data rusak ({corruptedKeys.length})</span>
             </button>
           )}
 
@@ -369,9 +371,16 @@ export const SettingsPage: React.FC = () => {
             className="min-h-[42px] inline-flex items-center gap-1.5 rounded-[8px] border border-[var(--wrong)]/40 bg-[var(--milk)] px-3.5 py-2 text-[13px] font-medium text-[var(--wrong)] hover:bg-[var(--wrong-bg)]/50 transition-colors cursor-pointer"
           >
             <Trash2 className="h-4 w-4" aria-hidden="true" />
-            <span>Reset Semua Data</span>
+            <span>Reset semua data</span>
           </button>
         </div>
+      </section>
+
+      <section aria-labelledby="about-heading" className="space-y-2">
+        <h2 id="about-heading" className="text-[15px] font-semibold text-[var(--charcoal)]">
+          Tentang
+        </h2>
+        <Notice title={NOTICES.about.title}>{NOTICES.about.text}</Notice>
       </section>
 
       <ConfirmDialog
@@ -382,7 +391,7 @@ export const SettingsPage: React.FC = () => {
             : confirmAction === 'progress'
             ? 'Hapus progres materi?'
             : confirmAction === 'tutor'
-            ? 'Hapus riwayat AI Tutor?'
+            ? 'Hapus riwayat Tutor?'
             : 'Reset semua data?'
         }
         description={
@@ -391,10 +400,10 @@ export const SettingsPage: React.FC = () => {
             : confirmAction === 'progress'
             ? 'Semua tanda materi selesai akan dihapus.'
             : confirmAction === 'tutor'
-            ? 'Semua percakapan AI Tutor yang tersimpan di browser ini akan dihapus.'
-            : 'Riwayat, progres materi, riwayat AI Tutor, sesi aktif, dan pengaturan akan dikembalikan ke awal.'
+            ? 'Semua percakapan Tutor yang tersimpan di browser ini akan dihapus.'
+            : 'Riwayat, progres materi, riwayat Tutor, sesi aktif, dan pengaturan akan dikembalikan ke awal.'
         }
-        confirmLabel="Ya, Hapus"
+        confirmLabel="Ya, hapus"
         danger
         onCancel={() => setConfirmAction(null)}
         onConfirm={handleConfirmDelete}

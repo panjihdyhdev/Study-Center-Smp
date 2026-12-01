@@ -140,7 +140,7 @@ export const AppShell: React.FC<AppShellProps> = ({ route, children }) => {
                   onClick={() => navigateTo({ name: 'quiz-setup' })}
                   className="min-h-[38px] rounded-[8px] bg-[var(--pandan)] px-3.5 py-1.5 text-[14px] font-semibold text-[var(--btn-text)] hover:bg-[var(--pandan-deep)] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
-                  Mulai Latihan
+                  Mulai latihan
                 </button>
               )}
             </div>
@@ -162,7 +162,7 @@ export const AppShell: React.FC<AppShellProps> = ({ route, children }) => {
                   onClick={applyPendingContentRefresh}
                   className="min-h-[32px] rounded-[6px] bg-[var(--pandan)] px-2.5 py-1 text-[12px] font-semibold text-[var(--btn-text)] cursor-pointer"
                 >
-                  Segarkan Sekarang
+                  Segarkan sekarang
                 </button>
               )}
               <button
@@ -191,7 +191,7 @@ export const AppShell: React.FC<AppShellProps> = ({ route, children }) => {
                   onClick={clearCorruptedStorage}
                   className="min-h-[32px] rounded-[6px] bg-[var(--wrong)] px-2.5 py-1 text-[12px] font-semibold text-white cursor-pointer"
                 >
-                  Bersihkan Data Rusak
+                  Bersihkan data rusak
                 </button>
               )}
               <button

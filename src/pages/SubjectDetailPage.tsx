@@ -11,6 +11,8 @@ import {
 } from 'lucide-react';
 import { navigateTo } from '../app/router';
 import { useStudy } from '../app/StudyContext';
+import { Notice } from '../components/Notice';
+import { NOTICES } from '../content/notices';
 import { getSubjectById } from '../content/registry';
 
 function getGroupNoun(noun?: 'bab' | 'topik' | 'chapter', subjectId?: string): {
@@ -81,7 +83,7 @@ export const SubjectDetailPage: React.FC<{ subjectId: string }> = ({ subjectId }
         >
           <span className="inline-flex items-center gap-2.5 text-[14px] font-semibold text-[var(--charcoal)]">
             <BookOpen className="h-5 w-5 text-[var(--pandan-deep)]" aria-hidden="true" />
-            <span>Materi Pembelajaran</span>
+            <span>Buka materi</span>
           </span>
           <ArrowRight className="h-4 w-4 text-[var(--muted)]" aria-hidden="true" />
         </button>
@@ -100,7 +102,7 @@ export const SubjectDetailPage: React.FC<{ subjectId: string }> = ({ subjectId }
           >
             <span className="inline-flex items-center gap-2.5 text-[14px] font-semibold text-[var(--charcoal)]">
               <Layers className="h-5 w-5 text-[var(--pandan-deep)]" aria-hidden="true" />
-              <span>Ringkasan Materi</span>
+              <span>Ringkasan materi</span>
             </span>
             <ArrowRight className="h-4 w-4 text-[var(--muted)]" aria-hidden="true" />
           </button>
@@ -111,7 +113,7 @@ export const SubjectDetailPage: React.FC<{ subjectId: string }> = ({ subjectId }
           onClick={() => navigateTo({ name: 'quiz-setup', subjectId: subject.id })}
           className="min-h-[52px] flex items-center justify-between rounded-[10px] bg-[var(--pandan)] px-4 py-3 text-left text-[var(--btn-text)] hover:bg-[var(--pandan-deep)] transition-colors cursor-pointer"
         >
-          <span className="text-[14px] font-semibold">Simulasi Ujian & Latihan</span>
+          <span className="text-[14px] font-semibold">Latihan & simulasi</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </button>
 
@@ -122,7 +124,7 @@ export const SubjectDetailPage: React.FC<{ subjectId: string }> = ({ subjectId }
         >
           <span className="inline-flex items-center gap-2.5 text-[14px] font-semibold text-[var(--charcoal)]">
             <Clock className="h-5 w-5 text-[var(--pandan-deep)]" aria-hidden="true" />
-            <span>Riwayat Hasil ({subjectHistoryCount})</span>
+            <span>Riwayat hasil ({subjectHistoryCount})</span>
           </span>
           <ArrowRight className="h-4 w-4 text-[var(--muted)]" aria-hidden="true" />
         </button>
@@ -134,29 +136,31 @@ export const SubjectDetailPage: React.FC<{ subjectId: string }> = ({ subjectId }
         >
           <span className="inline-flex items-center gap-2.5 text-[14px] font-semibold text-[var(--charcoal)]">
             <MessageSquare className="h-5 w-5 text-[var(--pandan-deep)]" aria-hidden="true" />
-            <span>AI Tutor {subject.shortName}</span>
+            <span>Tutor {subject.shortName}</span>
           </span>
           <ArrowRight className="h-4 w-4 text-[var(--muted)]" aria-hidden="true" />
         </button>
       </div>
 
+      {!subject.hasPdfBook && <Notice>{NOTICES.noPdfSubject.text}</Notice>}
+
       {/* Catatan cakupan singkat */}
       <section className="rounded-[10px] border border-[var(--line)] bg-[var(--sky)]/35 p-4 text-[13px] leading-relaxed text-[var(--charcoal)] space-y-1.5">
-        <p className="font-semibold text-[var(--sky-deep)]">Catatan Sumber & Cakupan</p>
+        <p className="font-semibold text-[var(--sky-deep)]">Catatan sumber dan cakupan</p>
         {subject.scopeNotes.map((note, idx) => (
           <p key={idx}>
             <strong>{note.label}:</strong> {note.text}
           </p>
         ))}
         <p className="text-[var(--muted)] pt-0.5">
-          Bahan ini disiapkan untuk latihan dan penguasaan konsep — bukan kisi-kisi resmi atau jaminan soal ujian sekolah.
+          Bahan ini disiapkan untuk latihan dan pemahaman konsep, bukan kisi-kisi resmi atau jaminan soal ujian sekolah.
         </p>
       </section>
 
       {/* Daftar topik/bab */}
       <section aria-labelledby="topics-list-heading" className="space-y-2.5">
         <h2 id="topics-list-heading" className="text-[16px] font-semibold text-[var(--charcoal)]">
-          Daftar {noun.title}
+          Daftar {noun.title.toLowerCase()}
         </h2>
         <div className="rounded-[10px] border border-[var(--line)] bg-[var(--milk)] divide-y divide-[var(--line)]">
           {subject.sections.map((sec) => {

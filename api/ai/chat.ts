@@ -1,4 +1,8 @@
-import { handleTutorChat } from '../../server/aiTutorService.ts';
+import {
+  checkAllowedChatOrigin,
+  extractClientIp,
+  handleTutorChat,
+} from '../../server/aiTutorService.ts';
 
 interface VercelReq {
   method?: string;
@@ -22,6 +26,18 @@ export default async function handler(req: VercelReq, res: VercelRes) {
     return;
   }
 
+  if (!checkAllowedChatOrigin(req.headers)) {
+    res.status(403).json({
+      ok: false,
+      mode: 'hybrid',
+      localSources: [],
+      webSources: [],
+      errorCode: 'FORBIDDEN_ORIGIN',
+      errorMessage: 'Origin permintaan tidak diizinkan.',
+    });
+    return;
+  }
+
   let parsedBody: unknown = req.body;
   if (typeof parsedBody === 'string') {
     try {
@@ -31,11 +47,7 @@ export default async function handler(req: VercelReq, res: VercelRes) {
     }
   }
 
-  const forwarded = req.headers?.['x-forwarded-for'];
-  const clientIp =
-    (typeof forwarded === 'string' ? forwarded.split(',')[0].trim() : undefined) ||
-    req.socket?.remoteAddress ||
-    'unknown';
+  const clientIp = extractClientIp(req.headers, req.socket?.remoteAddress);
 
   try {
     const result = await handleTutorChat(parsedBody, clientIp);
@@ -50,7 +62,7 @@ export default async function handler(req: VercelReq, res: VercelRes) {
       webSources: [],
       errorCode: 'SERVICE_UNAVAILABLE',
       errorMessage:
-        'Layanan AI Tutor belum siap. Periksa konfigurasi deployment Vercel dan kelengkapan file materi server, lalu coba lagi.',
+        'Layanan AI Tutor belum siap. Coba beberapa saat lagi.',
     });
   }
 }

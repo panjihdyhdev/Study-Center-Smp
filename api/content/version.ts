@@ -20,7 +20,7 @@ export default function handler(req: VercelReq, res: VercelRes) {
   }
 
   try {
-    res.status(200).json({ ok: true, ...getContentVersionManifest() });
+    res.status(200).json(getContentVersionManifest());
   } catch (error) {
     console.error('[Study Center] Content version check failed:', error);
     res.status(503).json({

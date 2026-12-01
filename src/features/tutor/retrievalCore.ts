@@ -630,7 +630,8 @@ export function verifyMathCalculation(query: string): string | undefined {
   const norm = normalizeSearchText(query);
 
   // 1. Translation: titik (x, y) oleh/vektor (a, b)
-  const transMatch = query.match(
+  const cleanQueryForTrans = query.replace(/\u2212/g, '-');
+  const transMatch = cleanQueryForTrans.match(
     /\(\s*(-?\d+(?:[.,]\d+)?)\s*,\s*(-?\d+(?:[.,]\d+)?)\s*\).*?(?:oleh|vektor|translasi|dengan|geser).*?\(\s*(-?\d+(?:[.,]\d+)?)\s*,\s*(-?\d+(?:[.,]\d+)?)\s*\)/i
   );
   if (transMatch) {
@@ -639,7 +640,8 @@ export function verifyMathCalculation(query: string): string | undefined {
     const a = Number(transMatch[3].replace(',', '.'));
     const b = Number(transMatch[4].replace(',', '.'));
     if ([x, y, a, b].every(Number.isFinite)) {
-      return `Hasil hitung translasi terverifikasi: (${x} + ${a}, ${y} + ${b}) = (${x + a}, ${y + b}).`;
+      const fmtShift = (v: number) => (v < 0 ? `(−${Math.abs(v)})` : `${v}`);
+      return `Hasil hitung translasi dicek otomatis: (${x} + ${fmtShift(a)}, ${y} + ${fmtShift(b)}) = (${x + a}, ${y + b}).`;
     }
   }
 
@@ -652,36 +654,62 @@ export function verifyMathCalculation(query: string): string | undefined {
 
   const rOuterDirect =
     numFrom(/\bR\s*(?:=|adalah|sebesar|luar)?\s*(\d+(?:[.,]\d+)?)/) ??
-    numFrom(/jari-?jari\s+luar\s*(?:=|adalah|sebesar)?\s*(\d+(?:[.,]\d+)?)/i);
+    numFrom(/jari-?jari\s+luar\s*(?:=|adalah|sebesar|:)?\s*(\d+(?:[.,]\d+)?)/i);
   const rDirect =
     numFrom(/\br\s*(?:=|adalah|sebesar|dalam)?\s*(\d+(?:[.,]\d+)?)/) ??
-    numFrom(/jari-?jari\s+(?:dalam\s*)?(?:=|adalah|sebesar)?\s*(\d+(?:[.,]\d+)?)/i);
-  const dDirect = numFrom(/\b(?:d|diameter)\s*(?:=|adalah|sebesar)?\s*(\d+(?:[.,]\d+)?)/i);
+    numFrom(
+      /jari-?jari(?!\s+luar)(?:\s+(?:alas(?:nya)?|dalam|bola|tabung|kerucut|lingkaran))?(?:nya)?\s*(?:=|adalah|sebesar|:)?\s*(\d+(?:[.,]\d+)?)/i
+    );
+  const dDirect = numFrom(
+    /\b(?:d|diameter)(?:\s+(?:alas(?:nya)?|bola|tabung|kerucut|lingkaran))?(?:nya)?\s*(?:=|adalah|sebesar|:)?\s*(\d+(?:[.,]\d+)?)/i
+  );
   const r = rDirect ?? (dDirect !== null ? dDirect / 2 : null);
-  const t = numFrom(/\b(?:t|tinggi)\s*(?:=|adalah|sebesar)?\s*(\d+(?:[.,]\d+)?)/i);
-  const s = numFrom(/\b(?:s|rusuk|sisi)\s*(?:=|adalah|sebesar)?\s*(\d+(?:[.,]\d+)?)/i);
+  const t = numFrom(
+    /\b(?:t|tinggi(?:\s+(?:tabung|kerucut|prisma|limas|alas))?(?:nya)?)\s*(?:=|adalah|sebesar|:)?\s*(\d+(?:[.,]\d+)?)/i
+  );
+  const ellDirect = numFrom(
+    /(?:garis\s+pelukis(?:\s*\(?[ℓl]\)?)?|ℓ)\s*(?:=|adalah|sebesar|:)?\s*(\d+(?:[.,]\d+)?)/i
+  );
+  const s = numFrom(/\b(?:s|rusuk|sisi)\s*(?:=|adalah|sebesar|:)?\s*(\d+(?:[.,]\d+)?)/i);
 
-  const piVal =
-    query.includes('3,14') || query.includes('3.14')
-      ? 3.14
-      : r !== null && r % 7 === 0
-      ? 22 / 7
-      : 3.14;
+  const diameterForPi = dDirect !== null ? dDirect : r !== null ? r * 2 : null;
+  const diameterTimes1000 =
+    diameterForPi !== null ? Math.round(diameterForPi * 1000) : null;
+  const isDiameterMultipleOf7 =
+    diameterTimes1000 !== null &&
+    diameterTimes1000 > 0 &&
+    diameterTimes1000 % 7000 === 0;
+
+  const piVal = query.includes('22/7')
+    ? 22 / 7
+    : query.includes('3,14') || query.includes('3.14')
+    ? 3.14
+    : isDiameterMultipleOf7
+    ? 22 / 7
+    : 3.14;
   const piLabel = piVal === 22 / 7 ? '22/7' : '3,14';
+  const piNote = 'bisa berbeda tipis karena pembulatan π';
 
   // 2. Cube
   if (norm.includes('kubus') && s !== null) {
     const vol = Math.pow(s, 3);
     const area = 6 * s * s;
-    return `Hasil hitung kubus terverifikasi (s = ${s}): Volume = s³ = ${vol}; Luas permukaan = 6s² = ${area}.`;
+    return `Hasil hitung kubus dicek otomatis (s = ${s}): Volume = s³ = ${vol}; Luas permukaan = 6s² = ${area}.`;
   }
 
-  // 3. Cone slant height ℓ = sqrt(r² + t²)
-  if (norm.includes('kerucut') && r !== null && t !== null) {
-    const ell = Math.sqrt(r * r + t * t);
-    const vol = (1 / 3) * piVal * r * r * t;
-    const area = piVal * r * (r + ell);
-    return `Hasil hitung kerucut terverifikasi (r = ${r}, t = ${t}, π ≈ ${piLabel}): ℓ = √(${r}² + ${t}²) = ${Number(ell.toFixed(4))}; Volume = ⅓πr²t ≈ ${Number(vol.toFixed(2))}; Luas tertutup = πr(r + ℓ) ≈ ${Number(area.toFixed(2))}.`;
+  // 3. Cone slant height ℓ = sqrt(r² + t²) or t = sqrt(ℓ² − r²)
+  if (norm.includes('kerucut') && r !== null) {
+    let coneT = t;
+    let coneEll = coneT !== null ? Math.sqrt(r * r + coneT * coneT) : null;
+    if (coneT === null && ellDirect !== null && ellDirect > r) {
+      coneEll = ellDirect;
+      coneT = Math.sqrt(ellDirect * ellDirect - r * r);
+    }
+    if (coneT !== null && coneEll !== null) {
+      const vol = (1 / 3) * piVal * r * r * coneT;
+      const area = piVal * r * (r + coneEll);
+      return `Hasil hitung kerucut dicek otomatis (r = ${r}, t = ${Number(coneT.toFixed(4))}, ℓ = ${Number(coneEll.toFixed(4))}, π ≈ ${piLabel}, ${piNote}): Volume = ⅓πr²t ≈ ${Number(vol.toFixed(2))}; Luas tertutup = πr(r + ℓ) ≈ ${Number(area.toFixed(2))}.`;
+    }
   }
 
   // 4. Cylinder
@@ -689,7 +717,7 @@ export function verifyMathCalculation(query: string): string | undefined {
     const vol = piVal * r * r * t;
     const lateral = 2 * piVal * r * t;
     const totalArea = 2 * piVal * r * (r + t);
-    return `Hasil hitung tabung terverifikasi (r = ${r}, t = ${t}, π ≈ ${piLabel}): Volume = πr²t ≈ ${Number(vol.toFixed(2))}; Luas selimut = 2πrt ≈ ${Number(lateral.toFixed(2))}; Luas tertutup = 2πr(r + t) ≈ ${Number(totalArea.toFixed(2))}.`;
+    return `Hasil hitung tabung dicek otomatis (r = ${r}, t = ${t}, π ≈ ${piLabel}, ${piNote}): Volume = πr²t ≈ ${Number(vol.toFixed(2))}; Luas selimut = 2πrt ≈ ${Number(lateral.toFixed(2))}; Luas tertutup = 2πr(r + t) ≈ ${Number(totalArea.toFixed(2))}.`;
   }
 
   // 5. Sphere models (solid, hollow shell, hemisphere)
@@ -698,18 +726,18 @@ export function verifyMathCalculation(query: string): string | undefined {
       const volShell = (4 / 3) * piVal * (Math.pow(rOuterDirect, 3) - Math.pow(r, 3));
       const outerArea = 4 * piVal * rOuterDirect * rOuterDirect;
       const bothArea = 4 * piVal * (rOuterDirect * rOuterDirect + r * r);
-      return `Hasil hitung bola berongga terverifikasi (R = ${rOuterDirect}, r = ${r}, π ≈ ${piLabel}): Volume kulit = (4/3)π(R³ − r³) ≈ ${Number(volShell.toFixed(2))}; Luas luar = 4πR² ≈ ${Number(outerArea.toFixed(2))}; Luas kedua sisi = 4π(R² + r²) ≈ ${Number(bothArea.toFixed(2))}.`;
+      return `Hasil hitung bola berongga dicek otomatis (R = ${rOuterDirect}, r = ${r}, π ≈ ${piLabel}, ${piNote}): Volume kulit = (4/3)π(R³ − r³) ≈ ${Number(volShell.toFixed(2))}; Luas luar = 4πR² ≈ ${Number(outerArea.toFixed(2))}; Luas kedua sisi = 4π(R² + r²) ≈ ${Number(bothArea.toFixed(2))}.`;
     }
     if (norm.includes('setengah') && r !== null) {
       const vol = (2 / 3) * piVal * Math.pow(r, 3);
       const curved = 2 * piVal * r * r;
       const closed = 3 * piVal * r * r;
-      return `Hasil hitung setengah bola terverifikasi (r = ${r}, π ≈ ${piLabel}): Volume = ⅔πr³ ≈ ${Number(vol.toFixed(2))}; Luas lengkung = 2πr² ≈ ${Number(curved.toFixed(2))}; Luas tertutup = 3πr² ≈ ${Number(closed.toFixed(2))}.`;
+      return `Hasil hitung setengah bola dicek otomatis (r = ${r}, π ≈ ${piLabel}, ${piNote}): Volume = ⅔πr³ ≈ ${Number(vol.toFixed(2))}; Luas lengkung = 2πr² ≈ ${Number(curved.toFixed(2))}; Luas tertutup = 3πr² ≈ ${Number(closed.toFixed(2))}.`;
     }
     if (!norm.includes('berongga') && r !== null) {
       const vol = (4 / 3) * piVal * Math.pow(r, 3);
       const area = 4 * piVal * r * r;
-      return `Hasil hitung bola utuh terverifikasi (r = ${r}, π ≈ ${piLabel}): Luas permukaan = 4πr² ≈ ${Number(area.toFixed(2))}; Volume = (4/3)πr³ ≈ ${Number(vol.toFixed(2))}.`;
+      return `Hasil hitung bola utuh dicek otomatis (r = ${r}, π ≈ ${piLabel}, ${piNote}): Luas permukaan = 4πr² ≈ ${Number(area.toFixed(2))}; Volume = (4/3)πr³ ≈ ${Number(vol.toFixed(2))}.`;
     }
   }
 

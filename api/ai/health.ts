@@ -1,7 +1,12 @@
-import { getDetailedAiHealthStatus } from '../../server/aiTutorService.ts';
+import {
+  getDetailedAiHealthStatus,
+  getPublicAiHealthStatus,
+  isAuthorizedHealthRequest,
+} from '../../server/aiTutorService.ts';
 
 interface VercelReq {
   method?: string;
+  headers?: Record<string, string | string[] | undefined>;
 }
 
 interface VercelRes {
@@ -20,18 +25,16 @@ export default async function handler(req: VercelReq, res: VercelRes) {
   }
 
   try {
-    res.status(200).json(await getDetailedAiHealthStatus());
+    if (isAuthorizedHealthRequest(req.headers)) {
+      res.status(200).json(await getDetailedAiHealthStatus());
+      return;
+    }
+    res.status(200).json(getPublicAiHealthStatus());
   } catch (error) {
     console.error('[AI Tutor] Health check failed:', error);
     res.status(503).json({
       ok: false,
       aiConfigured: false,
-      aiReachable: false,
-      searchSupported: false,
-      fileSearchSupported: false,
-      errorCode: 'SERVICE_UNAVAILABLE',
-      errorMessage:
-        'Backend AI Tutor tidak dapat memuat file materi. Periksa konfigurasi includeFiles pada deployment Vercel.',
     });
   }
 }

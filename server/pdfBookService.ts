@@ -21,6 +21,7 @@ export interface PdfBookSpec {
   storeDisplayName: string;
   documentDisplayName: string;
   expectedKeywords: string[];
+  printedPageOffset?: number;
 }
 
 export interface PdfPageRecord {
@@ -90,8 +91,10 @@ export const PDF_BOOK_SPECS: Record<string, PdfBookSpec> = {
   'bahasa-inggris': {
     subjectId: 'bahasa-inggris',
     subjectName: 'Bahasa Inggris',
-    defaultTitle: 'English for Nusantara untuk SMP/MTs Kelas IX (Kemendikbudristek)',
+    defaultTitle: 'English for Nusantara untuk SMP/MTs Kelas IX (Kemendikbudristek, 2022)',
     candidatePaths: [
+      'Materi_Mapel/Inggris_BS_KLS_IX_compressed.pdf',
+      'Inggris_BS_KLS_IX_compressed.pdf',
       'Materi_Mapel/Inggris_BS_KLS_IX.pdf',
       'Inggris_BS_KLS_IX.pdf',
       'Materi_Mapel/Inggris-BS-KLS-IX.pdf',
@@ -99,16 +102,28 @@ export const PDF_BOOK_SPECS: Record<string, PdfBookSpec> = {
       'Materi_Mapel/Bahasa-Inggris-BS-KLS-IX.pdf',
     ],
     storeDisplayName: 'study-center-eng-bs-ix-v1',
-    documentDisplayName: 'Inggris_BS_KLS_IX.pdf',
+    documentDisplayName: 'Inggris_BS_KLS_IX_compressed.pdf',
     expectedKeywords: ['english', 'bahasa inggris', 'nusantara'],
+    printedPageOffset: 24, // perkiraan hasil pengukuran, belum diverifikasi manual
   },
 };
+
+export function formatPageLabel(
+  spec: PdfBookSpec | undefined,
+  pdfPage: number
+): string {
+  if (spec?.printedPageOffset && pdfPage > spec.printedPageOffset) {
+    return `Hal. ${pdfPage - spec.printedPageOffset} (PDF hal. ${pdfPage})`;
+  }
+  return `Hal. PDF ${pdfPage}`;
+}
 
 const REMOTE_INSPECTION_TTL_MS = 30_000;
 const pdfCache = new Map<string, CachedPdfBook>();
 const pdfLoadPromises = new Map<string, Promise<CachedPdfBook>>();
 const remoteInspectionCache = new Map<string, RemoteStoreInspection>();
 const syncInFlightPromises = new Map<string, Promise<PdfBookStatus>>();
+const lastSyncErrors = new Map<string, string>();
 
 function resolveSafeWorkspaceFile(relativePath: string): string | null {
   const root = path.resolve(process.cwd());
@@ -365,15 +380,29 @@ function documentMatchesHash(doc: GeminiDocument, localBook: CachedPdfBook): boo
   return doc.displayName === expectedDisplayName;
 }
 
+function getErrorStatus(err: unknown): number | null {
+  if (!err || typeof err !== 'object') return null;
+  const obj = err as { status?: unknown; code?: unknown; error?: { code?: unknown; status?: unknown } };
+  const candidates = [obj.status, obj.code, obj.error?.code, obj.error?.status];
+  for (const val of candidates) {
+    if (typeof val === 'number' && Number.isFinite(val)) {
+      return val;
+    }
+  }
+  return null;
+}
+
 function isTransientRemoteError(err: unknown): boolean {
+  const status = getErrorStatus(err);
+  if (status === 500 || status === 502 || status === 503 || status === 504) {
+    return true;
+  }
   const msg = err instanceof Error ? err.message : String(err);
   return (
-    msg.includes('500') ||
-    msg.includes('502') ||
-    msg.includes('503') ||
-    msg.includes('504') ||
     msg.includes('UNAVAILABLE') ||
-    msg.includes('INTERNAL')
+    msg.includes('INTERNAL') ||
+    msg.includes('DEADLINE_EXCEEDED') ||
+    msg.includes('TIMEOUT')
   );
 }
 
@@ -683,6 +712,50 @@ function buildStatusFromParts(
     };
   }
 
+  if (syncInFlightPromises.has(localBook.spec.subjectId)) {
+    return {
+      available: true,
+      readable: true,
+      title: localBook.verifiedTitle,
+      fileName,
+      fileHash: localBook.shortHash,
+      pages: localBook.pageCount,
+      nonEmptyPages: localBook.nonEmptyPages,
+      fileSearchReady: false,
+      storeName: remote?.storeName,
+      documentState: remote?.documentState ?? 'STATE_PENDING',
+      hashMatches: false,
+      activeDocumentsCount: remote?.activeDocumentsCount ?? 0,
+      pendingDocumentsCount: remote?.pendingDocumentsCount ?? 0,
+      failedDocumentsCount: remote?.failedDocumentsCount ?? 0,
+      statusCode: 'indexing',
+      statusLabel: 'Buku sedang diindeks',
+    };
+  }
+
+  const syncErr = lastSyncErrors.get(localBook.spec.subjectId);
+  if (syncErr) {
+    return {
+      available: true,
+      readable: true,
+      title: localBook.verifiedTitle,
+      fileName,
+      fileHash: localBook.shortHash,
+      pages: localBook.pageCount,
+      nonEmptyPages: localBook.nonEmptyPages,
+      fileSearchReady: false,
+      storeName: remote?.storeName,
+      documentState: remote?.documentState ?? 'NOT_UPLOADED',
+      hashMatches: false,
+      activeDocumentsCount: remote?.activeDocumentsCount ?? 0,
+      pendingDocumentsCount: remote?.pendingDocumentsCount ?? 0,
+      failedDocumentsCount: remote?.failedDocumentsCount ?? 0,
+      statusCode: 'ai_error',
+      statusLabel: 'Koneksi AI bermasalah',
+      error: syncErr,
+    };
+  }
+
   let statusCode: PdfBookStatusCode = 'preparing';
   let statusLabel = 'Sedang menyiapkan buku';
   if (remote?.storeName && remote.activeDocumentsCount > 0 && !remote.hashMatches) {
@@ -781,6 +854,7 @@ export async function syncPdfBookToFileSearchStore(
     }
 
     try {
+      lastSyncErrors.delete(subjectId);
       const initialRemote = await inspectRemoteStore(ai, localBook, true);
       let targetStoreName = initialRemote.storeName;
 
@@ -822,6 +896,7 @@ export async function syncPdfBookToFileSearchStore(
       // Re-check whether current SHA-256 is already STATE_ACTIVE or STATE_PENDING
       const refreshedRemote = await inspectRemoteStore(ai, localBook, true);
       if (refreshedRemote.fileSearchReady) {
+        lastSyncErrors.delete(subjectId);
         return buildStatusFromParts(localBook, refreshedRemote, true);
       }
 
@@ -848,7 +923,7 @@ export async function syncPdfBookToFileSearchStore(
         );
 
         const opStart = Date.now();
-        while (!operation.done && Date.now() - opStart < 95_000) {
+        while (!operation.done && Date.now() - opStart < 180_000) {
           await new Promise((resolve) => setTimeout(resolve, 2500));
           operation = await withRemoteRetry(() => ai.operations.get({ operation }));
         }
@@ -860,15 +935,17 @@ export async function syncPdfBookToFileSearchStore(
       while (
         !finalRemote.fileSearchReady &&
         finalRemote.documentState === 'STATE_PENDING' &&
-        Date.now() - verifyStart < 45_000
+        Date.now() - verifyStart < 60_000
       ) {
         await new Promise((resolve) => setTimeout(resolve, 2500));
         finalRemote = await inspectRemoteStore(ai, localBook, true);
       }
 
+      lastSyncErrors.delete(subjectId);
       return buildStatusFromParts(localBook, finalRemote, true);
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
+      lastSyncErrors.set(subjectId, msg.slice(0, 220));
       console.warn(`[PDF RAG] Sync gagal (${subjectId}):`, msg.slice(0, 200));
       return {
         available: localBook.available,
@@ -1121,16 +1198,18 @@ export async function retrievePdfBookPages(
   const contexts: { source: TutorLocalSource; fullText: string }[] = [];
 
   for (const { page } of selected) {
+    const pageLabel = formatPageLabel(spec, page.pageNumber);
     const src: TutorLocalSource = {
       chunkId: `pdf-${subjectId}-p${page.pageNumber}`,
       subjectId,
       subjectName: spec.subjectName,
       groupId: 'pdf-book',
       groupTitle: 'Buku Paket PDF',
-      sectionTitle: `${book.verifiedTitle} · Hal. ${page.pageNumber}`,
+      sectionTitle: `${book.verifiedTitle} · ${pageLabel}`,
       sourceKind: 'pdf-book',
       bookTitle: book.verifiedTitle,
       pageNumber: page.pageNumber,
+      pageLabel,
       snippet: page.text.slice(0, 260),
     };
     sources.push(src);

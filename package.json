@@ -1,5 +1,5 @@
 {
-  "name": "react-example",
+  "name": "study-center-smp",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -13,7 +13,8 @@
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
-    "sync:pdfs": "tsx scripts/sync-pdfs.ts"
+    "sync:pdfs": "tsx scripts/sync-pdfs.ts",
+    "test:core": "tsx scripts/selftest.ts"
   },
   "dependencies": {
     "@google/genai": "^2.32.0",

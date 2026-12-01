@@ -44,6 +44,7 @@ import type {
   TutorWebSource,
 } from '../src/types/study.ts';
 import {
+  formatPageLabel,
   getAllPdfStatuses,
   getAllPdfStatusesSync,
   getPdfBookSpec,
@@ -58,10 +59,13 @@ import {
 
 const MAX_MESSAGE_LENGTH = 600;
 const MAX_HISTORY_ITEMS = 6;
+const MAX_HISTORY_INPUT_ITEMS = 20;
+const MAX_GENERATE_CALLS = 3;
 const PER_CALL_TIMEOUT_MS = 18000;
 const TOTAL_BUDGET_MS = 32000;
 const DEFAULT_MODEL = 'gemini-4-hydrogen';
 const FALLBACK_MODEL = 'gemini-3.1-flash-lite';
+const PUBLIC_HEALTH_CACHE_TTL_MS = 30_000;
 
 const NOT_FOUND_REPLY =
   'Bagian itu belum saya temukan dalam buku dan materi yang tersedia untuk mata pelajaran ini. Coba sebutkan bab atau istilah yang sedang kamu pelajari.';
@@ -103,11 +107,17 @@ const REQUIRED_CANONICAL_FILES = [
 const OPTIONAL_OR_PDF_FILES = [
   'Materi_Mapel/IPS-BS-KLS-IX.pdf',
   'Materi_Mapel/Pendidikan-Pancasila-BS-KLS-IX.pdf',
+  'Materi_Mapel/Inggris_BS_KLS_IX_compressed.pdf',
   'Materi_Mapel/Inggris_BS_KLS_IX.pdf',
   'Inggris_BS_KLS_IX.pdf',
 ] as const;
 
 let cachedContent: ServerContentCache | null = null;
+let cachedProdSignature: { version: string; fileErrors: string[] } | null = null;
+let cachedDevSignature: {
+  statKey: string;
+  result: { version: string; fileErrors: string[] };
+} | null = null;
 
 function resolveWorkspacePath(...segments: string[]): string {
   return path.resolve(process.cwd(), ...segments);
@@ -117,6 +127,36 @@ function computeCanonicalSignature(): {
   version: string;
   fileErrors: string[];
 } {
+  if (process.env.NODE_ENV === 'production' && cachedProdSignature) {
+    return cachedProdSignature;
+  }
+
+  // In dev, check mtimes first so we only re-hash contents when files actually change.
+  const statHash = crypto.createHash('sha256');
+  for (const relPath of REQUIRED_CANONICAL_FILES) {
+    const absPath = resolveWorkspacePath(relPath);
+    if (!fs.existsSync(absPath)) {
+      statHash.update(`${relPath}:missing;`);
+    } else {
+      const stat = fs.statSync(absPath);
+      statHash.update(`${relPath}:${stat.size}:${Math.floor(stat.mtimeMs)};`);
+    }
+  }
+  for (const relPath of OPTIONAL_OR_PDF_FILES) {
+    const absPath = resolveWorkspacePath(relPath);
+    if (!fs.existsSync(absPath)) {
+      statHash.update(`${relPath}:absent;`);
+    } else {
+      const stat = fs.statSync(absPath);
+      statHash.update(`${relPath}:${stat.size};`);
+    }
+  }
+  const statKey = statHash.digest('hex');
+
+  if (cachedDevSignature && cachedDevSignature.statKey === statKey) {
+    return cachedDevSignature.result;
+  }
+
   const hash = crypto.createHash('sha256');
   const fileErrors: string[] = [];
 
@@ -127,8 +167,8 @@ function computeCanonicalSignature(): {
       hash.update(`${relPath}:missing;`);
       continue;
     }
-    const stat = fs.statSync(absPath);
-    hash.update(`${relPath}:${stat.size}:${Math.floor(stat.mtimeMs)};`);
+    hash.update(relPath);
+    hash.update(fs.readFileSync(absPath));
   }
 
   for (const relPath of OPTIONAL_OR_PDF_FILES) {
@@ -138,13 +178,21 @@ function computeCanonicalSignature(): {
       continue;
     }
     const stat = fs.statSync(absPath);
-    hash.update(`${relPath}:${stat.size}:${Math.floor(stat.mtimeMs)};`);
+    hash.update(`${relPath}:${stat.size};`);
   }
 
-  return {
+  const result = {
     version: hash.digest('hex').slice(0, 16),
     fileErrors,
   };
+
+  if (process.env.NODE_ENV === 'production') {
+    cachedProdSignature = result;
+  } else {
+    cachedDevSignature = { statKey, result };
+  }
+
+  return result;
 }
 
 function loadCanonicalServerContent(): ServerContentCache {
@@ -278,28 +326,133 @@ function loadCanonicalServerContent(): ServerContentCache {
   return cachedContent;
 }
 
-// Simple in-memory sliding-window rate limiter per client IP
-const rateBuckets = new Map<string, number[]>();
+// Best-effort sliding-window rate limiter in memory per server instance (not shared globally across serverless instances).
+const minuteRateBuckets = new Map<string, number[]>();
+const dayRateBuckets = new Map<string, number[]>();
 
 export function checkRateLimit(clientKey: string): boolean {
   const now = Date.now();
-  const windowMs = 60_000;
-  const maxPerMinute = 15;
-  const existing = (rateBuckets.get(clientKey) ?? []).filter((ts) => now - ts < windowMs);
-  if (existing.length >= maxPerMinute) {
-    rateBuckets.set(clientKey, existing);
+  const minuteWindowMs = 60_000;
+  const dayWindowMs = 24 * 60 * 60 * 1000;
+  const maxPerMinute = 10;
+  const maxPerDay = 80;
+
+  const recentMinute = (minuteRateBuckets.get(clientKey) ?? []).filter(
+    (ts) => now - ts < minuteWindowMs
+  );
+  const recentDay = (dayRateBuckets.get(clientKey) ?? []).filter(
+    (ts) => now - ts < dayWindowMs
+  );
+
+  if (recentMinute.length >= maxPerMinute || recentDay.length >= maxPerDay) {
+    minuteRateBuckets.set(clientKey, recentMinute);
+    dayRateBuckets.set(clientKey, recentDay);
     return false;
   }
-  existing.push(now);
-  rateBuckets.set(clientKey, existing);
-  if (rateBuckets.size > 500) {
-    for (const [k, list] of rateBuckets.entries()) {
-      if (list.every((ts) => now - ts >= windowMs)) {
-        rateBuckets.delete(k);
+
+  recentMinute.push(now);
+  recentDay.push(now);
+  minuteRateBuckets.set(clientKey, recentMinute);
+  dayRateBuckets.set(clientKey, recentDay);
+
+  if (minuteRateBuckets.size > 500) {
+    for (const [k, list] of minuteRateBuckets.entries()) {
+      if (list.every((ts) => now - ts >= minuteWindowMs)) {
+        minuteRateBuckets.delete(k);
+      }
+    }
+  }
+  if (dayRateBuckets.size > 500) {
+    for (const [k, list] of dayRateBuckets.entries()) {
+      if (list.every((ts) => now - ts >= dayWindowMs)) {
+        dayRateBuckets.delete(k);
       }
     }
   }
   return true;
+}
+
+function getHeaderSingleValue(
+  headers: Record<string, string | string[] | undefined> | undefined,
+  name: string
+): string | undefined {
+  const raw = headers?.[name];
+  const val = Array.isArray(raw) ? raw[0] : raw;
+  return typeof val === 'string' && val.trim() ? val.trim() : undefined;
+}
+
+export function extractClientIp(
+  headers: Record<string, string | string[] | undefined> | undefined,
+  socketIp?: string
+): string {
+  const vercelIp = getHeaderSingleValue(headers, 'x-vercel-forwarded-for');
+  if (vercelIp) {
+    const first = vercelIp.split(',')[0].trim();
+    if (first) return first;
+  }
+  const forwarded = getHeaderSingleValue(headers, 'x-forwarded-for');
+  if (forwarded) {
+    const first = forwarded.split(',')[0].trim();
+    if (first) return first;
+  }
+  return socketIp || 'unknown';
+}
+
+export function checkAllowedChatOrigin(
+  headers: Record<string, string | string[] | undefined> | undefined
+): boolean {
+  if (process.env.NODE_ENV !== 'production') {
+    return true;
+  }
+
+  const rawOrigin = getHeaderSingleValue(headers, 'origin');
+  if (!rawOrigin) {
+    return false;
+  }
+
+  let originHost = '';
+  let originFull = '';
+  try {
+    const parsed = new URL(rawOrigin);
+    originHost = parsed.host.toLowerCase();
+    originFull = parsed.origin.toLowerCase();
+  } catch {
+    return false;
+  }
+
+  const forwardedHost = getHeaderSingleValue(headers, 'x-forwarded-host');
+  const hostHeader = getHeaderSingleValue(headers, 'host');
+  const requestHost = (forwardedHost ?? hostHeader ?? '').split(',')[0].trim().toLowerCase();
+
+  if (requestHost && originHost === requestHost) {
+    return true;
+  }
+
+  const allowedRaw = process.env.ALLOWED_ORIGINS?.trim();
+  if (!allowedRaw) {
+    return false;
+  }
+
+  const allowedEntries = allowedRaw
+    .split(',')
+    .map((entry) => entry.trim().toLowerCase())
+    .filter(Boolean);
+
+  for (const entry of allowedEntries) {
+    if (entry === originHost || entry === originFull) {
+      return true;
+    }
+    try {
+      const entryUrl = new URL(entry);
+      if (entryUrl.host.toLowerCase() === originHost) {
+        return true;
+      }
+    } catch {
+      // ignore non-URL entries, already checked as bare host above
+    }
+  }
+
+  return false;
 }
 
 function getConfiguredApiKey(): string | null {
@@ -326,6 +479,13 @@ function getConfiguredModel(): string {
   if (!raw) return DEFAULT_MODEL;
   const cleaned = raw.replace(/^models\//i, '');
   return isValidGeminiModelName(cleaned) ? cleaned : DEFAULT_MODEL;
+}
+
+function getConfiguredThinkingLevel(): ThinkingLevel {
+  const raw = process.env.GEMINI_THINKING_LEVEL?.trim().toLowerCase();
+  if (raw === 'low') return ThinkingLevel.LOW;
+  if (raw === 'high') return ThinkingLevel.HIGH;
+  return ThinkingLevel.MEDIUM;
 }
 
 function createGeminiClient(apiKey: string): GoogleGenAI {
@@ -445,8 +605,8 @@ function buildSystemInstruction(
   }
 ): string {
   const rules = [
-    'Kamu adalah Tutor Study Center, pendamping belajar resmi untuk siswa kelas 9 SMP/MTs berbahasa Indonesia.',
-    'Jawab langsung pada inti pertanyaan dengan bahasa Indonesia yang natural, jelas, ramah, dan mudah dipahami siswa kelas 9.',
+    'Kamu adalah Tutor Study Center, pendamping belajar untuk siswa kelas 9 SMP/MTs berbahasa Indonesia.',
+    'Tulis seperti kakak kelas atau guru les yang sabar: kalimat pendek, langsung ke inti, tanpa penutup basa-basi seperti "Semoga membantu!" atau "Ada lagi yang ingin ditanyakan?". Jika tidak tahu atau tidak menemukan di sumber, katakan terus terang.',
     'DILARANG keras mengatakan hal seperti "saya bisa membaca dokumen yang kamu lampirkan", "materi yang diunggah dalam percakapan ini", atau meminta siswa melampirkan/mengirim ulang PDF. Sumber Study Center terhubung langsung di backend.',
     'DILARANG mengulang pertanyaan siswa secara panjang atau memakai kalimat pembuka basa-basi seperti "Tentu!", "Baik!", atau penjelasan meta tentang cara kerjamu.',
     options.subjectName
@@ -454,10 +614,10 @@ function buildSystemInstruction(
       : 'Jika siswa belum memilih mata pelajaran tertentu, jawab hanya sesuai mata pelajaran yang relevan pada konteks sumber yang ditemukan.',
     options.pdfAvailableForSubject && options.pdfBookTitle
       ? options.pdfFileSearchReady
-        ? `Buku paket PDF untuk mata pelajaran ini TERHUBUNG & AKTIF melalui Gemini File Search: "${options.pdfBookTitle}". Cari informasi relevan secara semantik dari buku paket tersebut dan <referensi_buku_pdf>. Jika memakai isi buku, sebutkan judul buku paket dan nomor halaman (mis. Hal. 45) HANYA jika nomor halaman tertulis jelas di metadata.`
-        : `Buku paket PDF untuk mata pelajaran ini ada di proyek ("${options.pdfBookTitle}"), namun indeks File Search belum aktif penuh. Gunakan kutipan halaman <referensi_buku_pdf> dan <materi_referensi> yang tersedia tanpa mengarang halaman lain.`
+        ? `Buku paket PDF untuk mata pelajaran ini TERHUBUNG & AKTIF melalui Gemini File Search: "${options.pdfBookTitle}". Cari informasi relevan secara semantik dari buku paket tersebut dan <referensi_buku_pdf>. Jika memakai isi buku, sebutkan judul buku paket dan HANYA kutip label halaman persis seperti yang tertulis pada sumber (mis. "Hal. 1 (PDF hal. 25)" atau "Hal. PDF 12"), jangan mengarang nomor halaman.`
+        : `Buku paket PDF untuk mata pelajaran ini ada di proyek ("${options.pdfBookTitle}"), namun indeks File Search belum aktif penuh. Gunakan kutipan halaman <referensi_buku_pdf> dan <materi_referensi> yang tersedia. Kutip label halaman persis seperti yang tertulis pada sumber tanpa mengarang halaman lain.`
       : options.subjectName
-      ? `Untuk mata pelajaran ${options.subjectName}, saat ini TIDAK tersedia buku paket PDF terhubung — hanya materi Markdown di <materi_referensi>. JANGAN mengaku sudah membaca PDF atau mengarang judul PDF maupun nomor halaman.`
+      ? `Untuk mata pelajaran ${options.subjectName}, saat ini TIDAK tersedia buku paket PDF terhubung, hanya materi Markdown di <materi_referensi>. JANGAN mengaku sudah membaca PDF atau mengarang judul PDF maupun nomor halaman.`
       : '',
     'Jika jawaban menggunakan materi Markdown di <materi_referensi>, sebutkan nama bab/bagian/topik materinya secara jelas.',
     'Aturan Matematika:',
@@ -465,7 +625,7 @@ function buildSystemInstruction(
     '- Untuk pertanyaan konsep/rumus tanpa angka soal, jangan mengarang angka sendiri; berikan definisi singkat dan satu rumus bersih.',
     '- Gunakan format Markdown math yang didukung aplikasi: `$ ... $` untuk inline dan `$$ ... $$` pada baris sendiri untuk display formula.',
     options.hasMathVerification
-      ? '- Ikuti hasil angka terverifikasi pada blok <verifikasi_hitung>.'
+      ? '- Gunakan angka pada blok verifikasi sebagai acuan. Jika soal menyebut nilai π tertentu, ikuti soal.'
       : '',
     'Aturan Kejujuran & Batasan Ujian:',
     '- JANGAN mengarang nomor halaman, nomor pasal, ayat, URL, atau kutipan yang tidak ada dalam sumber.',
@@ -528,24 +688,53 @@ export function warmUpServerResources(): void {
   warmUpPdfResources(ai);
 }
 
-export function getContentVersionManifest(): ContentVersionInfo & {
-  totalMcQuestions: number;
-  totalSupplementaryQuestions: number;
-  fileErrors: string[];
-} {
+export function getContentVersionManifest(): ContentVersionInfo {
   const content = loadCanonicalServerContent();
   return {
+    ok: true,
     version: content.version,
     checkedAt: content.generatedAt,
     subjectsCount: content.subjects.length,
-    totalMcQuestions: content.subjects.reduce((acc, s) => acc + s.questions.length, 0),
-    totalSupplementaryQuestions: content.subjects.reduce(
-      (acc, s) => acc + (s.supplementaryQuestions?.length ?? 0),
-      0
-    ),
-    pdfBooks: getAllPdfStatusesSync(),
-    fileErrors: content.fileErrors,
   };
+}
+
+export interface PublicAiHealthStatus {
+  ok: true;
+  aiConfigured: boolean;
+  subjectsCount: number;
+  pdf: Record<string, { available: boolean; readable: boolean }>;
+}
+
+let publicHealthCache: {
+  checkedAtMs: number;
+  value: PublicAiHealthStatus;
+} | null = null;
+
+export function getPublicAiHealthStatus(): PublicAiHealthStatus {
+  const now = Date.now();
+  if (publicHealthCache && now - publicHealthCache.checkedAtMs < PUBLIC_HEALTH_CACHE_TTL_MS) {
+    return publicHealthCache.value;
+  }
+
+  const content = loadCanonicalServerContent();
+  const pdfStatuses = getAllPdfStatusesSync();
+  const pdf: Record<string, { available: boolean; readable: boolean }> = {};
+  for (const [subjectId, status] of Object.entries(pdfStatuses)) {
+    pdf[subjectId] = {
+      available: Boolean(status.available),
+      readable: Boolean(status.readable),
+    };
+  }
+
+  const value: PublicAiHealthStatus = {
+    ok: true,
+    aiConfigured: Boolean(getConfiguredApiKey()),
+    subjectsCount: content.subjects.length,
+    pdf,
+  };
+
+  publicHealthCache = { checkedAtMs: now, value };
+  return value;
 }
 
 export async function getDetailedAiHealthStatus(): Promise<{
@@ -640,6 +829,20 @@ function timingSafeCompareSecret(expected: string, provided: string): boolean {
   return crypto.timingSafeEqual(hashA, hashB);
 }
 
+export function isAuthorizedHealthRequest(
+  headers: Record<string, string | string[] | undefined> | undefined
+): boolean {
+  const expectedSecret = process.env.HEALTH_SECRET?.trim();
+  if (!expectedSecret) {
+    return false;
+  }
+  const provided = getHeaderSingleValue(headers, 'x-health-secret');
+  if (!provided) {
+    return false;
+  }
+  return timingSafeCompareSecret(expectedSecret, provided);
+}
+
 export async function handleProtectedPdfSync(
   headers: Record<string, string | string[] | undefined> | undefined,
   rawBody: unknown
@@ -727,7 +930,8 @@ export async function handleTutorChat(
         localSources: [],
         webSources: [],
         errorCode: 'RATE_LIMIT',
-        errorMessage: 'Permintaan terlalu sering. Tunggu sekitar satu menit sebelum bertanya lagi.',
+        errorMessage:
+          'Batas permintaan tercapai (maksimal 10 per menit atau 80 per hari). Coba lagi nanti.',
       },
     };
   }
@@ -749,6 +953,7 @@ export async function handleTutorChat(
   const req = rawBody as Partial<TutorChatRequest>;
   const mode: TutorMode = req.mode === 'local' ? 'local' : 'hybrid';
 
+  // Aturan kewajaran latihan (bukan fitur keamanan; kunci soal ikut di bundle klien).
   if (req.activeExamMode === true) {
     return {
       status: 403,
@@ -759,12 +964,43 @@ export async function handleTutorChat(
         webSources: [],
         errorCode: 'EXAM_RESTRICTED',
         errorMessage:
-          'Saat simulasi ujian berlangsung, AI Tutor tidak menampilkan jawaban soal. Selesaikan ujian terlebih dahulu untuk melihat pembahasan.',
+          'Tutor dimatikan selama simulasi supaya latihanmu jujur. Selesaikan dulu, lalu pembahasannya bisa kamu tanyakan.',
       },
     };
   }
 
-  const message = typeof req.message === 'string' ? req.message.trim() : '';
+  if (typeof req.message !== 'string') {
+    return {
+      status: 400,
+      body: {
+        ok: false,
+        mode,
+        localSources: [],
+        webSources: [],
+        errorCode: 'INVALID_INPUT',
+        errorMessage: 'Pertanyaan harus berupa teks.',
+      },
+    };
+  }
+
+  if (
+    req.history !== undefined &&
+    (!Array.isArray(req.history) || req.history.length > MAX_HISTORY_INPUT_ITEMS)
+  ) {
+    return {
+      status: 400,
+      body: {
+        ok: false,
+        mode,
+        localSources: [],
+        webSources: [],
+        errorCode: 'INVALID_INPUT',
+        errorMessage: `Riwayat percakapan tidak valid atau melebihi ${MAX_HISTORY_INPUT_ITEMS} pesan.`,
+      },
+    };
+  }
+
+  const message = req.message.trim();
   if (!message || message.length > MAX_MESSAGE_LENGTH) {
     return {
       status: 400,
@@ -925,7 +1161,12 @@ export async function handleTutorChat(
       ? pdfRetrieval.contexts
           .map(
             ({ source, fullText }) =>
-              `[Buku: ${source.bookTitle ?? pdfBookTitle} | Halaman ${source.pageNumber ?? '?'}]\n${fullText}`
+              `[Buku: ${source.bookTitle ?? pdfBookTitle} | ${
+                source.pageLabel ??
+                (source.pageNumber
+                  ? formatPageLabel(getPdfBookSpec(subjectId), source.pageNumber)
+                  : 'Hal. PDF ?')
+              }]\n${fullText}`
           )
           .join('\n\n---\n\n')
       : '';
@@ -964,7 +1205,9 @@ export async function handleTutorChat(
   };
 
   const primaryModel = getConfiguredModel();
+  const thinkingLevel = getConfiguredThinkingLevel();
   const requestStartMs = Date.now();
+  let generateContentCalls = 0;
 
   const callGemini = async (
     modelName: string,
@@ -972,11 +1215,15 @@ export async function handleTutorChat(
     includeThinking = true,
     includeProjectContexts = true
   ) => {
+    if (generateContentCalls >= MAX_GENERATE_CALLS) {
+      throw new Error('MODEL_ERROR');
+    }
     const elapsed = Date.now() - requestStartMs;
     const remainingBudget = TOTAL_BUDGET_MS - elapsed;
     if (remainingBudget < 3000) {
       throw new Error('TIMEOUT');
     }
+    generateContentCalls++;
 
     const systemInstruction = buildSystemInstruction(mode, {
       subjectName: selectedSubject?.name,
@@ -998,7 +1245,7 @@ export async function handleTutorChat(
 
     if (includeThinking && /^gemini-(?:3|4)/i.test(modelName)) {
       config.thinkingConfig = {
-        thinkingLevel: ThinkingLevel.LOW,
+        thinkingLevel,
       };
     }
 
@@ -1023,48 +1270,85 @@ export async function handleTutorChat(
 
   const delay = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
+  const getErrorStatus = (err: unknown): number | null => {
+    if (!err || typeof err !== 'object') return null;
+    const obj = err as {
+      status?: unknown;
+      code?: unknown;
+      error?: { code?: unknown; status?: unknown };
+    };
+    const candidates = [obj.status, obj.code, obj.error?.code, obj.error?.status];
+    for (const val of candidates) {
+      if (typeof val === 'number' && Number.isFinite(val)) {
+        return val;
+      }
+    }
+    return null;
+  };
+
   const getErrorText = (err: unknown): string => {
     if (err instanceof Error) {
-      const status = (err as { status?: unknown }).status;
-      return status !== undefined ? `[status:${status}] ${err.message}` : err.message;
+      const status = getErrorStatus(err);
+      return status !== null ? `[status:${status}] ${err.message}` : err.message;
     }
     return String(err);
   };
 
-  const isTransientError = (msg: string): boolean =>
-    msg.includes('500') ||
-    msg.includes('502') ||
-    msg.includes('503') ||
-    msg.includes('504') ||
-    msg.includes('UNAVAILABLE') ||
-    msg.includes('INTERNAL') ||
-    msg.includes('DEADLINE_EXCEEDED');
+  const isTransientError = (err: unknown): boolean => {
+    const status = getErrorStatus(err);
+    if (status === 500 || status === 502 || status === 503 || status === 504) {
+      return true;
+    }
+    const msg = getErrorText(err);
+    return (
+      msg.includes('UNAVAILABLE') ||
+      msg.includes('INTERNAL') ||
+      msg.includes('DEADLINE_EXCEEDED') ||
+      msg.includes('TIMEOUT')
+    );
+  };
 
-  const isQuotaError = (msg: string): boolean =>
-    msg.includes('429') || msg.includes('RESOURCE_EXHAUSTED');
+  const isQuotaError = (err: unknown): boolean => {
+    const status = getErrorStatus(err);
+    if (status === 429) return true;
+    const msg = getErrorText(err);
+    return msg.includes('RESOURCE_EXHAUSTED');
+  };
 
-  const isAuthError = (msg: string): boolean =>
-    msg.includes('403') ||
-    msg.includes('PERMISSION_DENIED') ||
-    msg.includes('API_KEY_INVALID') ||
-    msg.includes('API key not valid');
+  const isAuthError = (err: unknown): boolean => {
+    const status = getErrorStatus(err);
+    if (status === 403 || status === 401) return true;
+    const msg = getErrorText(err);
+    return (
+      msg.includes('PERMISSION_DENIED') ||
+      msg.includes('API_KEY_INVALID') ||
+      msg.includes('API key not valid')
+    );
+  };
 
-  const isModelFallbackError = (msg: string): boolean =>
-    msg === 'TIMEOUT' ||
-    msg.includes('404') ||
-    msg.includes('NOT_FOUND') ||
-    isQuotaError(msg) ||
-    isTransientError(msg) ||
-    (msg.includes('400') && !isAuthError(msg)) ||
-    msg.includes('INVALID_ARGUMENT');
+  const isModelFallbackError = (err: unknown): boolean => {
+    const status = getErrorStatus(err);
+    const msg = getErrorText(err);
+    if (
+      msg === 'TIMEOUT' ||
+      status === 404 ||
+      msg.includes('NOT_FOUND') ||
+      isQuotaError(err) ||
+      isTransientError(err)
+    ) {
+      return true;
+    }
+    return (
+      (status === 400 && !isAuthError(err)) ||
+      msg.includes('INVALID_ARGUMENT')
+    );
+  };
 
   const executeWithModelFallback = async (
     toolMode: 'none' | 'google' | 'fileSearch',
     includeProjectContexts = true
   ) => {
-    const candidates = Array.from(
-      new Set([primaryModel, DEFAULT_MODEL, FALLBACK_MODEL])
-    );
+    const candidates = Array.from(new Set([primaryModel, FALLBACK_MODEL]));
 
     let lastErr: unknown;
     for (let i = 0; i < candidates.length; i++) {
@@ -1085,17 +1369,17 @@ export async function handleTutorChat(
             `[AI Tutor] Model ${candidateModel} gagal (percobaan ${attempt + 1}, tool=${toolMode}):`,
             msg.slice(0, 220)
           );
-          if (isAuthError(msg)) {
+          if (isAuthError(err) || msg === 'MODEL_ERROR') {
             throw err;
           }
           const isThinkingReject =
             attempt === 0 && msg.toLowerCase().includes('thinking');
-          if (attempt === 0 && (isTransientError(msg) || isThinkingReject)) {
+          if (attempt === 0 && (isTransientError(err) || isThinkingReject)) {
             await delay(300);
             continue;
           }
           if (
-            isModelFallbackError(msg) &&
+            isModelFallbackError(err) &&
             i + 1 < candidates.length &&
             Date.now() - requestStartMs < TOTAL_BUDGET_MS - 3500
           ) {
@@ -1145,7 +1429,7 @@ export async function handleTutorChat(
           fileSearchToolUsed = true;
         } catch (fsErr) {
           const fsMsg = getErrorText(fsErr);
-          if (isAuthError(fsMsg) || isQuotaError(fsMsg)) {
+          if (isAuthError(fsErr) || isQuotaError(fsErr) || fsMsg === 'MODEL_ERROR') {
             throw fsErr;
           }
           console.warn('[AI Tutor] File Search error, falling back to local context:', fsMsg.slice(0, 140));
@@ -1168,20 +1452,23 @@ export async function handleTutorChat(
         pdfRetrieval.sources.length === 0
       ) {
         const matchedPages = new Set<number>();
+        const pdfSpec = getPdfBookSpec(subjectId);
         for (const hit of finalFileSearchHits.slice(0, 3)) {
           const matchedPage = await matchExcerptToPdfPage(subjectId, hit.text);
           if (matchedPage && !matchedPages.has(matchedPage)) {
             matchedPages.add(matchedPage);
+            const pageLabel = formatPageLabel(pdfSpec, matchedPage);
             finalLocalSources.unshift({
               chunkId: `filesearch-${subjectId}-p${matchedPage}`,
               subjectId,
               subjectName: selectedSubject?.shortName ?? subjectId,
               groupId: 'pdf-book',
               groupTitle: 'Buku Paket PDF',
-              sectionTitle: `${pdfBookTitle ?? 'Buku Paket PDF'} · Hal. ${matchedPage}`,
+              sectionTitle: `${pdfBookTitle ?? 'Buku Paket PDF'} · ${pageLabel}`,
               sourceKind: 'pdf-book',
               bookTitle: pdfBookTitle,
               pageNumber: matchedPage,
+              pageLabel,
               snippet: hit.text.slice(0, 260),
             });
           }
@@ -1275,12 +1562,11 @@ export async function handleTutorChat(
         finalWebSources = searchGrounding.webSources;
         webSearchUsed = true;
       } catch (searchErr) {
-        const searchMsg = getErrorText(searchErr);
-        if (isAuthError(searchMsg)) {
+        if (isAuthError(searchErr)) {
           throw searchErr;
         }
         webSearchFailed = true;
-        webSearchError = isQuotaError(searchMsg)
+        webSearchError = isQuotaError(searchErr)
           ? 'Kuota pencarian Google sedang mencapai batas sementara.'
           : 'Pencarian Google tidak tersedia saat ini.';
 
@@ -1366,7 +1652,7 @@ export async function handleTutorChat(
       };
     }
 
-    if (isQuotaError(msg)) {
+    if (isQuotaError(err)) {
       return {
         status: 429,
         body: {
@@ -1383,7 +1669,7 @@ export async function handleTutorChat(
       };
     }
 
-    if (isAuthError(msg)) {
+    if (isAuthError(err)) {
       return {
         status: 503,
         body: {

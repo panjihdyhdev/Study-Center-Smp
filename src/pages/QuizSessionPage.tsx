@@ -35,6 +35,7 @@ export const QuizSessionPage: React.FC = () => {
   const [confirmExitOpen, setConfirmExitOpen] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [timerExpiredWithBlanks, setTimerExpiredWithBlanks] = useState(false);
+  const [timerExpiredInExam, setTimerExpiredInExam] = useState(false);
   const [displayRemaining, setDisplayRemaining] = useState<number>(() =>
     activeSession ? computeRemainingSeconds(activeSession) : 0
   );
@@ -49,14 +50,7 @@ export const QuizSessionPage: React.FC = () => {
     return new Map(subject.questions.map((q) => [q.id, q]));
   }, [subject]);
 
-  const handleFinishConfirmed = useCallback(() => {
-    const sess = latestSessionRef.current;
-    if (sess) {
-      const answeredTotal = Object.keys(sess.answers).length;
-      if (answeredTotal < sess.questionOrder.length) {
-        return;
-      }
-    }
+  const submitSessionNow = useCallback(() => {
     setConfirmFinishOpen(false);
     const attempt = finishActiveSession();
     if (attempt) {
@@ -65,6 +59,17 @@ export const QuizSessionPage: React.FC = () => {
       navigateTo({ name: 'home' });
     }
   }, [finishActiveSession]);
+
+  const handleFinishConfirmed = useCallback(() => {
+    const sess = latestSessionRef.current;
+    if (sess && !(sess.mode === 'exam' && sess.timerState.enabled && timeExpiredRef.current)) {
+      const answeredTotal = Object.keys(sess.answers).length;
+      if (answeredTotal < sess.questionOrder.length) {
+        return;
+      }
+    }
+    submitSessionNow();
+  }, [submitSessionNow]);
 
   const finishRef = useRef(handleFinishConfirmed);
   finishRef.current = handleFinishConfirmed;
@@ -77,6 +82,8 @@ export const QuizSessionPage: React.FC = () => {
   useEffect(() => {
     if (!sessionId) return;
     timeExpiredRef.current = false;
+    setTimerExpiredWithBlanks(false);
+    setTimerExpiredInExam(false);
 
     let tickCount = 0;
 
@@ -94,11 +101,15 @@ export const QuizSessionPage: React.FC = () => {
 
       if (sess.timerState.enabled && remaining <= 0 && !timeExpiredRef.current) {
         timeExpiredRef.current = true;
-        const answered = Object.keys(sess.answers).length;
-        if (answered >= sess.questionOrder.length) {
-          finishRef.current();
+        if (sess.mode === 'exam') {
+          setTimerExpiredInExam(true);
         } else {
-          setTimerExpiredWithBlanks(true);
+          const answered = Object.keys(sess.answers).length;
+          if (answered >= sess.questionOrder.length) {
+            finishRef.current();
+          } else {
+            setTimerExpiredWithBlanks(true);
+          }
         }
       }
     };
@@ -136,7 +147,7 @@ export const QuizSessionPage: React.FC = () => {
             onClick={() => navigateTo({ name: 'quiz-setup' })}
             className="min-h-[44px] rounded-[8px] bg-[var(--pandan)] px-4 py-2 text-[14px] font-semibold text-[var(--btn-text)] cursor-pointer"
           >
-            Mulai Latihan
+            Mulai latihan
           </button>
           <button
             type="button"
@@ -176,6 +187,11 @@ export const QuizSessionPage: React.FC = () => {
     .map((qId, idx) => (!activeSession.answers[qId] ? idx + 1 : null))
     .filter((num): num is number => num !== null);
   const currentGroup = subject.groups.find((g) => g.id === currentQuestion.groupId);
+
+  const isExamTimeExpired =
+    activeSession.mode === 'exam' &&
+    activeSession.timerState.enabled &&
+    (timerExpiredInExam || displayRemaining <= 0);
 
   const blockCopy = (e: React.SyntheticEvent) => {
     e.preventDefault();
@@ -287,7 +303,13 @@ export const QuizSessionPage: React.FC = () => {
 
           <button
             type="button"
-            onClick={() => setConfirmFinishOpen(true)}
+            onClick={() => {
+              if (isExamTimeExpired) {
+                submitSessionNow();
+              } else {
+                setConfirmFinishOpen(true);
+              }
+            }}
             className="min-h-[40px] rounded-[8px] bg-[var(--pandan)] px-3.5 py-1.5 text-[14px] font-semibold text-[var(--btn-text)] hover:bg-[var(--pandan-deep)] transition-colors cursor-pointer"
           >
             Selesai
@@ -295,13 +317,31 @@ export const QuizSessionPage: React.FC = () => {
         </div>
       </div>
 
-      {timerExpiredWithBlanks && blankCount > 0 && (
+      {isExamTimeExpired && (
+        <div
+          role="alert"
+          className="rounded-[10px] border border-[var(--line)] bg-[var(--milk)] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+        >
+          <p className="text-[14px] font-medium text-[var(--charcoal)]">
+            Waktu habis. Soal yang belum dijawab dihitung kosong.
+          </p>
+          <button
+            type="button"
+            onClick={submitSessionNow}
+            className="min-h-[42px] inline-flex items-center justify-center rounded-[8px] bg-[var(--pandan)] px-4 py-2 text-[14px] font-semibold text-[var(--btn-text)] hover:bg-[var(--pandan-deep)] transition-colors cursor-pointer shrink-0"
+          >
+            Lihat hasil
+          </button>
+        </div>
+      )}
+
+      {!isExamTimeExpired && timerExpiredWithBlanks && blankCount > 0 && (
         <div
           role="alert"
           className="rounded-[10px] border border-[var(--wrong)]/40 bg-[var(--wrong-bg)] px-4 py-3 text-[13px] text-[var(--charcoal)] space-y-2"
         >
           <p className="font-semibold text-[var(--wrong)]">
-            Waktu timer sudah habis — masih ada {blankCount} soal yang belum dijawab.
+            Waktu timer sudah habis. Masih ada {blankCount} soal yang belum dijawab.
           </p>
           <p>
             Semua soal wajib diisi terlebih dahulu sebelum pengumpulan. Pilih nomor soal kosong
@@ -337,12 +377,17 @@ export const QuizSessionPage: React.FC = () => {
 
             <button
               type="button"
-              onClick={() => toggleFlagQuestion(currentQuestion.id)}
+              disabled={isExamTimeExpired}
+              onClick={() => {
+                if (!isExamTimeExpired) toggleFlagQuestion(currentQuestion.id);
+              }}
               aria-pressed={isFlagged}
-              className={`min-h-[36px] inline-flex items-center gap-1.5 rounded-[6px] border px-2.5 py-1 text-[13px] font-medium transition-colors cursor-pointer ${
-                isFlagged
-                  ? 'border-[var(--charcoal)]/40 bg-[var(--khaki)] text-[var(--charcoal)]'
-                  : 'border-[var(--line)] bg-[var(--cream)]/60 text-[var(--muted)] hover:text-[var(--charcoal)]'
+              className={`min-h-[36px] inline-flex items-center gap-1.5 rounded-[6px] border px-2.5 py-1 text-[13px] font-medium transition-colors ${
+                isExamTimeExpired
+                  ? 'opacity-50 cursor-not-allowed border-[var(--line)] bg-[var(--cream)]/40 text-[var(--muted)]'
+                  : isFlagged
+                  ? 'border-[var(--charcoal)]/40 bg-[var(--khaki)] text-[var(--charcoal)] cursor-pointer'
+                  : 'border-[var(--line)] bg-[var(--cream)]/60 text-[var(--muted)] hover:text-[var(--charcoal)] cursor-pointer'
               }`}
             >
               <Flag className="h-3.5 w-3.5" aria-hidden="true" />
@@ -363,11 +408,20 @@ export const QuizSessionPage: React.FC = () => {
                   type="button"
                   role="radio"
                   aria-checked={isSelected}
-                  onClick={() => selectAnswer(currentQuestion.id, opt.originalOptionId)}
-                  className={`w-full min-h-[50px] rounded-[8px] border p-3.5 text-left flex items-start gap-3 transition-colors cursor-pointer ${
-                    isSelected
-                      ? 'border-[var(--pandan)] bg-[var(--right-bg)]/60 text-[var(--charcoal)]'
-                      : 'border-[var(--line)] bg-[var(--milk)] text-[var(--charcoal)] hover:bg-[var(--cream)]/70'
+                  disabled={isExamTimeExpired}
+                  onClick={() => {
+                    if (!isExamTimeExpired) {
+                      selectAnswer(currentQuestion.id, opt.originalOptionId);
+                    }
+                  }}
+                  className={`w-full min-h-[50px] rounded-[8px] border p-3.5 text-left flex items-start gap-3 transition-colors ${
+                    isExamTimeExpired
+                      ? isSelected
+                        ? 'border-[var(--pandan)] bg-[var(--right-bg)]/45 text-[var(--charcoal)] opacity-75 cursor-not-allowed'
+                        : 'border-[var(--line)] bg-[var(--cream)]/40 text-[var(--muted)] opacity-60 cursor-not-allowed'
+                      : isSelected
+                      ? 'border-[var(--pandan)] bg-[var(--right-bg)]/60 text-[var(--charcoal)] cursor-pointer'
+                      : 'border-[var(--line)] bg-[var(--milk)] text-[var(--charcoal)] hover:bg-[var(--cream)]/70 cursor-pointer'
                   }`}
                 >
                   <span
@@ -393,7 +447,7 @@ export const QuizSessionPage: React.FC = () => {
             })}
           </div>
 
-          {selectedOriginalId && (
+          {selectedOriginalId && !isExamTimeExpired && (
             <div>
               <button
                 type="button"
@@ -441,7 +495,13 @@ export const QuizSessionPage: React.FC = () => {
             ) : (
               <button
                 type="button"
-                onClick={() => setConfirmFinishOpen(true)}
+                onClick={() => {
+                  if (isExamTimeExpired) {
+                    submitSessionNow();
+                  } else {
+                    setConfirmFinishOpen(true);
+                  }
+                }}
                 className="min-h-[44px] inline-flex items-center gap-1.5 rounded-[8px] bg-[var(--pandan)] px-4 py-2 text-[14px] font-semibold text-[var(--btn-text)] hover:bg-[var(--pandan-deep)] transition-colors cursor-pointer"
               >
                 <span>Selesai</span>
@@ -454,7 +514,7 @@ export const QuizSessionPage: React.FC = () => {
           aria-label="Navigasi nomor soal"
           className="hidden lg:block lg:col-span-4 rounded-[10px] border border-[var(--line)] bg-[var(--milk)] p-4 sticky top-4"
         >
-          <h2 className="text-[14px] font-semibold text-[var(--charcoal)] mb-3">Nomor Soal</h2>
+          <h2 className="text-[14px] font-semibold text-[var(--charcoal)] mb-3">Nomor soal</h2>
           {renderNumberGrid()}
         </aside>
       </div>
@@ -464,7 +524,7 @@ export const QuizSessionPage: React.FC = () => {
           aria-label="Navigasi nomor soal"
           className="lg:hidden rounded-[10px] border border-[var(--line)] bg-[var(--milk)] p-4"
         >
-          <h2 className="text-[14px] font-semibold text-[var(--charcoal)] mb-3">Nomor Soal</h2>
+          <h2 className="text-[14px] font-semibold text-[var(--charcoal)] mb-3">Nomor soal</h2>
           {renderNumberGrid()}
         </section>
       )}
@@ -479,8 +539,8 @@ export const QuizSessionPage: React.FC = () => {
             ? `Semua ${totalQuestions} soal wajib dijawab terlebih dahulu. Masih ada ${blankCount} soal kosong. Klik nomor di bawah ini untuk langsung memeriksa:`
             : `Semua ${totalQuestions} soal sudah dijawab. Kumpulkan jawaban dan lihat nilai beserta pembahasannya?`
         }
-        confirmLabel="Ya, Kumpulkan"
-        cancelLabel={blankCount > 0 ? 'Periksa Soal Kosong' : 'Kembali'}
+        confirmLabel="Ya, kumpulkan"
+        cancelLabel={blankCount > 0 ? 'Periksa soal kosong' : 'Kembali'}
         hideConfirm={blankCount > 0}
         onCancel={() => setConfirmFinishOpen(false)}
         onConfirm={handleFinishConfirmed}
@@ -508,8 +568,8 @@ export const QuizSessionPage: React.FC = () => {
         open={confirmExitOpen}
         title="Keluar ke beranda?"
         description="Jawabanmu tetap tersimpan. Sesi ini bisa dilanjutkan lagi nanti dari Beranda."
-        confirmLabel="Ke Beranda"
-        cancelLabel="Tetap di Sesi"
+        confirmLabel="Ke beranda"
+        cancelLabel="Tetap di sesi"
         onCancel={() => setConfirmExitOpen(false)}
         onConfirm={() => {
           setConfirmExitOpen(false);

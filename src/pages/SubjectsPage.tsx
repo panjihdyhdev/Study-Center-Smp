@@ -20,7 +20,7 @@ export const SubjectsPage: React.FC = () => {
           Mata Pelajaran
         </h1>
         <p className="mt-0.5 text-[14px] text-[var(--muted)]">
-          Kelas 9 SMP · UAS Semester 1 ({SUBJECT_REGISTRY.length} mata pelajaran)
+          Kelas 9 SMP · UAS semester 1 ({SUBJECT_REGISTRY.length} mata pelajaran)
         </p>
       </header>
 
@@ -70,7 +70,7 @@ export const SubjectsPage: React.FC = () => {
                   onClick={() => navigateTo({ name: 'subject-detail', subjectId: subject.id })}
                   className="min-h-[42px] rounded-[8px] border border-[var(--line)] bg-[var(--cream)] px-3.5 py-2 text-[13px] font-medium text-[var(--charcoal)] hover:bg-[var(--khaki)]/45 transition-colors cursor-pointer"
                 >
-                  Detail & Ringkasan
+                  Detail & ringkasan
                 </button>
                 <button
                   type="button"
@@ -78,7 +78,7 @@ export const SubjectsPage: React.FC = () => {
                   className="min-h-[42px] inline-flex items-center gap-1.5 rounded-[8px] border border-[var(--line)] bg-[var(--milk)] px-3.5 py-2 text-[13px] font-medium text-[var(--pandan-deep)] hover:bg-[var(--cream)] transition-colors cursor-pointer"
                 >
                   <BookOpen className="h-4 w-4" aria-hidden="true" />
-                  <span>Materi</span>
+                  <span>Buka materi</span>
                 </button>
                 <button
                   type="button"
@@ -86,14 +86,14 @@ export const SubjectsPage: React.FC = () => {
                   className="min-h-[42px] inline-flex items-center gap-1.5 rounded-[8px] border border-[var(--line)] bg-[var(--milk)] px-3.5 py-2 text-[13px] font-medium text-[var(--charcoal)] hover:bg-[var(--cream)] transition-colors cursor-pointer"
                 >
                   <MessageSquare className="h-4 w-4 text-[var(--pandan-deep)]" aria-hidden="true" />
-                  <span>AI Tutor</span>
+                  <span>Tanya Tutor</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => navigateTo({ name: 'quiz-setup', subjectId: subject.id })}
                   className="min-h-[42px] inline-flex items-center gap-1.5 rounded-[8px] bg-[var(--pandan)] px-4 py-2 text-[13px] font-semibold text-[var(--btn-text)] hover:bg-[var(--pandan-deep)] transition-colors cursor-pointer"
                 >
-                  <span>Simulasi</span>
+                  <span>Mulai latihan</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
@@ -103,7 +103,7 @@ export const SubjectsPage: React.FC = () => {
       </div>
 
       <p className="text-[12px] leading-relaxed text-[var(--muted)]">
-        Seluruh materi dan bank soal merupakan bahan persiapan latihan mandiri dan perkiraan cakupan UAS semester 1, bukan kisi-kisi resmi dari sekolah.
+        Materi dan bank soal di sini untuk latihan mandiri, bukan kisi-kisi resmi dari sekolah.
       </p>
     </div>
   );

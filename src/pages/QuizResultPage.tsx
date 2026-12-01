@@ -11,6 +11,8 @@ import {
 import { navigateTo } from '../app/router';
 import { useStudy } from '../app/StudyContext';
 import { MarkdownRenderer } from '../components/MarkdownRenderer';
+import { Notice } from '../components/Notice';
+import { NOTICES } from '../content/notices';
 import { getSubjectById } from '../content/registry';
 import { getDisplayOptions } from '../features/quiz/quizEngine';
 import { formatDateTimeId, formatDuration } from '../utils/formatters';
@@ -98,7 +100,7 @@ export const QuizResultPage: React.FC<{ attemptId: string }> = ({ attemptId }) =
           className="min-h-[44px] inline-flex items-center gap-1.5 rounded-[8px] bg-[var(--pandan)] px-4 py-2 text-[14px] font-semibold text-[var(--btn-text)] hover:bg-[var(--pandan-deep)] transition-colors cursor-pointer"
         >
           <RotateCcw className="h-4 w-4" aria-hidden="true" />
-          <span>Latihan Lagi</span>
+          <span>Latihan lagi</span>
         </button>
       </div>
 
@@ -107,10 +109,10 @@ export const QuizResultPage: React.FC<{ attemptId: string }> = ({ attemptId }) =
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--line)] pb-4">
           <div>
             <p className="text-[13px] text-[var(--muted)]">
-              {subject.shortName} · {attempt.mode === 'exam' ? 'Simulasi Ujian' : 'Latihan'} ·{' '}
+              {subject.shortName} · {attempt.mode === 'exam' ? 'Simulasi ujian' : 'Latihan'} ·{' '}
               {formatDateTimeId(attempt.finishedAt)}
             </p>
-            <h1 className="mt-0.5 text-[22px] font-bold text-[var(--charcoal)]">Hasil Sesi</h1>
+            <h1 className="mt-0.5 text-[22px] font-bold text-[var(--charcoal)]">Hasil sesi</h1>
           </div>
 
           <div className="sm:text-right shrink-0">
@@ -147,6 +149,8 @@ export const QuizResultPage: React.FC<{ attemptId: string }> = ({ attemptId }) =
         </div>
       </section>
 
+      <Notice>{NOTICES.quizResult.text}</Notice>
+
       {/* Materi yang perlu diulang */}
       {reviewGroups.length > 0 && (
         <section className="space-y-2.5 no-copy">
@@ -181,7 +185,7 @@ export const QuizResultPage: React.FC<{ attemptId: string }> = ({ attemptId }) =
                   className="min-h-[40px] inline-flex items-center justify-center gap-1.5 rounded-[8px] border border-[var(--line)] bg-[var(--cream)] px-3 py-1.5 text-[13px] font-medium text-[var(--charcoal)] hover:bg-[var(--khaki)]/45 cursor-pointer shrink-0"
                 >
                   <BookOpen className="h-4 w-4 text-[var(--pandan-deep)]" aria-hidden="true" />
-                  <span>Buka Materi</span>
+                  <span>Buka materi</span>
                 </button>
               </div>
             ))}
